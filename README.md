@@ -1,0 +1,62 @@
+# Spend It Right — EnCode · Live2.ai 2027
+
+Multi-agent AI system for **creator marketing budget allocation** built for **UDGAM '27 · EnCode (E-Cell, IIT Guwahati)** in association with **Live2.ai**.
+
+Given a campaign brief and a fixed budget (default `₹10,00,000`), three specialized agents evaluate creators and a Planner settles disagreements to produce an auditable spending plan a brand manager can question, adjust, and approve.
+
+## Architecture
+
+| Agent | Question Answered | Method |
+| :--- | :--- | :--- |
+| **Trend Scout** | Which topics will grow over the next 4 weeks? | Short-term 4-week momentum + EWMA over continuous weekly calendar grid (optional Prophet) |
+| **Influencer Intel** | How will this creator's next posts perform vs. usual? | Trained quantile regression (`HistGradientBoosting` / optional `LightGBM`) with mean-reversion, cadence, train-fit TF-IDF/SVD features, and split-conformal CQR 80% intervals (zero `follower_count`/`price_band` leakage) |
+| **Campaign Auditor** | Can we trust this creator's numbers? | MAD leave-window-out spike detection, creator-relative p95 gap detection, and TF-IDF cosine topic-swap detection |
+| **Planner + LLM Layer** | Who gets backed, how much, and why? | Rate-card & constraint solver (`≥4` creators, `≤2` mega `≥1M`, `≤3` posts/creator, `≤35%` budget/creator), disagreement settlement, and provider-agnostic LLM (`OPENROUTER_API_KEY` / `GROQ_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY`) with deterministic offline fallback and cost/latency tracking |
+
+## Dataset Source & Licence
+
+- **Dataset:** **YouNiverse** (Ribeiro & West, EPFL dlab, ICWSM 2021)
+- **Archive DOI:** [Zenodo 4650046](https://zenodo.org/records/4650046) (`10.5281/zenodo.4650046`)
+- **Mirror:** [`matcav/youniverse`](https://huggingface.co/datasets/matcav/youniverse) (`df_channels_en` + first 10 shards of `yt_metadata_en`)
+- **Licence:** **CC-BY-4.0** (non-gated public academic dataset; no unauthorized scraping)
+- **Subset:** `500` creators (`50` held-out unseen, seed `42`), `120,502` videos (`2017-01-01` → `2019-10-17`), `4` of `5` price bands (`10k–49.9k`, `50k–249.9k`, `250k–999.9k`, `1M+`).
+- See [`DATA_NOTE.md`](DATA_NOTE.md) for full provenance, split dates, known gaps, and the locked 50-creator unseen list.
+
+## One-Command Reproduction
+
+From the repository root (`spend_it_right/`):
+
+```powershell
+python reproduce.py
+```
+
+This downloads/ingests the YouNiverse subset, applies the locked calendar-date split, retrains `InfluencerIntel` with split-conformal CQR calibration, runs the full Appendix evaluation & ablation suite, and writes:
+- `DATA_NOTE.md`
+- `EVALUATION_REPORT.md`
+- `backend/data/appendix_eval_results.json`
+- `backend/data/llm_baseline_sample.json` (200 final-test posts, 100 seen / 100 unseen, no creator names)
+
+If the SQLite database already exists locally, run:
+
+```powershell
+python reproduce.py --skip-download
+```
+
+## Running the Live Web App
+
+**1. Backend API (`http://localhost:8000`)**
+```powershell
+cd backend
+# Optional: set one of OPENROUTER_API_KEY, GROQ_API_KEY, OPENAI_API_KEY, or GEMINI_API_KEY
+python -m src.main run-api
+```
+
+**2. Frontend UI (`http://localhost:5173`)**
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+## Honesty & Limitations
+Past posts suggest what may work; they do not prove future campaign outcomes. See [`EVALUATION_REPORT.md`](EVALUATION_REPORT.md) for full baseline comparisons, 1,000× creator bootstrap confidence intervals, and per-agent ablations.

@@ -1,0 +1,381 @@
+{
+  "generated_at": "2026-12-23T22:57:56.338158",
+  "elapsed_seconds": 236.7,
+  "db_path": "data/spend_it_right_youniverse.db",
+  "split_config_summary": {
+    "source": "https://huggingface.co/datasets/matcav/youniverse",
+    "license": "CC-BY-4.0",
+    "seed": 42,
+    "splits": {
+      "training": {
+        "end": "2019-07-03",
+        "posts": 88370
+      },
+      "tuning": {
+        "start": "2019-07-04",
+        "end": "2019-08-28",
+        "posts": 17473
+      },
+      "final_test": {
+        "start": "2019-08-29",
+        "end": "2019-10-24",
+        "posts": 14659
+      }
+    }
+  },
+  "influencer_intel": {
+    "backend": "hist_gradient_boosting",
+    "features": [
+      "log_median_views_10",
+      "log_mean_views_10",
+      "cv_views_10",
+      "std_log_views_10",
+      "iqr_log_views_10",
+      "p25_minus_med_log_10",
+      "p75_minus_med_log_10",
+      "mean_rev_10_vs_30",
+      "mean_rev_10_vs_60",
+      "median_engagement_10",
+      "log_days_since_last",
+      "posts_last_28d",
+      "log_recent_growth",
+      "category_enc",
+      "title_len",
+      "tag_count",
+      "tfidf_svd_0",
+      "tfidf_svd_1",
+      "tfidf_svd_2",
+      "tfidf_svd_3",
+      "tfidf_svd_4",
+      "tfidf_svd_5",
+      "tfidf_svd_6",
+      "tfidf_svd_7",
+      "tfidf_svd_8",
+      "tfidf_svd_9",
+      "tfidf_svd_10",
+      "tfidf_svd_11",
+      "tfidf_svd_12",
+      "tfidf_svd_13",
+      "tfidf_svd_14",
+      "tfidf_svd_15",
+      "tfidf_svd_16",
+      "tfidf_svd_17",
+      "tfidf_svd_18",
+      "tfidf_svd_19",
+      "tfidf_svd_20",
+      "tfidf_svd_21",
+      "tfidf_svd_22",
+      "tfidf_svd_23"
+    ],
+    "conformal_q": 0.16567593441238326,
+    "baseline_p10": -1.2733399613199528,
+    "baseline_p90": 1.5903521728374426,
+    "baseline_interval_width": 2.8636921341573953,
+    "raw_coverage_test_seen": 0.7611737766092782,
+    "seen_later_posts": {
+      "n_posts": 11791,
+      "n_creators": 435,
+      "mae_model": 0.857043920289501,
+      "mae_usual_baseline": 0.8819748736443694,
+      "bootstrap_vs_usual": {
+        "mean_improvement": 0.02493095335486827,
+        "ci_95_low": 0.011126657139620579,
+        "ci_95_high": 0.03816711412563356,
+        "clear_win": true
+      },
+      "coverage_80": 0.8163853786786532,
+      "mean_interval_width": 2.8414134667316024,
+      "narrower_than_baseline": true
+    },
+    "unseen_full_history": {
+      "n_posts": 1481,
+      "n_creators": 48,
+      "mae_model": 0.7420181440058307,
+      "mae_usual_baseline": 0.7508233627426245,
+      "bootstrap_vs_usual": {
+        "mean_improvement": 0.0088052187367937,
+        "ci_95_low": -0.011991091627365206,
+        "ci_95_high": 0.030441690990103357,
+        "clear_win": false
+      },
+      "coverage_80": 0.850101282916948,
+      "mean_interval_width": 2.730153280934974,
+      "narrower_than_baseline": true
+    },
+    "unseen_3post_cold_start": {
+      "n_posts": 1481,
+      "n_creators": 48,
+      "mae_model": 0.7850276142283273,
+      "mae_usual_baseline": 0.7508233627426245,
+      "bootstrap_vs_usual": {
+        "mean_improvement": -0.03420425148570283,
+        "ci_95_low": -0.07324718815579043,
+        "ci_95_high": -0.0032496702060719153,
+        "clear_win": false
+      },
+      "coverage_80": 0.7886563133018231,
+      "mean_interval_width": 2.4911158339159094,
+      "narrower_than_baseline": true
+    },
+    "combined_test_coverage_80": 0.8201476793248945,
+    "combined_test_width": 2.828998131050107,
+    "coverage_in_target_75_85": true,
+    "narrower_than_baseline": true
+  },
+  "trend_scout": {
+    "dates": [
+      {
+        "date": "2019-08-29",
+        "pool_size": 150,
+        "model_hits_of_10": 0,
+        "last_month_hits_of_10": 1,
+        "random_expected": 2.0,
+        "top5_predicted": [
+          "advert",
+          "ad",
+          "advertisement",
+          "advertising",
+          "spot"
+        ]
+      },
+      {
+        "date": "2019-09-05",
+        "pool_size": 150,
+        "model_hits_of_10": 1,
+        "last_month_hits_of_10": 4,
+        "random_expected": 2.0,
+        "top5_predicted": [
+          "lcs",
+          "league of legends",
+          "lcs 2019",
+          "lec",
+          "lec 2019"
+        ]
+      },
+      {
+        "date": "2019-09-12",
+        "pool_size": 150,
+        "model_hits_of_10": 4,
+        "last_month_hits_of_10": 8,
+        "random_expected": 2.0,
+        "top5_predicted": [
+          "music box",
+          "musicbox",
+          "r3musicbox",
+          "bgm",
+          "gossip adda"
+        ]
+      },
+      {
+        "date": "2019-09-19",
+        "pool_size": 150,
+        "model_hits_of_10": 0,
+        "last_month_hits_of_10": 10,
+        "random_expected": 2.0,
+        "top5_predicted": [
+          "colors rishtey",
+          "new promo",
+          "way",
+          "dictionary",
+          "correctly"
+        ]
+      },
+      {
+        "date": "2019-09-26",
+        "pool_size": 150,
+        "model_hits_of_10": 0,
+        "last_month_hits_of_10": 0,
+        "random_expected": 2.0,
+        "top5_predicted": [
+          "infotainment",
+          "cumi - cumi",
+          "dunia infotainment",
+          "fakta artis",
+          "gosip"
+        ]
+      }
+    ],
+    "avg_model_hits": 1.0,
+    "avg_last_month_hits": 4.6,
+    "avg_random_hits": 2.0,
+    "beats_last_month": false,
+    "beats_random": false
+  },
+  "campaign_auditor": {
+    "draws": [
+      {
+        "draw": 0,
+        "auditor_caught": 7,
+        "baseline_caught": 1
+      },
+      {
+        "draw": 1,
+        "auditor_caught": 6,
+        "baseline_caught": 1
+      },
+      {
+        "draw": 2,
+        "auditor_caught": 7,
+        "baseline_caught": 2
+      },
+      {
+        "draw": 3,
+        "auditor_caught": 6,
+        "baseline_caught": 1
+      },
+      {
+        "draw": 4,
+        "auditor_caught": 7,
+        "baseline_caught": 0
+      },
+      {
+        "draw": 5,
+        "auditor_caught": 7,
+        "baseline_caught": 2
+      },
+      {
+        "draw": 6,
+        "auditor_caught": 8,
+        "baseline_caught": 3
+      },
+      {
+        "draw": 7,
+        "auditor_caught": 6,
+        "baseline_caught": 3
+      },
+      {
+        "draw": 8,
+        "auditor_caught": 6,
+        "baseline_caught": 2
+      },
+      {
+        "draw": 9,
+        "auditor_caught": 6,
+        "baseline_caught": 1
+      },
+      {
+        "draw": 10,
+        "auditor_caught": 6,
+        "baseline_caught": 1
+      },
+      {
+        "draw": 11,
+        "auditor_caught": 5,
+        "baseline_caught": 2
+      },
+      {
+        "draw": 12,
+        "auditor_caught": 7,
+        "baseline_caught": 2
+      },
+      {
+        "draw": 13,
+        "auditor_caught": 7,
+        "baseline_caught": 2
+      },
+      {
+        "draw": 14,
+        "auditor_caught": 7,
+        "baseline_caught": 1
+      },
+      {
+        "draw": 15,
+        "auditor_caught": 6,
+        "baseline_caught": 2
+      },
+      {
+        "draw": 16,
+        "auditor_caught": 4,
+        "baseline_caught": 2
+      },
+      {
+        "draw": 17,
+        "auditor_caught": 6,
+        "baseline_caught": 0
+      },
+      {
+        "draw": 18,
+        "auditor_caught": 7,
+        "baseline_caught": 1
+      },
+      {
+        "draw": 19,
+        "auditor_caught": 6,
+        "baseline_caught": 3
+      }
+    ],
+    "avg_caught_total": 6.35,
+    "baseline_avg_caught_total": 1.6,
+    "avg_caught_by_type": {
+      "spike": 0.15,
+      "gap": 2.2,
+      "topic_swap": 4.0
+    }
+  },
+  "spending_plan": {
+    "brief": "Budget Gaming Headset (YouNiverse)",
+    "budget_per_date": 1000000,
+    "dates": [
+      {
+        "date": "2019-08-29",
+        "eligible": 168,
+        "full_agents": 1962046,
+        "most_followed_baseline": 3366478,
+        "planner_baseline_no_agents": 4095305,
+        "ablation_no_trend_scout": 1962046,
+        "ablation_no_influencer_intel": 1961093,
+        "ablation_no_campaign_auditor": 3839160
+      },
+      {
+        "date": "2019-09-05",
+        "eligible": 168,
+        "full_agents": 2772086,
+        "most_followed_baseline": 1416032,
+        "planner_baseline_no_agents": 1959609,
+        "ablation_no_trend_scout": 2772086,
+        "ablation_no_influencer_intel": 2546748,
+        "ablation_no_campaign_auditor": 1972625
+      },
+      {
+        "date": "2019-09-12",
+        "eligible": 172,
+        "full_agents": 2188350,
+        "most_followed_baseline": 1633213,
+        "planner_baseline_no_agents": 1027088,
+        "ablation_no_trend_scout": 2188350,
+        "ablation_no_influencer_intel": 1812086,
+        "ablation_no_campaign_auditor": 1316721
+      },
+      {
+        "date": "2019-09-19",
+        "eligible": 169,
+        "full_agents": 3883410,
+        "most_followed_baseline": 2955983,
+        "planner_baseline_no_agents": 3358092,
+        "ablation_no_trend_scout": 3883410,
+        "ablation_no_influencer_intel": 3761918,
+        "ablation_no_campaign_auditor": 3357664
+      },
+      {
+        "date": "2019-09-26",
+        "eligible": 172,
+        "full_agents": 2117001,
+        "most_followed_baseline": 923803,
+        "planner_baseline_no_agents": 970094,
+        "ablation_no_trend_scout": 2117001,
+        "ablation_no_influencer_intel": 2073524,
+        "ablation_no_campaign_auditor": 970094
+      }
+    ],
+    "totals": {
+      "full_agents": 12922893,
+      "most_followed_baseline": 10295509,
+      "planner_baseline_no_agents": 11410188,
+      "ablation_no_trend_scout": 12922893,
+      "ablation_no_influencer_intel": 12155369,
+      "ablation_no_campaign_auditor": 11456264
+    },
+    "beats_most_followed": true,
+    "beats_planner_baseline": true
+  }
+}

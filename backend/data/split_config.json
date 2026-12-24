@@ -1,0 +1,407 @@
+{
+  "source_repo": "https://huggingface.co/datasets/matcav/youniverse",
+  "original_zenodo": "https://zenodo.org/records/4650046",
+  "license": "CC-BY-4.0",
+  "shards_used": 10,
+  "random_seed": 42,
+  "result_metric": "views",
+  "crawl_date": "2019-11-23",
+  "anchor_date": "2019-10-24",
+  "date_min": "2017-01-01",
+  "date_max": "2019-10-17",
+  "splits": {
+    "training": {
+      "end": "2019-07-03",
+      "posts": 88370
+    },
+    "tuning": {
+      "start": "2019-07-04",
+      "end": "2019-08-28",
+      "posts": 17473
+    },
+    "final_test": {
+      "start": "2019-08-29",
+      "end": "2019-10-24",
+      "posts": 14659
+    }
+  },
+  "creators_total": 500,
+  "posts_total": 120502,
+  "topics_total": 6606,
+  "price_bands": {
+    "1": 157,
+    "2": 139,
+    "3": 125,
+    "4": 79
+  },
+  "categories": {
+    "entertainment": 95,
+    "gaming": 91,
+    "music": 72,
+    "people & blogs": 52,
+    "howto & style": 43,
+    "education": 34,
+    "science & technology": 21,
+    "news & politics": 21,
+    "sports": 19,
+    "comedy": 17,
+    "film and animation": 12,
+    "nonprofits & activism": 9,
+    "travel & events": 6,
+    "autos & vehicles": 6,
+    "pets & animals": 2
+  },
+  "unseen_creators_count": 50,
+  "unseen_creators": [
+    {
+      "channel_id": "UCrVBB-ecSJdwHGYH264c6mA",
+      "name": "Miss Bizz",
+      "subscribers": 19345,
+      "price_band": 1,
+      "category": "Gaming"
+    },
+    {
+      "channel_id": "UCrWDVmLDmVCOxAs_KcslJiA",
+      "name": "Kids Games Video",
+      "subscribers": 320000,
+      "price_band": 3,
+      "category": "Gaming"
+    },
+    {
+      "channel_id": "UCrWFMDtnK6EYzxOpsedYmoQ",
+      "name": "ROCCOTHEGREAT",
+      "subscribers": 23100,
+      "price_band": 1,
+      "category": "Howto & Style"
+    },
+    {
+      "channel_id": "UCrWMk23uepWVEg3xs02dz7A",
+      "name": "Foods and Flavors",
+      "subscribers": 669000,
+      "price_band": 3,
+      "category": "Howto & Style"
+    },
+    {
+      "channel_id": "UCrWSKaQ0YVig9wMpORO3nSQ",
+      "name": "Meet The Greers",
+      "subscribers": 249000,
+      "price_band": 2,
+      "category": "People & Blogs"
+    },
+    {
+      "channel_id": "UCrZsKQXXq652czHn8XmOIEw",
+      "name": "Chill City",
+      "subscribers": 347566,
+      "price_band": 3,
+      "category": "Music"
+    },
+    {
+      "channel_id": "UCr_5BJXuTRs3IPUlpX-w5sA",
+      "name": "Crunchy Network",
+      "subscribers": 63600,
+      "price_band": 2,
+      "category": "Music"
+    },
+    {
+      "channel_id": "UCr_RedQch0OK-fSKy80C3iQ",
+      "name": "Oh Yum with Anna Ols...",
+      "subscribers": 489000,
+      "price_band": 3,
+      "category": "Howto & Style"
+    },
+    {
+      "channel_id": "UCr_vJZrBlFC2sv93QtayZAQ",
+      "name": "Animals DSP",
+      "subscribers": 13100,
+      "price_band": 1,
+      "category": "People & Blogs"
+    },
+    {
+      "channel_id": "UCraPqmcydVU-tWsAM_vpUvg",
+      "name": "April LaJune, copyri...",
+      "subscribers": 80000,
+      "price_band": 2,
+      "category": "News & Politics"
+    },
+    {
+      "channel_id": "UCrbadOtGETTy2SjVRGt6geQ",
+      "name": "Life Of Moco",
+      "subscribers": 645000,
+      "price_band": 3,
+      "category": "People & Blogs"
+    },
+    {
+      "channel_id": "UCrcf1QcPX_mHL6j0jB5ifMA",
+      "name": "4TheLoveOfJoose",
+      "subscribers": 174000,
+      "price_band": 2,
+      "category": "People & Blogs"
+    },
+    {
+      "channel_id": "UCrcrDXK620kopfSffPxrdTA",
+      "name": "SermonIndex.net",
+      "subscribers": 173000,
+      "price_band": 2,
+      "category": "Nonprofits & Activism"
+    },
+    {
+      "channel_id": "UCrfnNPLMIHZI-wDupFVPcBA",
+      "name": "Mkohl40",
+      "subscribers": 75300,
+      "price_band": 2,
+      "category": "Gaming"
+    },
+    {
+      "channel_id": "UCrgjVNwO0lxe3DvSoOxUNMA",
+      "name": "Back to the game",
+      "subscribers": 36800,
+      "price_band": 1,
+      "category": "Gaming"
+    },
+    {
+      "channel_id": "UCrgoTjEg8Ig9uqzZBXkUcpw",
+      "name": "Watersafe SwimSchool...",
+      "subscribers": 174738,
+      "price_band": 2,
+      "category": "Film and Animation"
+    },
+    {
+      "channel_id": "UCrhP0cueRMTjidztZj-9ZbQ",
+      "name": "Smurfstools Music Ti...",
+      "subscribers": 20600,
+      "price_band": 1,
+      "category": "Entertainment"
+    },
+    {
+      "channel_id": "UCrhb3SP2lZBgguLHIWWuHOQ",
+      "name": "BrickVault",
+      "subscribers": 515000,
+      "price_band": 3,
+      "category": "Entertainment"
+    },
+    {
+      "channel_id": "UCri8QVhjnkitqTZHoqvnr1Q",
+      "name": "Best Fiends",
+      "subscribers": 776000,
+      "price_band": 3,
+      "category": "Entertainment"
+    },
+    {
+      "channel_id": "UCrik4MK7fHh2gRNgyZOmKIg",
+      "name": "Texas Toast Guitars",
+      "subscribers": 10200,
+      "price_band": 1,
+      "category": "Music"
+    },
+    {
+      "channel_id": "UCrkQ4OlgtOQICQ4NFTExttw",
+      "name": "BBS TEREFAYINA",
+      "subscribers": 52400,
+      "price_band": 2,
+      "category": "News & Politics"
+    },
+    {
+      "channel_id": "UCrk_f67JWTLAFUZvON3PuJQ",
+      "name": "Spid",
+      "subscribers": 27700,
+      "price_band": 1,
+      "category": "Gaming"
+    },
+    {
+      "channel_id": "UCrnX-RrSu3jK-auhcDGpvAw",
+      "name": "R3 Music Box",
+      "subscribers": 148000,
+      "price_band": 2,
+      "category": "Music"
+    },
+    {
+      "channel_id": "UCrn_dH5CiLC13GNimQvlVlg",
+      "name": "TheVMPshow",
+      "subscribers": 18900,
+      "price_band": 1,
+      "category": "Gaming"
+    },
+    {
+      "channel_id": "UCrojXw0U5-rrBg8nqiltUvQ",
+      "name": "Rekhta",
+      "subscribers": 155000,
+      "price_band": 2,
+      "category": "Entertainment"
+    },
+    {
+      "channel_id": "UCrp_UI8XtuYfpiqluWLD7Lw",
+      "name": "CNBC Television",
+      "subscribers": 265000,
+      "price_band": 3,
+      "category": "News & Politics"
+    },
+    {
+      "channel_id": "UCrrT5jhlgUHvkWt8YHDSuZw",
+      "name": "Airlim",
+      "subscribers": 14307,
+      "price_band": 1,
+      "category": "Entertainment"
+    },
+    {
+      "channel_id": "UCrrgwgOKqOWlvQaxC58fAbg",
+      "name": "BdotAdot5",
+      "subscribers": 1060000,
+      "price_band": 4,
+      "category": "Sports"
+    },
+    {
+      "channel_id": "UCrt9lFSd7y1nPQ-L76qE8MQ",
+      "name": "Keep It Underground",
+      "subscribers": 254000,
+      "price_band": 3,
+      "category": "Entertainment"
+    },
+    {
+      "channel_id": "UCz851jMVIVueyYgaFoTY70Q",
+      "name": "Katya Elise Henry",
+      "subscribers": 270000,
+      "price_band": 3,
+      "category": "Entertainment"
+    },
+    {
+      "channel_id": "UCzA0exg2Y2aeRGT7xBYcp5g",
+      "name": "Coloring Kids TV - C...",
+      "subscribers": 135000,
+      "price_band": 2,
+      "category": "Entertainment"
+    },
+    {
+      "channel_id": "UCzBCT9R9JPiv0CXhAV02zsw",
+      "name": "97.1 The Ticket",
+      "subscribers": 17300,
+      "price_band": 1,
+      "category": "Sports"
+    },
+    {
+      "channel_id": "UCzCAu2GrJL4O9xrxLopYNmw",
+      "name": "One Eleven",
+      "subscribers": 45000,
+      "price_band": 1,
+      "category": "Entertainment"
+    },
+    {
+      "channel_id": "UCzCWehBejA23yEz3zp7jlcg",
+      "name": "Black Metal Promotio...",
+      "subscribers": 133000,
+      "price_band": 2,
+      "category": "Music"
+    },
+    {
+      "channel_id": "UCzDBbkHGIyn3He74px7Uwig",
+      "name": "ELLA RECORDS",
+      "subscribers": 273000,
+      "price_band": 3,
+      "category": "Entertainment"
+    },
+    {
+      "channel_id": "UCzF9i5KZdzZytqKoIg6KH1Q",
+      "name": "123 MOVIES NIGERIA M...",
+      "subscribers": 440636,
+      "price_band": 3,
+      "category": "Film and Animation"
+    },
+    {
+      "channel_id": "UCzFUs-fmDxTSIoaWYeFFyOA",
+      "name": "Camila Cuevas",
+      "subscribers": 987337,
+      "price_band": 3,
+      "category": "Film and Animation"
+    },
+    {
+      "channel_id": "UCzH1ebQRhLJe0Yx4xayGUlA",
+      "name": "Best Baby Lullabies",
+      "subscribers": 1310000,
+      "price_band": 4,
+      "category": "Music"
+    },
+    {
+      "channel_id": "UCzI7wZyqk7jpXWT_MILjepw",
+      "name": "Paulo Londra",
+      "subscribers": 13900000,
+      "price_band": 4,
+      "category": "Music"
+    },
+    {
+      "channel_id": "UCzIVHVDqZmvqFiTud7cILnw",
+      "name": "Superjombombo",
+      "subscribers": 474000,
+      "price_band": 3,
+      "category": "Gaming"
+    },
+    {
+      "channel_id": "UCzIrZRlCcEoYX1oeSSRLtWg",
+      "name": "Biggs87x",
+      "subscribers": 432000,
+      "price_band": 3,
+      "category": "Gaming"
+    },
+    {
+      "channel_id": "UCzKNn1SxrLobzWemQ9HItNA",
+      "name": "earMUSIC",
+      "subscribers": 326000,
+      "price_band": 3,
+      "category": "Music"
+    },
+    {
+      "channel_id": "UCzKWILdrVl8ZEcDzaH4kl_A",
+      "name": "infobells - Kannada",
+      "subscribers": 2170000,
+      "price_band": 4,
+      "category": "Education"
+    },
+    {
+      "channel_id": "UCzLQ_5hu5fuVSEHkMGEq7Vg",
+      "name": "Alyse Parker",
+      "subscribers": 736000,
+      "price_band": 3,
+      "category": "Entertainment"
+    },
+    {
+      "channel_id": "UCzLbdV1VO5X62AmQqnIthAQ",
+      "name": "Amazing Facts",
+      "subscribers": 48200,
+      "price_band": 1,
+      "category": "Entertainment"
+    },
+    {
+      "channel_id": "UCzNmK5KgzTTq3fz9XxXIxWw",
+      "name": "Ashley Elizabeth",
+      "subscribers": 317000,
+      "price_band": 3,
+      "category": "Howto & Style"
+    },
+    {
+      "channel_id": "UCzNtNcKsSe-IKyOtjUeoRNA",
+      "name": "Metal Injection",
+      "subscribers": 197000,
+      "price_band": 2,
+      "category": "Music"
+    },
+    {
+      "channel_id": "UCzR-rom72PHN9Zg7RML9EbA",
+      "name": "PBS Eons",
+      "subscribers": 957000,
+      "price_band": 3,
+      "category": "Science & Technology"
+    },
+    {
+      "channel_id": "UCzRv3TVZZwFgdrhvGfieiFg",
+      "name": "Mr Blackhead",
+      "subscribers": 105000,
+      "price_band": 2,
+      "category": "Science & Technology"
+    },
+    {
+      "channel_id": "UCzV_hd9M_7UBEVrGLUJu-2Q",
+      "name": "Dexter's World",
+      "subscribers": 416000,
+      "price_band": 3,
+      "category": "Pets & Animals"
+    }
+  ]
+}

@@ -1,0 +1,4008 @@
+{
+  "seed": 42,
+  "note": "200 random final-test posts (100 seen, 100 unseen), no creator name (Appendix p. 13).",
+  "n_seen": 100,
+  "n_unseen": 100,
+  "posts": [
+    {
+      "split": "test_seen",
+      "date": "2019-08-30",
+      "caption": "Finally we are in Global Top 50 | Legend Pushing Clash of Clans",
+      "earlier_10_results": [
+        41935,
+        111108,
+        79712,
+        84663,
+        64056,
+        63135,
+        75410,
+        77032,
+        104863,
+        195372
+      ],
+      "usual_result": 78372.0,
+      "actual_result": 83816,
+      "actual_log_ratio": 0.06715637058956155
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-27",
+      "caption": "YADI SEMBAKO BERDUKA, ANAK KE-5 NYA MENINGGAL SAAT DALAM GENDONGAN - STAR UPDATE 27/09",
+      "earlier_10_results": [
+        16444,
+        81540,
+        20801,
+        247,
+        7170,
+        8133,
+        12998,
+        418,
+        1604,
+        185789
+      ],
+      "usual_result": 10565.5,
+      "actual_result": 3958,
+      "actual_log_ratio": -0.9816971510960761
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-06",
+      "caption": "Geo Brown - Static",
+      "earlier_10_results": [
+        931,
+        1470,
+        2424,
+        1227,
+        1234,
+        1570,
+        945,
+        1038,
+        1088,
+        680
+      ],
+      "usual_result": 1157.5,
+      "actual_result": 706,
+      "actual_log_ratio": -0.4938506779758581
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-08-31",
+      "caption": "Kitty Has Claws - Dippel Vindicated | GOOD NEWS",
+      "earlier_10_results": [
+        1544,
+        3029,
+        348,
+        1797,
+        608,
+        323,
+        903,
+        1747,
+        404,
+        1018
+      ],
+      "usual_result": 960.5,
+      "actual_result": 1224,
+      "actual_log_ratio": 0.24220155794999287
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-08-31",
+      "caption": "TRAPPED IN THE NETHER?! SYNDICATE AMBUSHED US! THE HUNTING (Minecraft)",
+      "earlier_10_results": [
+        297149,
+        355782,
+        392679,
+        311089,
+        278277,
+        413642,
+        733023,
+        480773,
+        326262,
+        460990
+      ],
+      "usual_result": 374230.5,
+      "actual_result": 303755,
+      "actual_log_ratio": -0.20864984233410927
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-30",
+      "caption": "3.00 PM | UP Police SI 2019 | UP Police SI Exam Exam Preparation : Algebra By Rahul Sir",
+      "earlier_10_results": [
+        6391,
+        808,
+        4189,
+        4165,
+        762,
+        450,
+        567,
+        73027,
+        6941,
+        2037
+      ],
+      "usual_result": 3101.0,
+      "actual_result": 686,
+      "actual_log_ratio": -1.5074680515141348
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-08-30",
+      "caption": "EXECUTIVE OFFICER Interview Questions And Answers (CEO Interview Questions, HEO Interview)",
+      "earlier_10_results": [
+        12362,
+        7058,
+        8075,
+        6239,
+        4178,
+        5132,
+        15031,
+        12184,
+        4047,
+        4598
+      ],
+      "usual_result": 6648.5,
+      "actual_result": 1717,
+      "actual_log_ratio": -1.3533808403090173
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-16",
+      "caption": "Borderlands 3 #1 | Let's See If This is Good | Coop Play-through with GG | Xaine's World Livestream",
+      "earlier_10_results": [
+        32327,
+        9639,
+        17903,
+        3820,
+        55285,
+        11879,
+        16896,
+        16836,
+        3444,
+        16220
+      ],
+      "usual_result": 16528.0,
+      "actual_result": 1209,
+      "actual_log_ratio": -2.6144960543265667
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-02",
+      "caption": "Vocal Percussion on a Whole 'Nother Level, Comin' through my Mind | Quest Rogue",
+      "earlier_10_results": [
+        15492,
+        7526,
+        12941,
+        5847,
+        7789,
+        11348,
+        9005,
+        5387,
+        5396,
+        6322
+      ],
+      "usual_result": 7657.5,
+      "actual_result": 7943,
+      "actual_log_ratio": 0.03660078462039989
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-10",
+      "caption": "POCSO (Amendment) Bill, 2019 - Promo",
+      "earlier_10_results": [
+        247,
+        18472,
+        291,
+        260,
+        291,
+        499,
+        666,
+        1061,
+        512,
+        891
+      ],
+      "usual_result": 505.5,
+      "actual_result": 2284,
+      "actual_log_ratio": 1.506596979639567
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-27",
+      "caption": "JACOB'S BIRTHDAY SPECIAL!  |  BIRTHDAY SHOPPING!",
+      "earlier_10_results": [
+        94463,
+        119927,
+        120544,
+        68699,
+        78986,
+        66722,
+        122714,
+        74915,
+        122177,
+        120579
+      ],
+      "usual_result": 107195.0,
+      "actual_result": 83131,
+      "actual_log_ratio": -0.2542292285508757
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-08-29",
+      "caption": "Pok\u00e9mon Masters Playthrough Part 1",
+      "earlier_10_results": [
+        1699,
+        1205,
+        743,
+        517,
+        623,
+        496,
+        631,
+        567,
+        454,
+        474
+      ],
+      "usual_result": 595.0,
+      "actual_result": 2424,
+      "actual_log_ratio": 1.4033461363062338
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-17",
+      "caption": "ATTEMPTING TO TRADE FOR CHAMPION AXE II AGAIN! *WORTH IT?!* (ROBLOX ASSASSIN TRADES)",
+      "earlier_10_results": [
+        1105,
+        1120,
+        1195,
+        2347,
+        1430,
+        291,
+        1269,
+        947,
+        1992,
+        1518
+      ],
+      "usual_result": 1232.0,
+      "actual_result": 1284,
+      "actual_log_ratio": 0.041308494164975965
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-23",
+      "caption": "Dream Girl Enters 100 Crore Club | Ayushmann\u2019s 6th Successful Film in a Row|Nushrat |Raaj |Annu|Ekta",
+      "earlier_10_results": [
+        44632,
+        14133,
+        2603,
+        145794,
+        1866,
+        45944,
+        2142,
+        18810,
+        216144,
+        193204
+      ],
+      "usual_result": 31721.0,
+      "actual_result": 3139,
+      "actual_log_ratio": -2.312787646561206
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-28",
+      "caption": "Has Pick & Ban Failed? - Ranked - Tom Clancy's Rainbow Six Siege",
+      "earlier_10_results": [
+        42226,
+        10746,
+        7212,
+        66916,
+        29653,
+        78705,
+        46727,
+        19366,
+        104622,
+        37431
+      ],
+      "usual_result": 39828.5,
+      "actual_result": 49070,
+      "actual_log_ratio": 0.20866038518148436
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-08",
+      "caption": "2020 Mercedes SLC S 65 Final Edition - Exterior And Interior - 2019 Geneva Motor Show",
+      "earlier_10_results": [
+        2935,
+        1099,
+        1048,
+        1197,
+        3375,
+        1770,
+        175680,
+        2336,
+        1844,
+        2036
+      ],
+      "usual_result": 1940.0,
+      "actual_result": 4059,
+      "actual_log_ratio": 0.7379796694267681
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-10-02",
+      "caption": "Ferry tragedy: Retrieval efforts attract a large crowd of onlookers",
+      "earlier_10_results": [
+        515,
+        1272,
+        484,
+        617,
+        263,
+        666,
+        1974,
+        250,
+        270,
+        635
+      ],
+      "usual_result": 566.0,
+      "actual_result": 4743,
+      "actual_log_ratio": 2.1242766369498094
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-09",
+      "caption": "Bernie Sanders Rally, 9/9/19, Denver, CO",
+      "earlier_10_results": [
+        230,
+        153,
+        72,
+        140,
+        65,
+        228,
+        172,
+        187,
+        117,
+        246
+      ],
+      "usual_result": 162.5,
+      "actual_result": 142,
+      "actual_log_ratio": -0.1339683600774008
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-02",
+      "caption": "\u0c05\u0c2c\u0c4d\u0c2c\u0c47... \u0c36\u0c3f\u0c35\u0c17\u0c3e\u0c2e\u0c3f \u0c2e\u0c41\u0c02\u0c26\u0c41 \u0c2e\u0c28\u0c4d\u0c2e\u0c27\u0c41\u0c21\u0c41 | Ramya Krishna In Bigg Boss | Bigg Boss 3 Telugu |  Nagarjuna",
+      "earlier_10_results": [
+        1954,
+        1983,
+        428,
+        725,
+        2727,
+        15669,
+        32606,
+        16825,
+        872,
+        22966
+      ],
+      "usual_result": 2355.0,
+      "actual_result": 484,
+      "actual_log_ratio": -1.5805716538339942
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-27",
+      "caption": "Masih (Sahabat, Kekasihku)",
+      "earlier_10_results": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "usual_result": 0.0,
+      "actual_result": 307,
+      "actual_log_ratio": 5.730099782973574
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-21",
+      "caption": "I'VE BEEN WAITING SO LONG FOR THESE SHINY POK\u00c9MON! (Safari Zone Montreal)",
+      "earlier_10_results": [
+        148987,
+        422851,
+        268377,
+        80439,
+        221664,
+        120660,
+        193765,
+        243458,
+        208929,
+        203932
+      ],
+      "usual_result": 206430.5,
+      "actual_result": 184924,
+      "actual_log_ratio": -0.1100183007678665
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-29",
+      "caption": "Bus crashes into deli on Long Island",
+      "earlier_10_results": [
+        2710,
+        250,
+        1281,
+        3985,
+        323,
+        993,
+        270,
+        2558,
+        699,
+        1389
+      ],
+      "usual_result": 1137.0,
+      "actual_result": 712,
+      "actual_log_ratio": -0.46754619427198035
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-13",
+      "caption": "Gopi Chand New Moive Launch 2019 | Binu Subramanyam | Mani Sharma | Latest Telugu Movies 2019",
+      "earlier_10_results": [
+        3331,
+        7663,
+        777,
+        57322,
+        340,
+        852,
+        1623,
+        974,
+        573,
+        1601
+      ],
+      "usual_result": 1287.5,
+      "actual_result": 158,
+      "actual_log_ratio": -2.0923298278721885
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-21",
+      "caption": "Top 50 K-Pop Songs Chart - September 2019 Week 1 & 2 Fan Chart",
+      "earlier_10_results": [
+        156,
+        2053,
+        868,
+        1190,
+        1651,
+        2066,
+        1906,
+        883,
+        646,
+        408
+      ],
+      "usual_result": 1036.5,
+      "actual_result": 1791,
+      "actual_log_ratio": 0.5465183414300224
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-29",
+      "caption": "Sydney Prince - Father Take Us Through Live & Direct at YouTube",
+      "earlier_10_results": [
+        753,
+        344,
+        357,
+        239,
+        196,
+        169,
+        165,
+        243,
+        183,
+        326
+      ],
+      "usual_result": 241.0,
+      "actual_result": 179,
+      "actual_log_ratio": -0.2959808752664761
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-20",
+      "caption": "Let's Play - Farm Heroes Super Saga (Level 11 - 25)",
+      "earlier_10_results": [
+        370,
+        522,
+        284,
+        205,
+        549,
+        136,
+        53,
+        37,
+        62,
+        45
+      ],
+      "usual_result": 170.5,
+      "actual_result": 200,
+      "actual_log_ratio": 0.15872164145308118
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-13",
+      "caption": "Prabhas and Allu Arjun at Hero Gopi Chand Son Viyaan Birthday Celebrations | Gossip Adda",
+      "earlier_10_results": [
+        3750,
+        1416,
+        2593,
+        21889,
+        9000,
+        55703,
+        4977,
+        21267,
+        2840,
+        6187
+      ],
+      "usual_result": 5582.0,
+      "actual_result": 3250,
+      "actual_log_ratio": -0.540763625006455
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-21",
+      "caption": "Slipknot - Eyeless (Live Rock am Ring 2009) (HD)",
+      "earlier_10_results": [
+        2434,
+        105,
+        114,
+        55,
+        107,
+        131,
+        331,
+        200,
+        209,
+        5908
+      ],
+      "usual_result": 165.5,
+      "actual_result": 177,
+      "actual_log_ratio": 0.06678824087158673
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-24",
+      "caption": "Actress Jamuna Shocking Comments On Mahanati Movie | Savitri | Jamuna Interview | NewsQube",
+      "earlier_10_results": [
+        312,
+        2025,
+        1368,
+        359,
+        1961,
+        5760,
+        3762,
+        1513,
+        558,
+        1045
+      ],
+      "usual_result": 1440.5,
+      "actual_result": 10775,
+      "actual_log_ratio": 2.011637201011743
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-12",
+      "caption": "I GOT DISRESPECTED ON THE MONKEY APP (he called me a what?!)",
+      "earlier_10_results": [
+        518,
+        539,
+        760,
+        345,
+        588,
+        657,
+        610,
+        365,
+        487,
+        569
+      ],
+      "usual_result": 554.0,
+      "actual_result": 41899,
+      "actual_log_ratio": 4.324072992163795
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-29",
+      "caption": "Vontaze Burfict Laughs After Getting Ejected For Dirty Hit",
+      "earlier_10_results": [
+        1064,
+        2550,
+        16721,
+        7025,
+        542,
+        1409,
+        6544,
+        9341,
+        943,
+        818
+      ],
+      "usual_result": 1979.5,
+      "actual_result": 1213645,
+      "actual_log_ratio": 6.418034992993575
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-08-30",
+      "caption": "Tasty Masala Bel (Wood Apple) Bengali Yummy street Food Kodbel @ Tk 30",
+      "earlier_10_results": [
+        13705,
+        8069,
+        9238,
+        11418,
+        21422,
+        7232,
+        13357,
+        5674,
+        9672,
+        7183
+      ],
+      "usual_result": 9455.0,
+      "actual_result": 201426,
+      "actual_log_ratio": 3.058777572204287
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-08-30",
+      "caption": "We Irritated ;Ray Sipe;Comedy;Parody; @#$TIKTOK@#$",
+      "earlier_10_results": [
+        1634,
+        870,
+        2063,
+        808,
+        1295,
+        1311,
+        1236,
+        3706,
+        892,
+        785
+      ],
+      "usual_result": 1265.5,
+      "actual_result": 1308,
+      "actual_log_ratio": 0.03300629646817008
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-03",
+      "caption": "Nintendo Direct Announced By Nintendo",
+      "earlier_10_results": [
+        24317,
+        6999,
+        4729,
+        4686,
+        1944,
+        6159,
+        3550,
+        2549,
+        4136,
+        2663
+      ],
+      "usual_result": 4411.0,
+      "actual_result": 4810,
+      "actual_log_ratio": 0.08657686132606056
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-06",
+      "caption": "MHW Iceborne Friendly Pointer Trophy / Achievement Guide (Creature pointing at something)",
+      "earlier_10_results": [
+        2348,
+        1319,
+        2937,
+        1549,
+        1771,
+        3307,
+        2389,
+        6209,
+        5631,
+        723
+      ],
+      "usual_result": 2368.5,
+      "actual_result": 4572,
+      "actual_log_ratio": 0.6574904822504122
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-17",
+      "caption": "Brown Color Grading In Photoshop | Free Preset Included",
+      "earlier_10_results": [
+        1594,
+        2358,
+        1775,
+        4508,
+        4690,
+        4806,
+        1701,
+        1802,
+        2346,
+        1365
+      ],
+      "usual_result": 2074.0,
+      "actual_result": 3818,
+      "actual_log_ratio": 0.6100274545607175
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-04",
+      "caption": "More speed cameras in place as New York City school year begins",
+      "earlier_10_results": [
+        13683,
+        1607,
+        4062,
+        2613,
+        272,
+        2012,
+        1569,
+        1915,
+        1380,
+        1810
+      ],
+      "usual_result": 1862.5,
+      "actual_result": 686,
+      "actual_log_ratio": -0.9978774266969638
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-07",
+      "caption": "CLG vs CG | Game 3 | LCS Regional Qualifier Round 2 | Counter Logic Gaming vs. Clutch Gaming (2019)",
+      "earlier_10_results": [
+        43374,
+        2040,
+        6594,
+        5140,
+        8105,
+        5528,
+        102140,
+        73233,
+        108345,
+        37546
+      ],
+      "usual_result": 22825.5,
+      "actual_result": 8769,
+      "actual_log_ratio": -0.9565853353527607
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-21",
+      "caption": "Bellows Club Whiskey vs. Gran Legacy",
+      "earlier_10_results": [
+        75,
+        460,
+        240,
+        213,
+        62,
+        357,
+        242,
+        239,
+        74,
+        253
+      ],
+      "usual_result": 239.5,
+      "actual_result": 79,
+      "actual_log_ratio": -1.1006934548719343
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-06",
+      "caption": "2.00 PM | Railway NTPC 2019 | RRB NTPC 2019 | Exam Prep : Arithmetic - Time & Work By Ajay Sir",
+      "earlier_10_results": [
+        1090,
+        2133,
+        3863,
+        1617,
+        2303,
+        3501,
+        732,
+        3428,
+        6941,
+        2519
+      ],
+      "usual_result": 2411.0,
+      "actual_result": 3964,
+      "actual_log_ratio": 0.49704957622187235
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-16",
+      "caption": "Bhoomi Putra (Annai Bhoomi) I Hindi Dubbed New Movie HD I Vijaykant, Nalini",
+      "earlier_10_results": [
+        2485,
+        2411,
+        14661,
+        3839,
+        4384,
+        957037,
+        4344,
+        3663,
+        12561,
+        19551
+      ],
+      "usual_result": 4364.0,
+      "actual_result": 2589,
+      "actual_log_ratio": -0.5219603135801192
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-03",
+      "caption": "How To Pronounce Jussie Smollett",
+      "earlier_10_results": [
+        47,
+        30,
+        103,
+        214,
+        65,
+        72,
+        236,
+        114,
+        89,
+        92
+      ],
+      "usual_result": 90.5,
+      "actual_result": 111,
+      "actual_log_ratio": 0.20215989901361894
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-14",
+      "caption": "Borderlands 3 Head Case Side Mission LVL 6",
+      "earlier_10_results": [
+        2447,
+        1955,
+        341,
+        6827,
+        4572,
+        3620,
+        17080,
+        30451,
+        18543,
+        7119
+      ],
+      "usual_result": 5699.5,
+      "actual_result": 584,
+      "actual_log_ratio": -2.276697322041918
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-26",
+      "caption": "A fully-furnished one-bedroom at the fabulous new Old Town Park",
+      "earlier_10_results": [
+        2540,
+        1038,
+        493,
+        974,
+        554,
+        766,
+        1418,
+        921,
+        1610,
+        1095
+      ],
+      "usual_result": 1006.0,
+      "actual_result": 839,
+      "actual_log_ratio": -0.18132900088120302
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-27",
+      "caption": "Hearts Of Iron IV - Hungria en DIRECTO",
+      "earlier_10_results": [
+        777,
+        470,
+        467,
+        1098,
+        357,
+        764,
+        710,
+        817,
+        706,
+        632
+      ],
+      "usual_result": 708.0,
+      "actual_result": 988,
+      "actual_log_ratio": 0.33283880509058467
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-20",
+      "caption": "\u0928\u0935\u0930\u093e\u0924\u094d\u0930\u093f \u092e\u0947\u0902 \u092a\u0939\u0928\u0947 \u0907\u0938 \u0924\u0930\u0940\u0915\u0947 \u0915\u0947 indowestern outfit/festiv season at outfit ideas",
+      "earlier_10_results": [
+        13148,
+        2196,
+        3321,
+        4578,
+        2486,
+        2512,
+        2016,
+        2027,
+        6597,
+        1696
+      ],
+      "usual_result": 2499.0,
+      "actual_result": 2905,
+      "actual_log_ratio": 0.1504868332739362
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-06",
+      "caption": "Snapdragon! - Plants vs. Zombies: Battle for Neighborville - Gameplay Part 3 (PC)",
+      "earlier_10_results": [
+        42899,
+        72621,
+        56507,
+        28425,
+        61514,
+        42244,
+        216497,
+        49615,
+        30366,
+        93600
+      ],
+      "usual_result": 53061.0,
+      "actual_result": 464188,
+      "actual_log_ratio": 2.168830755700343
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-14",
+      "caption": "Espanoleta (Theme) by Sanz - Grade 2 Classical Guitar",
+      "earlier_10_results": [
+        686,
+        838,
+        2860,
+        4158,
+        2871,
+        2853,
+        2843,
+        2322,
+        2632,
+        3094
+      ],
+      "usual_result": 2848.0,
+      "actual_result": 1702,
+      "actual_log_ratio": -0.5145766538352201
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-14",
+      "caption": "Meghamsh Srihari EMOTIONAL Words about Jr NTR | Meghamsh EXCLUSIVE Interview | NewsQube",
+      "earlier_10_results": [
+        3901,
+        68081,
+        4765,
+        1131,
+        41025,
+        2879,
+        1589,
+        1292,
+        2008,
+        1150
+      ],
+      "usual_result": 2443.5,
+      "actual_result": 558,
+      "actual_log_ratio": -1.4754464088636012
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-18",
+      "caption": "Handling Data Spills with NetApp Secure Purge",
+      "earlier_10_results": [
+        176,
+        185,
+        208,
+        1199,
+        849,
+        151,
+        200,
+        397,
+        961,
+        762
+      ],
+      "usual_result": 302.5,
+      "actual_result": 300,
+      "actual_log_ratio": -0.008271345750677193
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-12",
+      "caption": "Quick Look: Will Shipley",
+      "earlier_10_results": [
+        89,
+        102,
+        174,
+        357,
+        669,
+        832,
+        327,
+        6262,
+        204,
+        211
+      ],
+      "usual_result": 269.0,
+      "actual_result": 549,
+      "actual_log_ratio": 0.7114963192281419
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-26",
+      "caption": "\u0c2e\u0c39\u0c3e\u0c24\u0c4d\u0c2e\u0c41\u0c21\u0c3f \u0c1c\u0c40\u0c35\u0c3f\u0c24 \u0c2a\u0c4d\u0c30\u0c2f\u0c3e\u0c23\u0c02 | Mahatma Gandhi Life Story | Biography | Unknown Secrets | Socialpost",
+      "earlier_10_results": [
+        3615,
+        227,
+        197,
+        194,
+        256,
+        165,
+        270,
+        24351,
+        224,
+        61322
+      ],
+      "usual_result": 241.5,
+      "actual_result": 254,
+      "actual_log_ratio": 0.0502618347808883
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-23",
+      "caption": "The Minecraft Randomized Hunger Games! #8 - Minecraft Modded Minigames | JeromeASF",
+      "earlier_10_results": [
+        87353,
+        114689,
+        124463,
+        105998,
+        139242,
+        87060,
+        62925,
+        123589,
+        153827,
+        132525
+      ],
+      "usual_result": 119139.0,
+      "actual_result": 131542,
+      "actual_log_ratio": 0.0990345221633919
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-13",
+      "caption": "Taking Selfies With My Huskies!! [MALE v Female v Baby!] [EPIC FAIL]",
+      "earlier_10_results": [
+        653069,
+        303819,
+        86622,
+        174159,
+        114003,
+        897428,
+        141227,
+        132342,
+        3035330,
+        159424
+      ],
+      "usual_result": 166791.5,
+      "actual_result": 155592,
+      "actual_log_ratio": -0.06950690129914747
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-21",
+      "caption": "How Fast Can You ESCAPE PRISON In GTA 5?!",
+      "earlier_10_results": [
+        1465892,
+        346364,
+        668320,
+        531913,
+        862553,
+        205993,
+        1138471,
+        298226,
+        290812,
+        436652
+      ],
+      "usual_result": 484282.5,
+      "actual_result": 502113,
+      "actual_log_ratio": 0.03615670650645007
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-02",
+      "caption": "Nichols & Childs Revolving Rifle",
+      "earlier_10_results": [
+        82554,
+        92270,
+        80362,
+        72552,
+        87677,
+        176365,
+        148439,
+        142660,
+        102305,
+        99745
+      ],
+      "usual_result": 96007.5,
+      "actual_result": 82122,
+      "actual_log_ratio": -0.1562186058269319
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-30",
+      "caption": "Robert De Niro, Al Pacino turn out for premiere of 'The Irishman'",
+      "earlier_10_results": [
+        185,
+        1073,
+        894,
+        1586,
+        1019,
+        1588,
+        878,
+        164,
+        787,
+        232
+      ],
+      "usual_result": 886.0,
+      "actual_result": 820,
+      "actual_log_ratio": -0.07732187285715122
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-20",
+      "caption": "Dust: A Tale of the Wired West - PART 9: And So is Your Butt | CHAD & RUSS",
+      "earlier_10_results": [
+        199,
+        358,
+        207,
+        201,
+        211,
+        188,
+        181,
+        168,
+        278,
+        158
+      ],
+      "usual_result": 200.0,
+      "actual_result": 158,
+      "actual_log_ratio": -0.2344007058388443
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-10-01",
+      "caption": "Egypt Protests Continue Despite Government Repression",
+      "earlier_10_results": [
+        5108,
+        7512,
+        1792,
+        65637,
+        8793,
+        1807,
+        3166,
+        6839,
+        9082,
+        5962
+      ],
+      "usual_result": 6400.5,
+      "actual_result": 5348,
+      "actual_log_ratio": -0.17962271035498356
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-28",
+      "caption": "Shiffon Fabric Mirror Work Designer Sarees Different Price Episode- 2600  || Vigneshwara Silks ||",
+      "earlier_10_results": [
+        10722,
+        5621,
+        3725,
+        5956,
+        5014,
+        4969,
+        13910,
+        7800,
+        5629,
+        7753
+      ],
+      "usual_result": 5792.5,
+      "actual_result": 44155,
+      "actual_log_ratio": 2.030992218701125
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-23",
+      "caption": "Krishna Song - Krishna Murari - Prabhat Sangeet song #220",
+      "earlier_10_results": [
+        557,
+        497,
+        4748,
+        1615,
+        901,
+        446,
+        1018,
+        832,
+        630,
+        2523
+      ],
+      "usual_result": 866.5,
+      "actual_result": 4533,
+      "actual_log_ratio": 1.65374431924646
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-08-30",
+      "caption": "How to Improve PC Graphics in Rainbow Six Siege - Nvidia Driver Update - 6News",
+      "earlier_10_results": [
+        75371,
+        92093,
+        172638,
+        68464,
+        137560,
+        47031,
+        245888,
+        113350,
+        222609,
+        23339
+      ],
+      "usual_result": 102721.5,
+      "actual_result": 42226,
+      "actual_log_ratio": -0.8889713507746398
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-07",
+      "caption": "12.00 PM | UP Police SI 2019 | UP Police SI Exam Exam Preparation : Maths-Number System By Rahul Sir",
+      "earlier_10_results": [
+        1617,
+        2303,
+        3501,
+        732,
+        3428,
+        6941,
+        2519,
+        32731,
+        8634,
+        1703
+      ],
+      "usual_result": 2973.5,
+      "actual_result": 2461,
+      "actual_log_ratio": -0.18910192988356161
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-17",
+      "caption": "How to Install WooCommerce Plugin",
+      "earlier_10_results": [
+        15302,
+        984,
+        3474,
+        455,
+        1168,
+        138,
+        39,
+        65,
+        55,
+        169
+      ],
+      "usual_result": 312.0,
+      "actual_result": 42,
+      "actual_log_ratio": -1.9850030748465908
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-04",
+      "caption": "Strong Lager (6% or higher)",
+      "earlier_10_results": [
+        112,
+        445,
+        120,
+        341,
+        367,
+        81,
+        107,
+        250,
+        182,
+        285
+      ],
+      "usual_result": 216.0,
+      "actual_result": 322,
+      "actual_log_ratio": 0.39775496968219703
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-29",
+      "caption": "What If Minecraft Had Pushable Blocks | JeromeASF",
+      "earlier_10_results": [
+        76567,
+        271520,
+        51085,
+        169844,
+        104949,
+        70044,
+        80902,
+        82914,
+        316713,
+        107430
+      ],
+      "usual_result": 93931.5,
+      "actual_result": 65514,
+      "actual_log_ratio": -0.36029731516046987
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-08-29",
+      "caption": "Let's Play - Candy Crush Soda Saga (Level 2488 - 2490)",
+      "earlier_10_results": [
+        362,
+        231,
+        337,
+        339,
+        229,
+        9,
+        7,
+        16,
+        7,
+        11
+      ],
+      "usual_result": 122.5,
+      "actual_result": 111,
+      "actual_log_ratio": -0.09774228477293734
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-14",
+      "caption": "BEST NEW TH12 WAR BASE 2019! *WITH LINK* - Town Hall 12 - Clash of Clans - COC - Anti 2 Star",
+      "earlier_10_results": [
+        9512,
+        2874,
+        4109,
+        4651,
+        6036,
+        5979,
+        21412,
+        5466,
+        6555,
+        9145
+      ],
+      "usual_result": 6007.5,
+      "actual_result": 6073,
+      "actual_log_ratio": 0.01084223325433973
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-12",
+      "caption": "I Got SCAMMED On Ebay But I'm So Happy... I Got TONS Of NEW iPhones!",
+      "earlier_10_results": [
+        5975,
+        63350,
+        551284,
+        17305,
+        17114,
+        19773,
+        12668,
+        12944,
+        19874,
+        8518
+      ],
+      "usual_result": 17209.5,
+      "actual_result": 6241,
+      "actual_log_ratio": -1.0142190188290685
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-04",
+      "caption": "Top 5 Parfums de Marly Fragrances",
+      "earlier_10_results": [
+        46201,
+        94887,
+        111744,
+        106552,
+        65456,
+        65563,
+        35366,
+        161687,
+        29912,
+        131106
+      ],
+      "usual_result": 80225.0,
+      "actual_result": 83012,
+      "actual_log_ratio": 0.03414957017738789
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-27",
+      "caption": "The Adventure of the Beryl Coronet (Part 142)",
+      "earlier_10_results": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "usual_result": 0.0,
+      "actual_result": 0,
+      "actual_log_ratio": 0.0
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-08",
+      "caption": "Adivi Sesh Rapid Fire | Mahesh Babu | Prabhas | Pawan Kalyan | NTR | NewsQube",
+      "earlier_10_results": [
+        3133,
+        574,
+        826,
+        1094,
+        3901,
+        68081,
+        4765,
+        1131,
+        41025,
+        2879
+      ],
+      "usual_result": 3006.0,
+      "actual_result": 1280,
+      "actual_log_ratio": -0.8533018810917948
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-01",
+      "caption": "Coming of the Antichrist",
+      "earlier_10_results": [
+        5494,
+        2374,
+        9486,
+        2509,
+        5022,
+        3274,
+        4546,
+        3968,
+        7163,
+        2701
+      ],
+      "usual_result": 4257.0,
+      "actual_result": 5725,
+      "actual_log_ratio": 0.2962176402046356
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-18",
+      "caption": "How To Pronounce Paraclete",
+      "earlier_10_results": [
+        44,
+        29,
+        23,
+        30,
+        38,
+        39,
+        37,
+        196,
+        96,
+        66
+      ],
+      "usual_result": 38.5,
+      "actual_result": 39,
+      "actual_log_ratio": 0.012578782206860185
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-24",
+      "caption": "2020 BMW X6 M50i  - Exterior And Interior - IAA Frankfurt 2019",
+      "earlier_10_results": [
+        6304,
+        14254,
+        8160,
+        2665,
+        2836,
+        4749,
+        2255,
+        1425,
+        4125,
+        5216
+      ],
+      "usual_result": 4437.0,
+      "actual_result": 9601,
+      "actual_log_ratio": 0.7717675855983465
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-06",
+      "caption": "NEW FLYING HELICOPTER, ROCKET LAUNCHERS AND MORE! LEAK FOOTAGE PUBG MOBILE 0.15.0!",
+      "earlier_10_results": [
+        7130,
+        6262,
+        2740,
+        2328,
+        53346,
+        5523,
+        5361,
+        3403,
+        4143,
+        5123
+      ],
+      "usual_result": 5242.0,
+      "actual_result": 4673,
+      "actual_log_ratio": -0.11487861747372949
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-21",
+      "caption": "How To Pronounce Azerbaijan",
+      "earlier_10_results": [
+        89,
+        72,
+        186,
+        131,
+        56,
+        63,
+        41,
+        296,
+        120,
+        76
+      ],
+      "usual_result": 82.5,
+      "actual_result": 38,
+      "actual_log_ratio": -0.7612849857271633
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-22",
+      "caption": "4 FOOT MONSTERS (My Best Day of Fishing)",
+      "earlier_10_results": [
+        73684,
+        90983,
+        80043,
+        91192,
+        194244,
+        184691,
+        105544,
+        58529,
+        77616,
+        68113
+      ],
+      "usual_result": 85513.0,
+      "actual_result": 106664,
+      "actual_log_ratio": 0.221012976775189
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-08",
+      "caption": "This Is My OFFICIAL Custom Jumpshot! This Is The Best Jumpshot In NBA 2k20 Even W/O Shooting Badges",
+      "earlier_10_results": [
+        14653,
+        1074,
+        2104,
+        996,
+        437,
+        433,
+        1158,
+        562,
+        3069,
+        909
+      ],
+      "usual_result": 1035.0,
+      "actual_result": 2535,
+      "actual_log_ratio": 0.8952208927376881
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-26",
+      "caption": "Song-writing: A Whistle-stop Tour",
+      "earlier_10_results": [
+        1415,
+        664,
+        731,
+        565,
+        397,
+        1970,
+        576,
+        351,
+        397,
+        333
+      ],
+      "usual_result": 570.5,
+      "actual_result": 427,
+      "actual_log_ratio": -0.2891412876530685
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-14",
+      "caption": "\ud83d\udd2e NO GUIDANCE RITUAL \ud83d\udec0\ud83c\udffd Pisces Full Moon 2019 #spiritualbathandchill",
+      "earlier_10_results": [
+        19925,
+        4315,
+        50432,
+        19237,
+        20936,
+        22018,
+        23401,
+        31977,
+        48781,
+        33941
+      ],
+      "usual_result": 22709.5,
+      "actual_result": 12437,
+      "actual_log_ratio": -0.6020710699261218
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-11",
+      "caption": "Super Kirby Clash Playthrough Part 6 (FINALE)",
+      "earlier_10_results": [
+        542,
+        396,
+        819,
+        375,
+        2424,
+        628,
+        1397,
+        454,
+        900,
+        18158
+      ],
+      "usual_result": 723.5,
+      "actual_result": 6888,
+      "actual_log_ratio": 2.252199453832459
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-28",
+      "caption": "Book 1, Chapter 16: Husband and Wife (Part 8)",
+      "earlier_10_results": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        7,
+        2
+      ],
+      "usual_result": 0.0,
+      "actual_result": 0,
+      "actual_log_ratio": 0.0
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-12",
+      "caption": "ROYALE PASS SEASON 9 IS HERE! THE BEST REWARDS YET IN PUBG MOBILE ROYALE PASS!",
+      "earlier_10_results": [
+        2328,
+        53346,
+        5523,
+        5361,
+        3403,
+        4143,
+        5123,
+        5980,
+        4604,
+        6516
+      ],
+      "usual_result": 5242.0,
+      "actual_result": 3954,
+      "actual_log_ratio": -0.28191325237077847
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-28",
+      "caption": "\u0baa\u0bbe\u0ba4\u0bcd\u0ba4\u0bbf\u0bb0\u0bae\u0bcd \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd \u0ba4\u0bc1\u0ba3\u0bbf \u0ba4\u0bc1\u0bb5\u0bc8\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd \u0ba4\u0bbf\u0bb0\u0bb5\u0bae\u0bcd - HEALER BASKAR",
+      "earlier_10_results": [
+        9548,
+        21080,
+        6307,
+        12162,
+        5706,
+        9846,
+        62863,
+        17195,
+        36864,
+        90778
+      ],
+      "usual_result": 14678.5,
+      "actual_result": 38379,
+      "actual_log_ratio": 0.9610845279187415
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-10-02",
+      "caption": "\u0c30\u0c3e\u0c28\u0c41\u0c28\u0c4d\u0c28 \u0c15\u0c4a\u0c28\u0c4d\u0c28\u0c3f \u0c28\u0c46\u0c32\u0c32\u0c4d\u0c32\u0c4b \u0c32\u0c15\u0c4d\u0c37 \u0c09\u0c26\u0c4d\u0c2f\u0c4b\u0c17\u0c3e\u0c32\u0c41..AP CM YS Jagan Launches First Grama Sachivalayam",
+      "earlier_10_results": [
+        1088,
+        59815,
+        22659,
+        667119,
+        135869,
+        4144,
+        6006,
+        6144,
+        13962,
+        2299
+      ],
+      "usual_result": 10053.0,
+      "actual_result": 262,
+      "actual_log_ratio": -3.643571812074756
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-03",
+      "caption": "Pokemon Masters - Gameplay Walkthrough Part 5 - Chapter 5: The High-Flying Girl! Skyla! (iOS)",
+      "earlier_10_results": [
+        19661,
+        53971,
+        64795,
+        40878,
+        18854,
+        53589,
+        42899,
+        72621,
+        56507,
+        28425
+      ],
+      "usual_result": 48244.0,
+      "actual_result": 28439,
+      "actual_log_ratio": -0.528495590537307
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-08-31",
+      "caption": "Minecraft YouTuber CURSED UHC #3 (Season 21) - How To Win a UHC | JeromeASF",
+      "earlier_10_results": [
+        100635,
+        151713,
+        89877,
+        287542,
+        342456,
+        82232,
+        71570,
+        79098,
+        73032,
+        136445
+      ],
+      "usual_result": 95256.0,
+      "actual_result": 96101,
+      "actual_log_ratio": 0.008831625294072875
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-25",
+      "caption": "Daymare 1998 PART 6 [4K PC ULTRA Graphics]",
+      "earlier_10_results": [
+        264,
+        227,
+        237,
+        80,
+        110,
+        62,
+        66,
+        79,
+        321,
+        88
+      ],
+      "usual_result": 99.0,
+      "actual_result": 28,
+      "actual_log_ratio": -1.2378743560016174
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-08-30",
+      "caption": "Post Game Lobby - LEC Playoffs Round 2 | Rogue vs. Schalke 04  (Summer 2019)",
+      "earlier_10_results": [
+        17969,
+        13194,
+        21512,
+        1991,
+        21380,
+        16587,
+        11942,
+        36469,
+        47778,
+        35766
+      ],
+      "usual_result": 19674.5,
+      "actual_result": 2973,
+      "actual_log_ratio": -1.8894663589032097
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-19",
+      "caption": "AIRPLANE MODE Trailer (2019) Logan Paul, King Bach, Amanda Cerny",
+      "earlier_10_results": [
+        28150,
+        123991,
+        10029,
+        8809,
+        7500,
+        69723,
+        10890,
+        122905,
+        7300,
+        61001
+      ],
+      "usual_result": 19520.0,
+      "actual_result": 7325,
+      "actual_log_ratio": -0.980061144824334
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-27",
+      "caption": "BEEFY CHEESE QUESADILLA. Done Right",
+      "earlier_10_results": [
+        135381,
+        167038,
+        146356,
+        87422,
+        139010,
+        177716,
+        212285,
+        149681,
+        265052,
+        201818
+      ],
+      "usual_result": 158359.5,
+      "actual_result": 148060,
+      "actual_log_ratio": -0.0672497285851308
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-10-01",
+      "caption": "Only for Shop Visitors Latest Fancy Ikkath Border Sarees Price-720/- || Episode-2607",
+      "earlier_10_results": [
+        4595,
+        6486,
+        8491,
+        4984,
+        7730,
+        8327,
+        10089,
+        5334,
+        17533,
+        8502
+      ],
+      "usual_result": 8028.5,
+      "actual_result": 8076,
+      "actual_log_ratio": 0.005898256940750634
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-08",
+      "caption": "\u0930\u093e\u0924 \u092e\u0947\u0902 \u0907\u0938\u0947 \u0932\u0917\u093e \u0932\u094b \u0938\u0941\u092c\u0939 \u0924\u0915 \u0936\u0930\u0940\u0930 \u0915\u0947 \u092c\u093e\u0932 \u091c\u0921\u093c \u0915\u0947 \u0928\u093f\u091a\u0947 \u092b\u0947\u0932 \u091c\u093e\u092f\u0947\u0917\u0947 / Remove All Unwanted Hair",
+      "earlier_10_results": [
+        9127,
+        6309,
+        5916,
+        3440,
+        7183,
+        5878,
+        10716,
+        4754,
+        5973,
+        6105
+      ],
+      "usual_result": 6039.0,
+      "actual_result": 5761,
+      "actual_log_ratio": -0.04711937528438684
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-06",
+      "caption": "Mahamuni Public Review | Mahamuni Movie Review | Arya | Mahima nambiyar | Shanthakumar",
+      "earlier_10_results": [
+        1635756,
+        83444,
+        2211,
+        1235,
+        72136,
+        6419,
+        3271,
+        7967,
+        3040,
+        3781
+      ],
+      "usual_result": 5100.0,
+      "actual_result": 90988,
+      "actual_log_ratio": 2.881302021148712
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-11",
+      "caption": "NEWS UPDATE: Blaster Only Event, No Heroes, Felucia CT Next Week & More - Battlefront 2",
+      "earlier_10_results": [
+        14910,
+        20857,
+        26152,
+        80157,
+        51327,
+        124786,
+        43537,
+        71653,
+        19064,
+        31050
+      ],
+      "usual_result": 37293.5,
+      "actual_result": 18599,
+      "actual_log_ratio": -0.6956842819752297
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-29",
+      "caption": "Favorite Rides at Universal Orlando | New Number One! | Rix Top Six Party Time Excellent",
+      "earlier_10_results": [
+        48051,
+        4960,
+        11108,
+        9236,
+        15226,
+        18318,
+        3965,
+        6297,
+        53678,
+        15316
+      ],
+      "usual_result": 13167.0,
+      "actual_result": 15735,
+      "actual_log_ratio": 0.17816143715204405
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-02",
+      "caption": "\ud83d\udcb8 CASINO SLOTS + BONUS HUNTING! \ud83d\udcb8 - Write !nosticky1 & 4 in chat for best casino bonuses!",
+      "earlier_10_results": [
+        17611,
+        17828,
+        17063,
+        13993,
+        21208,
+        19725,
+        13527,
+        36971,
+        13153,
+        18424
+      ],
+      "usual_result": 17719.5,
+      "actual_result": 14572,
+      "actual_log_ratio": -0.19555165993158052
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-29",
+      "caption": "I Built a World of Uneducated Losers - The Juice of God's Future",
+      "earlier_10_results": [
+        1124610,
+        346886,
+        1011095,
+        682008,
+        925683,
+        557426,
+        1172090,
+        1373897,
+        690368,
+        581566
+      ],
+      "usual_result": 808025.5,
+      "actual_result": 637049,
+      "actual_log_ratio": -0.2377467095855977
+    },
+    {
+      "split": "test_seen",
+      "date": "2019-09-13",
+      "caption": "Girl Group Inc: Love Kpop Idol (KEEP UP, NATSUKI)",
+      "earlier_10_results": [
+        4,
+        3,
+        10,
+        13,
+        8,
+        8,
+        9,
+        12,
+        11,
+        9
+      ],
+      "usual_result": 9.0,
+      "actual_result": 53,
+      "actual_log_ratio": 1.6863989535702288
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-06",
+      "caption": "I  DID NOT TELL ANYONE WHAT I TURN INTO WHEN I WANT TO REVENGE - NIGERIAN MOVIE",
+      "earlier_10_results": [
+        2722,
+        1419,
+        2985,
+        83207,
+        2553,
+        2803,
+        2125,
+        1250,
+        85014,
+        1484
+      ],
+      "usual_result": 2637.5,
+      "actual_result": 2701,
+      "actual_log_ratio": 0.02378166567442169
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-03",
+      "caption": "Subway Surfers Barcelona 2019 vs Dubai Android Gameplay",
+      "earlier_10_results": [
+        46370,
+        3617,
+        10029,
+        4119,
+        5077,
+        12670,
+        19695,
+        7892,
+        5994,
+        7967
+      ],
+      "usual_result": 7929.5,
+      "actual_result": 2969,
+      "actual_log_ratio": -0.9821541325468693
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-19",
+      "caption": "A Day In The Life Of Katya Elise Henry",
+      "earlier_10_results": [
+        83462,
+        148591,
+        42954,
+        286160,
+        50509,
+        53365,
+        33789,
+        43396,
+        187256,
+        38893
+      ],
+      "usual_result": 51937.0,
+      "actual_result": 160624,
+      "actual_log_ratio": 1.129021756124681
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-08-29",
+      "caption": "Baumkuchen End/Eve [Music Box]",
+      "earlier_10_results": [
+        1175,
+        645,
+        886,
+        1726,
+        1127,
+        1303,
+        414,
+        281,
+        2351,
+        350
+      ],
+      "usual_result": 1006.5,
+      "actual_result": 1922,
+      "actual_log_ratio": 0.6464144517679417
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-10-01",
+      "caption": "'Karwaan Banta Gaya' | Majrooh Sultanpuri | Rekhta Studio",
+      "earlier_10_results": [
+        1968,
+        909,
+        3348,
+        8169,
+        5515,
+        1159,
+        7047,
+        6139,
+        43658,
+        1394
+      ],
+      "usual_result": 4431.5,
+      "actual_result": 3562,
+      "actual_log_ratio": -0.21836087234252693
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-30",
+      "caption": "Paper print out accessories for dioramas and toy photography! Everything you need to know",
+      "earlier_10_results": [
+        409,
+        889,
+        587,
+        1295,
+        1097,
+        349,
+        114,
+        2012,
+        430,
+        452
+      ],
+      "usual_result": 519.5,
+      "actual_result": 462,
+      "actual_log_ratio": -0.11706283396878947
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-23",
+      "caption": "Valenti Show - Michigan Is Only A Regional Program",
+      "earlier_10_results": [
+        3754,
+        2954,
+        9428,
+        879,
+        4541,
+        1177,
+        1223,
+        5438,
+        848,
+        26211
+      ],
+      "usual_result": 3354.0,
+      "actual_result": 56634,
+      "actual_log_ratio": 2.8261753982290316
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-07",
+      "caption": "Subway Surfers Barcelona 2019 vs Bali Android Gameplay",
+      "earlier_10_results": [
+        12670,
+        19695,
+        7892,
+        5994,
+        7967,
+        3862,
+        7845,
+        11176,
+        14351,
+        6372
+      ],
+      "usual_result": 7929.5,
+      "actual_result": 5104,
+      "actual_log_ratio": -0.4404956337448486
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-20",
+      "caption": "Paleozoic, Sky Striker, True King Dinos, & Mekk-Knight - Yu-Gi-Oh! Top Deck Profiles September 2019",
+      "earlier_10_results": [
+        5834,
+        3306,
+        8010,
+        5033,
+        3264,
+        8360,
+        4109,
+        4075,
+        8826,
+        6464
+      ],
+      "usual_result": 5433.5,
+      "actual_result": 3414,
+      "actual_log_ratio": -0.4645900269983511
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-27",
+      "caption": "I STOCK MY POND WITH NEW FISH (  GROW OUT TANK )",
+      "earlier_10_results": [
+        133585,
+        95161,
+        34178,
+        23382,
+        321905,
+        76877,
+        56484,
+        34414,
+        38732,
+        44491
+      ],
+      "usual_result": 50487.5,
+      "actual_result": 54902,
+      "actual_log_ratio": 0.08382240425498552
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-05",
+      "caption": "Karsch and Anderson - Bold NFL Predictions",
+      "earlier_10_results": [
+        2733,
+        3373,
+        2556,
+        6766,
+        1760,
+        3693,
+        5344,
+        9847,
+        2050,
+        3298
+      ],
+      "usual_result": 3335.5,
+      "actual_result": 1223,
+      "actual_log_ratio": -1.0027981692713899
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-02",
+      "caption": "New UpDate My Talking Tom vs Talking Tom Gold Run Android Gameplay 2019",
+      "earlier_10_results": [
+        5690,
+        46370,
+        3617,
+        10029,
+        4119,
+        5077,
+        12670,
+        19695,
+        7892,
+        5994
+      ],
+      "usual_result": 6943.0,
+      "actual_result": 14170,
+      "actual_log_ratio": 0.7133196454846844
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-13",
+      "caption": "How to Make a Fish from Coconut Leaf for Toy that Easy",
+      "earlier_10_results": [
+        190,
+        73,
+        179,
+        48,
+        55,
+        69,
+        459,
+        56,
+        117,
+        528708
+      ],
+      "usual_result": 95.0,
+      "actual_result": 129,
+      "actual_log_ratio": 0.30318625898774626
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-14",
+      "caption": "Lullaby for Babies To Go To Sleep Baby Lullaby Songs Go To Sleep Lullaby Baby Songs Baby Sleep Music",
+      "earlier_10_results": [
+        79043,
+        16200,
+        84900,
+        39141,
+        45715,
+        14672,
+        42660,
+        45540,
+        378245,
+        45479
+      ],
+      "usual_result": 45509.5,
+      "actual_result": 38021,
+      "actual_log_ratio": -0.17977812899511592
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-08",
+      "caption": "Drops of Misery/Yuuhei Satellite [Music Box]",
+      "earlier_10_results": [
+        1119,
+        1125,
+        245,
+        768,
+        1161,
+        689,
+        193,
+        282,
+        769,
+        307
+      ],
+      "usual_result": 728.5,
+      "actual_result": 473,
+      "actual_log_ratio": -0.4311520462677638
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-05",
+      "caption": "NOBODY BELIEVE ME WHEN I TELL THEM WHAT MY HUSBAND TURN INTO EVERYNIGHT IN THE ROOM3- NIGERIAN MOVIE",
+      "earlier_10_results": [
+        912,
+        1637,
+        3410,
+        1091,
+        2722,
+        1419,
+        2985,
+        83207,
+        2553,
+        2803
+      ],
+      "usual_result": 2637.5,
+      "actual_result": 3512,
+      "actual_log_ratio": 0.28625979942010454
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-11",
+      "caption": "is the Blue Milk Disney Worlds Galaxys Edge worth the $8 ?",
+      "earlier_10_results": [
+        761,
+        603,
+        111,
+        124,
+        107,
+        409,
+        889,
+        587,
+        1295,
+        1097
+      ],
+      "usual_result": 595.0,
+      "actual_result": 349,
+      "actual_log_ratio": -0.5323075125818905
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-08",
+      "caption": "Live chat! Favorite factory guitar? Better than custom?",
+      "earlier_10_results": [
+        953,
+        2677,
+        893,
+        1000,
+        2149,
+        1236,
+        1449,
+        821,
+        1589,
+        1024
+      ],
+      "usual_result": 1130.0,
+      "actual_result": 930,
+      "actual_log_ratio": -0.19459819883905335
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-03",
+      "caption": "Colin Sexton\u2019s Defense Be Like\u2026 | BdotAdot5",
+      "earlier_10_results": [
+        6607,
+        15033,
+        13363,
+        40753,
+        66498,
+        11035,
+        20093,
+        89730,
+        24578,
+        113013
+      ],
+      "usual_result": 22335.5,
+      "actual_result": 60486,
+      "actual_log_ratio": 0.9962063541983431
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-27",
+      "caption": "God Is Not a Hard Taskmaster to Those Who Obey by James Jennings",
+      "earlier_10_results": [
+        3364,
+        1685,
+        592,
+        5956,
+        381,
+        1941,
+        2722,
+        1807,
+        1977,
+        1311
+      ],
+      "usual_result": 1874.0,
+      "actual_result": 407,
+      "actual_log_ratio": -1.5250967640003494
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-28",
+      "caption": "Shroud React to New Apex Legends Season 3 New Map Gameplay Trailer",
+      "earlier_10_results": [
+        10108,
+        189746,
+        26538,
+        27531,
+        171946,
+        11453,
+        27364,
+        129949,
+        44397,
+        39738
+      ],
+      "usual_result": 33634.5,
+      "actual_result": 110143,
+      "actual_log_ratio": 1.1862065437544762
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-10-02",
+      "caption": "Katikkiro Mayiga akyalidde Omukadde Kalaala eyadduka n'amalako emisinde gy'amazaalibwa ga  Kabaka",
+      "earlier_10_results": [
+        14,
+        38,
+        45,
+        21,
+        24,
+        27,
+        13,
+        16,
+        17,
+        19
+      ],
+      "usual_result": 20.0,
+      "actual_result": 2017,
+      "actual_log_ratio": 4.565339763190131
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-30",
+      "caption": "LEGO Hidden Side Mystery Unboxing!",
+      "earlier_10_results": [
+        17852,
+        112325,
+        8529,
+        17880,
+        41485,
+        61564,
+        13336,
+        20340,
+        11186,
+        41133
+      ],
+      "usual_result": 19110.0,
+      "actual_result": 12721,
+      "actual_log_ratio": -0.4069313072502317
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-28",
+      "caption": "Nacrene City/Pok\u00e9mon Black & White [Music Box]",
+      "earlier_10_results": [
+        803,
+        1640,
+        1006,
+        289,
+        6287,
+        1656,
+        1493,
+        590,
+        666,
+        712
+      ],
+      "usual_result": 904.5,
+      "actual_result": 1197,
+      "actual_log_ratio": 0.27992150135192667
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-10-01",
+      "caption": "(Audio) Prayer and Fasting by David Wilkerson",
+      "earlier_10_results": [
+        2722,
+        1807,
+        1977,
+        1311,
+        1451,
+        723,
+        569,
+        1721,
+        1653,
+        275
+      ],
+      "usual_result": 1552.0,
+      "actual_result": 1605,
+      "actual_log_ratio": 0.03355807135801984
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-04",
+      "caption": "Summit1g Store Heist Kiki Captive Gta 5 Rp NoPixel (All Angles)",
+      "earlier_10_results": [
+        2140,
+        2991,
+        75188,
+        1537,
+        21928,
+        35201,
+        14646,
+        8491,
+        4864,
+        16992
+      ],
+      "usual_result": 11568.5,
+      "actual_result": 7466,
+      "actual_log_ratio": -0.43787901300646176
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-19",
+      "caption": "NEW PATCH - PET SYSTEM + OVERLORDS REMOVED!? - World of Kings",
+      "earlier_10_results": [
+        2551,
+        4065,
+        4921,
+        3176,
+        2658,
+        2378,
+        9328,
+        1950,
+        1923,
+        3332
+      ],
+      "usual_result": 2917.0,
+      "actual_result": 4316,
+      "actual_log_ratio": 0.3916622664727466
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-08-30",
+      "caption": "Comey's Troubles Just Beginning",
+      "earlier_10_results": [
+        3346,
+        2602,
+        7519,
+        4542,
+        1787,
+        2922,
+        2609,
+        509,
+        3444,
+        2930
+      ],
+      "usual_result": 2926.0,
+      "actual_result": 2252,
+      "actual_log_ratio": -0.2617153462596414
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-17",
+      "caption": "Beast Metropolis/Touhou Kikeijuu \uff5e Wily Beast and Weakest Creature. [Music Box]",
+      "earlier_10_results": [
+        980,
+        245,
+        411,
+        12148,
+        662,
+        9235,
+        1797,
+        271,
+        529,
+        839
+      ],
+      "usual_result": 750.5,
+      "actual_result": 834,
+      "actual_log_ratio": 0.10536051565782635
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-06",
+      "caption": "Drdisrespect Tries New Tom Clancy's Ghost Recon Breakpoint Beta",
+      "earlier_10_results": [
+        1537,
+        21928,
+        35201,
+        14646,
+        8491,
+        4864,
+        16992,
+        7693,
+        2127,
+        39082
+      ],
+      "usual_result": 11568.5,
+      "actual_result": 39917,
+      "actual_log_ratio": 1.238455024927779
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-08-31",
+      "caption": "Nibiru Strikes Down Orcust - This Can Be Insane!",
+      "earlier_10_results": [
+        4725,
+        4697,
+        3637,
+        3810,
+        5339,
+        1674,
+        4545,
+        3507,
+        2465,
+        1929
+      ],
+      "usual_result": 3723.5,
+      "actual_result": 4582,
+      "actual_log_ratio": 0.2074211908927931
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-28",
+      "caption": "Exodia Incarnate Control - Yu-Gi-Oh! Deck Profile September 2019",
+      "earlier_10_results": [
+        4450,
+        3803,
+        2860,
+        2755,
+        3414,
+        4781,
+        9225,
+        997,
+        1509,
+        2768
+      ],
+      "usual_result": 3137.0,
+      "actual_result": 2434,
+      "actual_log_ratio": -0.25363889777628773
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-18",
+      "caption": "Mr.Chang WIns Everything in Gambling Gta 5 Roleplay",
+      "earlier_10_results": [
+        9430,
+        4521,
+        14480,
+        21938,
+        4133,
+        27876,
+        8185,
+        9845,
+        34452,
+        4020
+      ],
+      "usual_result": 9637.5,
+      "actual_result": 7295,
+      "actual_log_ratio": -0.2784392420834787
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-11",
+      "caption": "Apryl Jones PREGNANT from Fizz?? + Nicki Minaj and Lori Harvey drama! | Yikes!",
+      "earlier_10_results": [
+        56076,
+        27734,
+        30999,
+        45716,
+        23193,
+        27713,
+        52235,
+        91464,
+        24439,
+        140520
+      ],
+      "usual_result": 38357.5,
+      "actual_result": 93016,
+      "actual_log_ratio": 0.8858061261289304
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-08-30",
+      "caption": "Summit1g City Vault And Fleeca Bank Heist Car Swap Plan Gta 5 Rp Nopixel (All Angles)",
+      "earlier_10_results": [
+        47363,
+        34016,
+        19268,
+        27259,
+        51421,
+        13480,
+        59661,
+        15656,
+        4715,
+        149562
+      ],
+      "usual_result": 30637.5,
+      "actual_result": 39082,
+      "actual_log_ratio": 0.2434302017768122
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-04",
+      "caption": "Escaping The Taskmasters by Carter Conlon",
+      "earlier_10_results": [
+        4868,
+        1469,
+        1864,
+        4813,
+        1072,
+        1090,
+        1216,
+        4782,
+        1019,
+        1367
+      ],
+      "usual_result": 1418.0,
+      "actual_result": 4017,
+      "actual_log_ratio": 1.040831868214837
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-30",
+      "caption": "Okutulugunya Abaana, Abaana Bangi Bakyatulugunyizibwa Bazadde Baabwe",
+      "earlier_10_results": [
+        214,
+        151,
+        75,
+        116,
+        127,
+        1671,
+        249,
+        56,
+        87,
+        2106
+      ],
+      "usual_result": 139.0,
+      "actual_result": 15,
+      "actual_log_ratio": -2.169053700369523
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-08-31",
+      "caption": "Diddy and Lori Harvey have SPLIT! + Joseline, Rick Ross, and Future's baby momma drama",
+      "earlier_10_results": [
+        41498,
+        41536,
+        7381,
+        11781,
+        110903,
+        14839,
+        56076,
+        27734,
+        30999,
+        45716
+      ],
+      "usual_result": 36248.5,
+      "actual_result": 91464,
+      "actual_log_ratio": 0.9255307973411518
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-20",
+      "caption": "Perasaanku/Fieya Julia [Music Box]",
+      "earlier_10_results": [
+        7681,
+        1517,
+        253,
+        451,
+        4112,
+        1860,
+        4662,
+        736,
+        464,
+        631
+      ],
+      "usual_result": 1126.5,
+      "actual_result": 289,
+      "actual_log_ratio": -1.3578771483963137
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-25",
+      "caption": "Obwakabaka bwanjulidde ababaka ba Commonwealth mwebayinza okusiga ssente mu Buganda",
+      "earlier_10_results": [
+        62,
+        156,
+        150,
+        60,
+        226,
+        39,
+        34,
+        125,
+        16286,
+        262
+      ],
+      "usual_result": 137.5,
+      "actual_result": 141,
+      "actual_log_ratio": 0.024956731973867458
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-25",
+      "caption": "My Talking Tom 2 Android Gameplay - Best Games For Kids",
+      "earlier_10_results": [
+        20181,
+        16117,
+        105973,
+        17043,
+        6133,
+        54783,
+        32677,
+        11640,
+        4177,
+        16288
+      ],
+      "usual_result": 16665.5,
+      "actual_result": 33470,
+      "actual_log_ratio": 0.6972786755691164
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-24",
+      "caption": "Climate Change Concerns And Truths",
+      "earlier_10_results": [
+        2252,
+        2630,
+        1553,
+        1643,
+        3271,
+        3115,
+        3034,
+        1764,
+        2218,
+        2751
+      ],
+      "usual_result": 2441.0,
+      "actual_result": 1119,
+      "actual_log_ratio": -0.7794886903815097
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-29",
+      "caption": "New Patch - Current State of World of Kings",
+      "earlier_10_results": [
+        3332,
+        2273,
+        2548,
+        5170,
+        2083,
+        2753,
+        1929,
+        4316,
+        2596,
+        2906
+      ],
+      "usual_result": 2674.5,
+      "actual_result": 3045,
+      "actual_log_ratio": 0.12969297570374774
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-19",
+      "caption": "HE PRETEND TO BE A BEGGAR TO MARRY ME BUT I PRETEND TO BE HUMAN TOO - NIGERIAN MOVIE",
+      "earlier_10_results": [
+        3634,
+        2539,
+        2541,
+        711,
+        7237,
+        36935,
+        3447,
+        5598,
+        4256,
+        3839
+      ],
+      "usual_result": 3736.5,
+      "actual_result": 1044,
+      "actual_log_ratio": -1.2744000533000306
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-30",
+      "caption": "#JJEGEJJU   30th September 2019",
+      "earlier_10_results": [
+        214,
+        151,
+        75,
+        116,
+        127,
+        1671,
+        249,
+        56,
+        87,
+        2106
+      ],
+      "usual_result": 139.0,
+      "actual_result": 927,
+      "actual_log_ratio": 1.8913893101768964
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-23",
+      "caption": "Dangers + Gren Maju = Free YCS Win? - YCS Niagara and Ghent Discussion 2019",
+      "earlier_10_results": [
+        6464,
+        3854,
+        8584,
+        4537,
+        2274,
+        1731,
+        4410,
+        3040,
+        6975,
+        4144
+      ],
+      "usual_result": 4277.0,
+      "actual_result": 3000,
+      "actual_log_ratio": -0.3545400442019838
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-24",
+      "caption": "What is the 'Old Man'? by Tim Conway",
+      "earlier_10_results": [
+        633,
+        851,
+        1304,
+        1217,
+        3364,
+        1685,
+        592,
+        5956,
+        381,
+        1941
+      ],
+      "usual_result": 1260.5,
+      "actual_result": 723,
+      "actual_log_ratio": -0.555265375695396
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-08-30",
+      "caption": "Karsch and Anderson - Lions finished their preseason - what do you make of it?",
+      "earlier_10_results": [
+        3864,
+        418,
+        576,
+        2733,
+        3373,
+        2556,
+        6766,
+        1760,
+        3693,
+        5344
+      ],
+      "usual_result": 3053.0,
+      "actual_result": 2954,
+      "actual_log_ratio": -0.032953555938379224
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-03",
+      "caption": "Karsch and Anderson - Niklas Kronwall Retires From The Red Wings",
+      "earlier_10_results": [
+        576,
+        2733,
+        3373,
+        2556,
+        6766,
+        1760,
+        3693,
+        5344,
+        9847,
+        2050
+      ],
+      "usual_result": 3053.0,
+      "actual_result": 879,
+      "actual_log_ratio": -1.2442855783063256
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-22",
+      "caption": "New Update Talking Tom Gold Run - Shark Hank vs Neon Angela vs Boss Fight",
+      "earlier_10_results": [
+        9251,
+        6634,
+        34239,
+        60919,
+        8968,
+        20181,
+        16117,
+        105973,
+        17043,
+        6133
+      ],
+      "usual_result": 16580.0,
+      "actual_result": 29805,
+      "actual_log_ratio": 0.5864522540073654
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-09",
+      "caption": "Mystic Mine, Endymion, Orcust, & Thunder - Top Yu-Gi-Oh! PPG Deck Profile September 2019",
+      "earlier_10_results": [
+        7090,
+        4582,
+        3526,
+        3434,
+        2426,
+        2025,
+        6318,
+        5972,
+        4897,
+        3656
+      ],
+      "usual_result": 4119.0,
+      "actual_result": 3963,
+      "actual_log_ratio": -0.038599546893693513
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-26",
+      "caption": "Learn Colors For Children With Peppa Pig Coloring Pages",
+      "earlier_10_results": [
+        2151,
+        2617,
+        2103,
+        2553,
+        2986,
+        2728,
+        1815,
+        1942,
+        1793,
+        1982
+      ],
+      "usual_result": 2127.0,
+      "actual_result": 1956,
+      "actual_log_ratio": -0.08376988306545882
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-05",
+      "caption": "Dizziness - Reroute (Full Album)",
+      "earlier_10_results": [
+        8321,
+        5834,
+        6402,
+        6699,
+        9179,
+        7197,
+        8526,
+        9040,
+        9712,
+        22544
+      ],
+      "usual_result": 8423.5,
+      "actual_result": 4671,
+      "actual_log_ratio": -0.5895568817703769
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-29",
+      "caption": "Magogo Tumulina, Omubaka Allan Ssewanyana Asanyukidde Okunoonyereza Kwa FIFA",
+      "earlier_10_results": [
+        214,
+        151,
+        75,
+        116,
+        127,
+        1671,
+        249,
+        56,
+        87,
+        2106
+      ],
+      "usual_result": 139.0,
+      "actual_result": 998,
+      "actual_log_ratio": 1.9651123560392494
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-06",
+      "caption": "Lunchbox Friends/Melanie Martinez [Music Box]",
+      "earlier_10_results": [
+        881,
+        677,
+        402,
+        557,
+        1088,
+        725,
+        1468,
+        301,
+        261,
+        677
+      ],
+      "usual_result": 677.0,
+      "actual_result": 5559,
+      "actual_log_ratio": 2.1042060993042324
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-08-30",
+      "caption": "Mystagogue - And the Darkness Was Cast Out into the Wilderness (Full Album)",
+      "earlier_10_results": [
+        10772,
+        10016,
+        17421,
+        18108,
+        12892,
+        6086,
+        14114,
+        12427,
+        7124,
+        8725
+      ],
+      "usual_result": 11599.5,
+      "actual_result": 9190,
+      "actual_log_ratio": -0.23282345625569545
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-08-31",
+      "caption": "Keys of Orthanc - A Battle in the Dark Lands of the Eye... (Full Album)",
+      "earlier_10_results": [
+        17421,
+        18108,
+        12892,
+        6086,
+        14114,
+        12427,
+        7124,
+        8725,
+        5748,
+        8321
+      ],
+      "usual_result": 10576.0,
+      "actual_result": 11708,
+      "actual_log_ratio": 0.10167594452067169
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-20",
+      "caption": "Last Temptation (Official Pre-Listening) \u2013 Album out September 27th, 2019",
+      "earlier_10_results": [
+        3460,
+        12112,
+        61716,
+        13322,
+        2899,
+        79444,
+        13506,
+        164968,
+        130320,
+        53835
+      ],
+      "usual_result": 33670.5,
+      "actual_result": 8124,
+      "actual_log_ratio": -1.4217060540094082
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-11",
+      "caption": "Lullaby for Babies To Go To Sleep Baby Lullaby Songs Go To Sleep Lullaby Baby Songs Baby Sleep Music",
+      "earlier_10_results": [
+        15516,
+        34739,
+        34272,
+        15335,
+        87776,
+        13902,
+        79043,
+        16200,
+        84900,
+        39141
+      ],
+      "usual_result": 34505.5,
+      "actual_result": 53465,
+      "actual_log_ratio": 0.4378982257703656
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-01",
+      "caption": "Summit1g Vault and Jewel Heist And Face-off With Cops Gta 5 Rp NoPixel (All Angles)",
+      "earlier_10_results": [
+        27259,
+        51421,
+        13480,
+        59661,
+        15656,
+        4715,
+        149562,
+        2599,
+        42841,
+        97751
+      ],
+      "usual_result": 35050.0,
+      "actual_result": 11331,
+      "actual_log_ratio": -1.1291735617758079
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-07",
+      "caption": "Drdisrespect Tries New Ghost Recon Breakpoint Beta # 2",
+      "earlier_10_results": [
+        35201,
+        14646,
+        8491,
+        4864,
+        16992,
+        7693,
+        2127,
+        39082,
+        17188,
+        16547
+      ],
+      "usual_result": 15596.5,
+      "actual_result": 7307,
+      "actual_log_ratio": -0.7581410064870441
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-24",
+      "caption": "Wilderness Shakers by Carter Conlon",
+      "earlier_10_results": [
+        633,
+        851,
+        1304,
+        1217,
+        3364,
+        1685,
+        592,
+        5956,
+        381,
+        1941
+      ],
+      "usual_result": 1260.5,
+      "actual_result": 1451,
+      "actual_log_ratio": 0.14064042730362902
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-07",
+      "caption": "Lifvsleda - II (New Track)",
+      "earlier_10_results": [
+        9179,
+        7197,
+        8526,
+        9040,
+        9712,
+        22544,
+        6545,
+        9190,
+        6178,
+        11708
+      ],
+      "usual_result": 9109.5,
+      "actual_result": 4428,
+      "actual_log_ratio": -0.7212537695667351
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-05",
+      "caption": "Lullaby LULLABIES Babies To Go To Sleep Baby Lullaby Songs Go To Sleep Lullaby Baby Songs Baby Music",
+      "earlier_10_results": [
+        24954,
+        26398,
+        10098,
+        47441,
+        7718,
+        141616,
+        53692,
+        28930,
+        2921,
+        31277
+      ],
+      "usual_result": 27664.0,
+      "actual_result": 45715,
+      "actual_log_ratio": 0.5022802696852784
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-08-31",
+      "caption": "The Future Of Gladiator Beast",
+      "earlier_10_results": [
+        4725,
+        4697,
+        3637,
+        3810,
+        5339,
+        1674,
+        4545,
+        3507,
+        2465,
+        1929
+      ],
+      "usual_result": 3723.5,
+      "actual_result": 3434,
+      "actual_log_ratio": -0.08091568895988133
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-30",
+      "caption": "NEW * A Sign Of The Times Petula Clark HQ Remaster {Stereo}",
+      "earlier_10_results": [
+        1531,
+        1899,
+        1944,
+        1103,
+        1694,
+        1370,
+        1801,
+        1232,
+        1431,
+        1336
+      ],
+      "usual_result": 1481.0,
+      "actual_result": 1474,
+      "actual_log_ratio": -0.004734537082111986
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-11",
+      "caption": "Maeskyyrn - Of Forests and Troubled Pasts (New Track)",
+      "earlier_10_results": [
+        6178,
+        11708,
+        15785,
+        19894,
+        11755,
+        10402,
+        5910,
+        7910,
+        8033,
+        14480
+      ],
+      "usual_result": 11055.0,
+      "actual_result": 10075,
+      "actual_log_ratio": -0.09281690853495038
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-09",
+      "caption": "Forest\u30fbNature Area/Kirby & the Amazing Mirror [Music Box]",
+      "earlier_10_results": [
+        193,
+        282,
+        769,
+        307,
+        519,
+        449,
+        423,
+        2077,
+        267,
+        2918
+      ],
+      "usual_result": 436.0,
+      "actual_result": 980,
+      "actual_log_ratio": 0.808639264469773
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-24",
+      "caption": "OMA THE SNAKE MAIDEN 2 - NIGERIAN MOVIE",
+      "earlier_10_results": [
+        3839,
+        2050,
+        1294,
+        1816,
+        4010,
+        1456,
+        1795,
+        1968,
+        1920,
+        1375
+      ],
+      "usual_result": 1868.0,
+      "actual_result": 1919,
+      "actual_log_ratio": 0.026921657566264308
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-08",
+      "caption": "Crushing Idols and Communing With God by Anthony Mathenia",
+      "earlier_10_results": [
+        1090,
+        1216,
+        4782,
+        1019,
+        1367,
+        7477,
+        1276,
+        622,
+        747,
+        26959
+      ],
+      "usual_result": 1246.0,
+      "actual_result": 851,
+      "actual_log_ratio": -0.38090941885072066
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-11",
+      "caption": "I Can't Keep The 2019 Yu-Gi-Oh! Mega Tins In Stock! Huge Buyouts Already!?",
+      "earlier_10_results": [
+        5972,
+        4897,
+        3656,
+        6143,
+        5545,
+        7041,
+        2876,
+        5727,
+        2527,
+        3119
+      ],
+      "usual_result": 5221.0,
+      "actual_result": 8010,
+      "actual_log_ratio": 0.42793512695604263
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-25",
+      "caption": "Miss Dom's parent taught PARENT-TOT class @ Watersafe, Seal Beach",
+      "earlier_10_results": [
+        1040,
+        518,
+        733,
+        561,
+        220,
+        904,
+        538,
+        446,
+        408,
+        931
+      ],
+      "usual_result": 549.5,
+      "actual_result": 443,
+      "actual_log_ratio": -0.21500239373050986
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-28",
+      "caption": "Avumbudde ekyuma ekigenda okuyamba mukulwanyisa omuliro mu masomero",
+      "earlier_10_results": [
+        95,
+        214,
+        151,
+        75,
+        116,
+        127,
+        1671,
+        249,
+        56,
+        87
+      ],
+      "usual_result": 121.5,
+      "actual_result": 59,
+      "actual_log_ratio": -0.713766467762681
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-27",
+      "caption": "Kwincy Lemon Shortbread Cookies!",
+      "earlier_10_results": [
+        26592,
+        96968,
+        43918,
+        102786,
+        1667831,
+        141856,
+        22678,
+        14653,
+        70366,
+        55599
+      ],
+      "usual_result": 62982.5,
+      "actual_result": 38102,
+      "actual_log_ratio": -0.5025797681362941
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-21",
+      "caption": "Namma Police - Kids Community Helpers Song | Kannada Rhymes for Children | Infobells",
+      "earlier_10_results": [
+        68931,
+        22135,
+        22189,
+        29545,
+        1453016,
+        14988,
+        498046,
+        30635,
+        18759,
+        23656
+      ],
+      "usual_result": 26600.5,
+      "actual_result": 45261,
+      "actual_log_ratio": 0.531500223183369
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-04",
+      "caption": "MY GHOST DIDNT ENTER MY COFFIN FOR MY BURIAL BUT NOBODY KNOW  - NIGERIAN MOVIE",
+      "earlier_10_results": [
+        4874,
+        4977,
+        6109,
+        912,
+        1637,
+        3410,
+        1091,
+        2722,
+        1419,
+        2985
+      ],
+      "usual_result": 2853.5,
+      "actual_result": 7598,
+      "actual_log_ratio": 0.979119963265471
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-08-30",
+      "caption": "Umareta Imi Nado Nakatta/Mafumafu [Music Box]",
+      "earlier_10_results": [
+        414,
+        281,
+        2351,
+        350,
+        579,
+        1250,
+        1176,
+        1174,
+        1896,
+        2028
+      ],
+      "usual_result": 1175.0,
+      "actual_result": 1468,
+      "actual_log_ratio": 0.22246304771530506
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-25",
+      "caption": "Wiiki y\u2019okusiima abawi b\u2019omusolo mu ggwanga",
+      "earlier_10_results": [
+        62,
+        156,
+        150,
+        60,
+        226,
+        39,
+        34,
+        125,
+        16286,
+        262
+      ],
+      "usual_result": 137.5,
+      "actual_result": 10,
+      "actual_log_ratio": -2.5329750528290225
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-13",
+      "caption": "Apex Legends $500k Preseason Invitational in Krakow, Poland Day 1 Round 1 Group A Game 1 to 3",
+      "earlier_10_results": [
+        18480,
+        7466,
+        6786,
+        20700,
+        7208,
+        5107,
+        9845,
+        39917,
+        7613,
+        33363
+      ],
+      "usual_result": 8729.0,
+      "actual_result": 10104,
+      "actual_log_ratio": 0.1462649810040736
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-09",
+      "caption": "Devil/CLC [Music Box]",
+      "earlier_10_results": [
+        193,
+        282,
+        769,
+        307,
+        519,
+        449,
+        423,
+        2077,
+        267,
+        2918
+      ],
+      "usual_result": 436.0,
+      "actual_result": 411,
+      "actual_log_ratio": -0.0589098457460638
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-03",
+      "caption": "Alpgeist - Woid Mythen (Full Demo Premiere)",
+      "earlier_10_results": [
+        7124,
+        8725,
+        5748,
+        8321,
+        5834,
+        6402,
+        6699,
+        9179,
+        7197,
+        8526
+      ],
+      "usual_result": 7160.5,
+      "actual_result": 5910,
+      "actual_log_ratio": -0.19190443439555036
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-22",
+      "caption": "ela tv - Haftamu H/Slasie - Almedkini | \u12a3\u120d\u121d\u12f5\u12bd\u1292 - New Ethiopian Music 2019 - ( Official Music Video )",
+      "earlier_10_results": [
+        7669,
+        6055,
+        75023,
+        131302,
+        39772,
+        1753232,
+        184526,
+        173440,
+        314260,
+        63350
+      ],
+      "usual_result": 103162.5,
+      "actual_result": 89721,
+      "actual_log_ratio": -0.1395991073392902
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-25",
+      "caption": "Infernoid, Double Salamangreat, & Magical Musketeer - Yu-Gi-Oh! Top Deck Profiles September 2019",
+      "earlier_10_results": [
+        3040,
+        6975,
+        4144,
+        5615,
+        4356,
+        5199,
+        5060,
+        3758,
+        2613,
+        4450
+      ],
+      "usual_result": 4403.0,
+      "actual_result": 2861,
+      "actual_log_ratio": -0.43099253772617435
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-26",
+      "caption": "THE RETURN OF THE MAID WITH POWERS  - NIGRIAN MOVIE",
+      "earlier_10_results": [
+        1375,
+        2308,
+        922,
+        2402,
+        5750,
+        12972,
+        1212,
+        1740,
+        1044,
+        2511
+      ],
+      "usual_result": 2024.0,
+      "actual_result": 2916,
+      "actual_log_ratio": 0.36498599032708195
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-29",
+      "caption": "Light through the Leaves of Love (Serena's Harp)/Dragon Quest XI [Music Box]",
+      "earlier_10_results": [
+        1493,
+        590,
+        666,
+        712,
+        424,
+        1295,
+        4691,
+        1053,
+        211,
+        1669
+      ],
+      "usual_result": 882.5,
+      "actual_result": 473,
+      "actual_log_ratio": -0.6226839700646747
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-08-31",
+      "caption": "PISCES-This CAN be fixed..They LOVE you!\ud83e\udd70September 2019",
+      "earlier_10_results": [
+        26234,
+        5171,
+        3684,
+        3940,
+        15274,
+        8052,
+        6782,
+        10759,
+        5656,
+        22189
+      ],
+      "usual_result": 7417.0,
+      "actual_result": 10964,
+      "actual_log_ratio": 0.3907989028024524
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-08-30",
+      "caption": "Koi wo Hajimeyou/Satomi (Strawberry Prince) [Music Box]",
+      "earlier_10_results": [
+        414,
+        281,
+        2351,
+        350,
+        579,
+        1250,
+        1176,
+        1174,
+        1896,
+        2028
+      ],
+      "usual_result": 1175.0,
+      "actual_result": 261,
+      "actual_log_ratio": -1.5015296246974754
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-23",
+      "caption": "Buster Blader, Sky striker & Lunalight Orcust - Yu-Gi-Oh~ Top Deck Profile September 2019",
+      "earlier_10_results": [
+        6464,
+        3854,
+        8584,
+        4537,
+        2274,
+        1731,
+        4410,
+        3040,
+        6975,
+        4144
+      ],
+      "usual_result": 4277.0,
+      "actual_result": 3014,
+      "actual_log_ratio": -0.34988578048106506
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-15",
+      "caption": "Different ways OLD SCHOOL Hoopers Shoot! | BdotAdot5",
+      "earlier_10_results": [
+        15033,
+        13363,
+        40753,
+        66498,
+        11035,
+        20093,
+        89730,
+        24578,
+        113013,
+        60486
+      ],
+      "usual_result": 32665.5,
+      "actual_result": 23132,
+      "actual_log_ratio": -0.34508991842969716
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-24",
+      "caption": "SCARLET WOLF - OVERLORD 8 *246 GEAR* - World of Kings",
+      "earlier_10_results": [
+        2378,
+        9328,
+        1950,
+        1923,
+        3332,
+        2273,
+        2548,
+        5170,
+        2083,
+        2753
+      ],
+      "usual_result": 2463.0,
+      "actual_result": 2159,
+      "actual_log_ratio": -0.1316778239751997
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-08",
+      "caption": "LEGO Timber Wolf Mech Warrior Custom Build TOP 10 MOCs",
+      "earlier_10_results": [
+        18831,
+        7448,
+        273607,
+        19400,
+        47127,
+        20688,
+        71624,
+        20135,
+        24043,
+        25313
+      ],
+      "usual_result": 22365.5,
+      "actual_result": 41485,
+      "actual_log_ratio": 0.6177917172070189
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-13",
+      "caption": "Anna Olson's DELICIOUS Boston Cream Pie Recipe!",
+      "earlier_10_results": [
+        20041,
+        17645,
+        19209,
+        26764,
+        36435,
+        20835,
+        21161,
+        19238,
+        21944,
+        9959
+      ],
+      "usual_result": 20438.0,
+      "actual_result": 57678,
+      "actual_log_ratio": 1.0374483153348646
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-15",
+      "caption": "Burning Abyss Steps Up Against Water Orcust! Who Will Win!?",
+      "earlier_10_results": [
+        4531,
+        5296,
+        3741,
+        6548,
+        2107,
+        2416,
+        3481,
+        3914,
+        1732,
+        4142
+      ],
+      "usual_result": 3827.5,
+      "actual_result": 1731,
+      "actual_log_ratio": -0.7931962714307976
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-02",
+      "caption": "Hurricane/Bridgit Mendler [Music Box]",
+      "earlier_10_results": [
+        392,
+        226,
+        270,
+        2435,
+        1653,
+        202,
+        1102,
+        301,
+        649,
+        1359
+      ],
+      "usual_result": 520.5,
+      "actual_result": 423,
+      "actual_log_ratio": -0.20697581920886943
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-26",
+      "caption": "Kyle Korver\u2019s Jump Shot Be Like\u2026 | BdotAdot5",
+      "earlier_10_results": [
+        11035,
+        20093,
+        89730,
+        24578,
+        113013,
+        60486,
+        56220,
+        26189,
+        23132,
+        27099
+      ],
+      "usual_result": 26644.0,
+      "actual_result": 22607,
+      "actual_log_ratio": -0.1642976898065739
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-27",
+      "caption": "KCCA ewanduse mu za CAF Champions League",
+      "earlier_10_results": [
+        47,
+        31,
+        64,
+        64,
+        209,
+        37,
+        78,
+        1650,
+        68,
+        164
+      ],
+      "usual_result": 66.0,
+      "actual_result": 47,
+      "actual_log_ratio": -0.3334916084830752
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-25",
+      "caption": "Minisita Sseninde akuutidde abazadde ku kusomesa abaana eby'emikono",
+      "earlier_10_results": [
+        62,
+        156,
+        150,
+        60,
+        226,
+        39,
+        34,
+        125,
+        16286,
+        262
+      ],
+      "usual_result": 137.5,
+      "actual_result": 82,
+      "actual_log_ratio": -0.5120297178307953
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-10-02",
+      "caption": "Ttiimu z'ensambaggere zetegekera Liigi",
+      "earlier_10_results": [
+        14,
+        38,
+        45,
+        21,
+        24,
+        27,
+        13,
+        16,
+        17,
+        19
+      ],
+      "usual_result": 20.0,
+      "actual_result": 56,
+      "actual_log_ratio": 0.9985288301111273
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-14",
+      "caption": "TSM Destroyed Every Pro Squad  Day 1 Round 2 Group B Winner Bracket Match",
+      "earlier_10_results": [
+        7613,
+        33363,
+        19090,
+        25759,
+        41987,
+        221499,
+        18750,
+        14721,
+        3478,
+        7307
+      ],
+      "usual_result": 18920.0,
+      "actual_result": 10625,
+      "actual_log_ratio": -0.5769685883208723
+    },
+    {
+      "split": "test_unseen",
+      "date": "2019-09-28",
+      "caption": "Shanti Shanti Shanti/BABYMETAL [Music Box]",
+      "earlier_10_results": [
+        803,
+        1640,
+        1006,
+        289,
+        6287,
+        1656,
+        1493,
+        590,
+        666,
+        712
+      ],
+      "usual_result": 904.5,
+      "actual_result": 950,
+      "actual_log_ratio": 0.04902678522192222
+    }
+  ]
+}
