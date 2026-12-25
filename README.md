@@ -1,3 +1,12 @@
+---
+title: Spend It Right
+emoji: 📊
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
 # Spend It Right — EnCode · Live2.ai 2027
 
 Multi-agent AI system for **creator marketing budget allocation** built for **UDGAM '27 · EnCode (E-Cell, IIT Guwahati)** in association with **Live2.ai**.
