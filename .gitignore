@@ -6,3 +6,8 @@ backend/data/*.db
 backend/data/*.csv
 backend/models/*.pkl
 .env
+demo_video/
+video_assets/*.mp4
+video_assets/*.mp3
+video_assets/_check/
+README_LINKS.txt

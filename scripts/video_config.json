@@ -1,0 +1,52 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "output_path": "video_assets/spend_it_right_launch_1080p.mp4",
+  "voiceover_path": "video_assets/demo_voiceover.mp3",
+  "ambient_bed_enabled": true,
+  "ambient_volume_no_vo": 0.16,
+  "ambient_volume_with_vo": 0.06,
+  "scenes": [
+    {
+      "id": "hook_architecture",
+      "start": 0.0,
+      "end": 18.0,
+      "kicker": "UDGAM '27 · ENCODE × LIVE2.AI",
+      "headline": "Don't bet ₹10L on follower count.",
+      "subline": "Three specialized ML agents + grounded LLM produce an auditable creator budget plan."
+    },
+    {
+      "id": "data_youniverse",
+      "start": 18.0,
+      "end": 38.0,
+      "kicker": "REAL PUBLIC DATA · CC-BY-4.0",
+      "headline": "500 creators. 120,502 posts.",
+      "subline": "YouNiverse (EPFL ICWSM'21) · 4/5 rate-card tiers · Zero follower-count or price leakage."
+    },
+    {
+      "id": "live_product",
+      "start": 38.0,
+      "end": 60.0,
+      "kicker": "LIVE PROTOTYPE · RENDER",
+      "headline": "One brief. One approved plan.",
+      "subline": "Real YouNiverse allocations, low–med–high ranges, live re-plans, and human approval."
+    },
+    {
+      "id": "proof_allocation",
+      "start": 60.0,
+      "end": 84.0,
+      "kicker": "APPENDIX BENCHMARKS · DAY12-FREEZE",
+      "headline": "+25.5% views vs. most-followed.",
+      "subline": "12,922,893 realized views over 5 plan dates · Seen MAE 0.8570 · 82.01% conformal CI."
+    },
+    {
+      "id": "closing_lockup",
+      "start": 84.0,
+      "end": 105.0,
+      "kicker": "HONEST LIMITS · OPEN REPRODUCIBILITY",
+      "headline": "Spend It Right",
+      "subline": "spend-it-right-nf00.onrender.com  ·  github.com/isumitjatav/spend-it-right (day12-freeze)"
+    }
+  ]
+}

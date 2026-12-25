@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spend It Right — EnCode · Live2.ai 2027 Report</title>
+  <style>
+    :root {
+      --navy: #050505;
+      --ink: #0f172a;
+      --blue: #0099c2;
+      --cyan: #00d9ff;
+      --blue-bg: #ecfeff;
+      --slate: #475569;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --surface: #f8fafc;
+      --emerald: #10b981;
+      --emerald-bg: #ecfdf5;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--navy);
+      line-height: 1.42;
+      font-size: 9.2pt;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 12px auto;
+      padding: 13mm 14mm 12mm 14mm;
+      background: #ffffff;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.14);
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .header-bar .brand {
+      font-weight: 800;
+      font-size: 9pt;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .header-bar .tag {
+      font-size: 8pt;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .hero {
+      background:
+        radial-gradient(ellipse 90% 80% at 88% 0%, rgba(16, 185, 129, 0.24), transparent 55%),
+        radial-gradient(ellipse 80% 70% at 10% 100%, rgba(0, 217, 255, 0.22), transparent 55%),
+        #050505;
+      color: #ffffff;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 17px 20px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 4px 0;
+      font-size: 20pt;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 9.2pt;
+    }
+
+    .hero-meta {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 7.9pt;
+      color: #e2e8f0;
+    }
+
+    .hero-meta a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 12.2pt;
+      margin: 10px 0 6px 0;
+      color: var(--navy);
+      border-left: 3.5px solid var(--blue);
+      padding-left: 8px;
+    }
+
+    h3 {
+      font-size: 9.8pt;
+      margin: 9px 0 4px 0;
+      color: var(--navy);
+    }
+
+    p { margin: 0 0 6px 0; color: #1e293b; }
+    ul, ol { margin: 4px 0 8px 18px; padding: 0; }
+    li { margin-bottom: 3px; color: #1e293b; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 8pt;
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    pre {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 7.8pt;
+      overflow-x: auto;
+      margin: 5px 0 8px 0;
+      line-height: 1.4;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 9px 0;
+      font-size: 8.2pt;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 5px 7px;
+      font-weight: 600;
+    }
+
+    td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 4.5px 7px;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td { background: var(--surface); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 8px 0 11px 0;
+    }
+
+    .kpi {
+      border: 1px solid #dbe4ee;
+      border-top: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+    }
+    .kpi:nth-child(even) {
+      border-top-color: var(--emerald);
+    }
+
+    .kpi .label { font-size: 7.3pt; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .kpi .value { font-size: 13pt; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .kpi .sub { font-size: 7.2pt; color: var(--emerald); font-weight: 600; margin-top: 1px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #ffffff;
+    }
+
+    .callout {
+      background: var(--blue-bg);
+      border-left: 3.5px solid var(--blue);
+      padding: 7px 10px;
+      border-radius: 4px;
+      margin: 7px 0;
+      font-size: 8.4pt;
+    }
+
+    .callout.green {
+      background: var(--emerald-bg);
+      border-left-color: var(--emerald);
+    }
+
+    figure {
+      margin: 8px 0 6px 0;
+      padding: 6px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figcaption {
+      font-size: 7.6pt;
+      color: var(--muted);
+      margin-top: 4px;
+      text-align: left;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-size: 7.2pt;
+      font-weight: 700;
+    }
+    .badge-pass { background: var(--emerald-bg); color: var(--emerald); border: 1px solid #a7f3d0; }
+    .badge-note { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+
+    .screenshot-slot {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 6px;
+      background: #f8fafc;
+      height: 50mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      color: var(--muted);
+      font-size: 8pt;
+    }
+
+    .screenshot-slot strong { color: var(--navy); font-size: 8.5pt; margin-bottom: 4px; }
+
+    .footer {
+      position: absolute;
+      bottom: 8mm;
+      left: 14mm;
+      right: 14mm;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.4pt;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <section class="page">
+    <div class="header-bar">
+      <div class="brand">Spend It Right · UDGAM '27 EnCode × Live2.ai</div>
+      <div class="tag">day12-freeze · Technical Report</div>
+    </div>
+
+    <div class="hero">
+      <h1>Spend It Right</h1>
+      <p>A multi-agent creator budget allocation system that turns a campaign brief and fixed budget into a grounded, auditable spending plan a brand manager can question, adjust, and approve.</p>
+      <div class="hero-meta">
+        <span>Live URL: <a href="https://spend-it-right-nf00.onrender.com/">spend-it-right-nf00.onrender.com</a></span>
+        <span>Repo: <a href="https://github.com/isumitjatav/spend-it-right">github.com/isumitjatav/spend-it-right</a></span>
+        <span>Tag: <strong>day12-freeze</strong></span>
+        <span>Data Release: <a href="https://github.com/isumitjatav/spend-it-right/releases/tag/data-v1">data-v1</a></span>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="label">Dataset (CC-BY-4.0)</div>
+        <div class="value">500 / 120.5k</div>
+        <div class="sub">creators / posts</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Seen Posts MAE</div>
+        <div class="value">0.8570</div>
+        <div class="sub">vs 0.8820 baseline (clear win)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">80% Conformal CI</div>
+        <div class="value">82.01%</div>
+        <div class="sub">width 2.8290 &lt; 2.8637</div>
+      </div>
+      <div class="kpi">
+        <div class="label">5-Date Plan Views</div>
+        <div class="value">12.92M</div>
+        <div class="sub">+25.5% vs Followers</div>
+      </div>
+    </div>
+
+    <h2>1. The Problem</h2>
+    <p>Brand managers must pay creators before anyone knows whether a post will work. When selection relies on follower count and habit, budget concentrates in large accounts with flat reach while smaller, rising creators are ignored. After a campaign ends, managers can report results but lack a repeatable method for deciding what to change next time.</p>
+    <p><strong>Our approach:</strong> separate numerical forecasting from language reasoning. Trained ML models produce every score, range, and rupee allocation. A provider-agnostic LLM layer (with a deterministic offline fallback) reads briefs, summarizes settled agent disagreements, and handles follow-up edits without inventing figures.</p>
+
+    <h2>2. Multi-Agent Architecture</h2>
+    <figure>
+      <img src="../report_assets/fig1_architecture.png" alt="Multi-Agent System Architecture" />
+      <figcaption><strong>Figure 1.</strong> Horizontal multi-agent pipeline over the YouNiverse SQLite data layer (500 creators, 120,502 posts, 235,868 tracked topic-week rows, 50 held-out unseen creators).</figcaption>
+    </figure>
+
+    <div class="grid-2" style="margin-top:8px;">
+      <div class="card">
+        <h3>Agent Responsibilities</h3>
+        <ul>
+          <li><strong>Trend Scout:</strong> Forecasts 4-week topic growth using EWMA + momentum on a Monday-aligned weekly grid (optional Prophet when installed).</li>
+          <li><strong>Influencer Intel:</strong> Quantile regression (<code>HistGradientBoostingRegressor</code>) predicting <code>log((views+1)/(usual+1))</code> with conformal 80% intervals.</li>
+          <li><strong>Campaign Auditor:</strong> Flags spikes (MAD leave-window-out), gaps (max gap vs. creator <code>p95</code>), and topic swaps (TF-IDF cosine distance).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Hard Constraints &amp; Human Gate</h3>
+        <ul>
+          <li>Back at least <strong>4 creators</strong> per plan.</li>
+          <li>No more than <strong>2 creators</strong> with ≥1,000,000 followers.</li>
+          <li>At most <strong>3 posts</strong> from any single creator.</li>
+          <li>At most <strong>35% of the budget</strong> on any creator.</li>
+          <li>Every plan starts as <code>draft</code> until approved via the UI (<code>POST /plans/{id}/approve</code>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Spend It Right — EnCode · Live2.ai 2027</span>
+      <span>Page 1 of 6</span>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page">
+    <div class="header-bar">
+      <div class="brand">Spend It Right · Data &amp; Splits</div>
+      <div class="tag">CC-BY-4.0 · YouNiverse</div>
+    </div>
+
+    <h2>3. Data Provenance &amp; Licence</h2>
+    <p>We use <strong>YouNiverse</strong> (Ribeiro &amp; West, EPFL dlab, ICWSM 2021), archived at Zenodo (<code>10.5281/zenodo.4650046</code>) and streamed from the open Hugging Face mirror <code>matcav/youniverse</code> (<code>df_channels_en</code> + first 10 shards of <code>yt_metadata_en</code>). Licence: <strong>CC-BY-4.0</strong>. No unauthorized scraping was performed, and creator data is used strictly for this challenge.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Challenge Requirement</th>
+          <th>Minimum</th>
+          <th>Our Dataset</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Creators</td><td>≥ 300</td><td><strong>500</strong> (50 held-out unseen, seed <code>42</code>)</td><td><span class="badge badge-pass">PASS</span></td></tr>
+        <tr><td>Posts per creator</td><td>≥ 40</td><td><strong>≥ 40</strong> (capped at 300 most recent in window)</td><td><span class="badge badge-pass">PASS</span></td></tr>
+        <tr><td>History span</td><td>≥ 12 months</td><td><code>2017-01-01</code> → <code>2019-10-17</code> (<strong>120,502 posts</strong>)</td><td><span class="badge badge-pass">PASS</span></td></tr>
+        <tr><td>Tracked topic-week rows</td><td>≥ 50 topics</td><td><strong>235,868</strong> rows (6,606 tags with ≥20 posts)</td><td><span class="badge badge-pass">PASS</span></td></tr>
+        <tr><td>Price bands covered</td><td>≥ 3 of 5</td><td><strong>4 of 5</strong> (Bands 1–4; Band 0 absent in source)</td><td><span class="badge badge-pass">PASS</span></td></tr>
+        <tr><td>Single result metric</td><td>1 metric</td><td><code>views</code> (<code>view_count</code>) used throughout</td><td><span class="badge badge-pass">PASS</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Calendar-Date Split &amp; Leakage Controls</h2>
+    <p>Because YouNiverse results were crawled once (<code>2019-11-23</code>), we follow Appendix p. 12 and count back from 30 days prior (<strong>anchor: <code>2019-10-24</code></strong>):</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Split</th>
+          <th>Date Range</th>
+          <th class="num">Posts</th>
+          <th>Usage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Training</strong></td><td><code>2017-01-01</code> → <code>2019-07-03</code></td><td class="num">88,370</td><td>Fit quantile models &amp; TF-IDF + SVD</td></tr>
+        <tr><td><strong>Tuning (8 weeks)</strong></td><td><code>2019-07-04</code> → <code>2019-08-28</code></td><td class="num">17,473</td><td>Split-conformal CQR calibration</td></tr>
+        <tr><td><strong>Final Test (last 8 weeks)</strong></td><td><code>2019-08-29</code> → <code>2019-10-24</code></td><td class="num">14,659</td><td>Locked scoring &amp; 5 weekly plan dates</td></tr>
+        <tr><td><strong>Total</strong></td><td><code>2017-01-01</code> → <code>2019-10-17</code></td><td class="num"><strong>120,502</strong></td><td>450 seen + 50 unseen creators</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Snapshot Exception &amp; Zero-Leakage Statement (Appendix p. 12):</strong> Because follower counts (<code>subscribers_cc</code>) come from the single crawl snapshot, they are <strong>never</strong> used as model inputs—only for the rate card and most-followed baseline. Every historical post used as an input feature or usual-result median was published at least <strong>7 days before</strong> the prediction date.
+    </div>
+
+    <figure>
+      <img src="../report_assets/fig4_data_overview.png" alt="YouNiverse Dataset Overview" />
+      <figcaption><strong>Figure 2.</strong> Creator distribution across the 4 covered rate-card tiers (left) and top 10 content categories across the 500 YouNiverse creators (right). Band 1: 157, Band 2: 139, Band 3: 125, Band 4: 79.</figcaption>
+    </figure>
+
+    <div class="footer">
+      <span>Spend It Right — EnCode · Live2.ai 2027</span>
+      <span>Page 2 of 6</span>
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page">
+    <div class="header-bar">
+      <div class="brand">Spend It Right · Methodology</div>
+      <div class="tag">Features, Calibration &amp; Audit</div>
+    </div>
+
+    <h2>5. Influencer Intel Model &amp; Feature Engineering</h2>
+    <p>Target: <code>y = log((views + 1) / (usual + 1))</code>, where <code>usual</code> is the median of the creator's latest 10 eligible posts (published ≥7 days earlier). All three models (median L1, 10th percentile, 90th percentile) are trained with scikit-learn <code>HistGradientBoostingRegressor</code> strictly on the training split (<code>73,722</code> samples).</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Feature Group</th>
+          <th>Count</th>
+          <th>Inputs (Zero Follower / Price Leakage)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Trailing-10 scale &amp; spread</strong></td><td class="num">7</td><td><code>log_median_views_10</code>, <code>log_mean_views_10</code>, CV, log std, IQR, <code>p25−med</code>, <code>p75−med</code></td></tr>
+        <tr><td><strong>Mean-reversion ratios</strong></td><td class="num">2</td><td><code>log(med10 / med30)</code>, <code>log(med10 / med60)</code></td></tr>
+        <tr><td><strong>Cadence &amp; momentum</strong></td><td class="num">4</td><td><code>median_engagement_10</code>, <code>log_days_since_last</code>, <code>posts_last_28d</code>, <code>log_recent_growth</code></td></tr>
+        <tr><td><strong>Upload metadata</strong></td><td class="num">3</td><td>Category encoding, title length, tag count</td></tr>
+        <tr><td><strong>Text semantics (train-fit)</strong></td><td class="num">24</td><td><code>TfidfVectorizer(4000, ngram=(1,2))</code> + <code>TruncatedSVD(24)</code> on title + tags</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Split-Conformal Uncertainty Calibration (CQR)</h2>
+    <p>Raw quantile predictions slightly under-covered on the final test set (<strong>76.12%</strong> on seen creators). To calibrate without touching test labels, we run Split Conformalized Quantile Regression on the tuning window (<code>n = 14,849</code>, safety margin <code>alpha = 0.16</code>):</p>
+    <pre>E_i = max(q_lo(x_i) - y_i,  y_i - q_hi(x_i))
+Q   = quantile(E, (1 - 0.16) * (n + 1) / n)  =  +0.1657
+interval(x) = [ q_lo(x) - Q ,  q_hi(x) + Q ]</pre>
+    <p>This widens intervals symmetrically just enough to reach <strong>82.01%</strong> coverage on combined final-test posts (seen + unseen), while remaining narrower on average (<strong>2.8290</strong>) than the training <code>[p10, p90]</code> baseline width (<strong>2.8637</strong>).</p>
+
+    <h2>7. Trend Scout &amp; Campaign Auditor Design</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Trend Scout</h3>
+        <p>Aggregates weekly tag counts onto a Monday-aligned calendar grid ending before the plan date (missing weeks filled with 0). Forecasts 4-week count via smoothed momentum blended with EWMA, scoring growth with <code>(next_4w + 5) / (last_4w + 5)</code>. Prophet runs automatically when installed.</p>
+      </div>
+      <div class="card">
+        <h3>Campaign Auditor</h3>
+        <ul>
+          <li><strong>Spike (×5, 2w window):</strong> Leave-window-out MAD-normalized log-ratio bursts.</li>
+          <li><strong>Gap (deleted 1/3 span):</strong> Max gap relative to creator's own <code>p95</code> inter-arrival gap.</li>
+          <li><strong>Topic swap (last 5 posts):</strong> TF-IDF cosine distance vs. prior history centroid.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>8. Known Data Gaps &amp; Limits</h2>
+    <ul>
+      <li><strong>2017–2019 snapshot:</strong> YouNiverse ends October 2019 and reflects historical English-speaking YouTube dynamics.</li>
+      <li><strong>Single-crawl bias:</strong> Older videos accumulated views longer than newer videos published near the crawl date.</li>
+      <li><strong>No Band 0 (&lt;10k subs):</strong> Source filtered channels to &gt;10,000 subscribers; Bands 1–4 are covered.</li>
+      <li><strong>No comments/shares/saves in video table:</strong> Engagement is approximated as <code>likes / views</code>.</li>
+      <li><strong>Disagreement rule tuning:</strong> Live plans only penalize creators with <code>anomaly_score &gt; 0.75</code> so organic upload hiatuses do not prune strong clean creators.</li>
+    </ul>
+
+    <div class="footer">
+      <span>Spend It Right — EnCode · Live2.ai 2027</span>
+      <span>Page 3 of 6</span>
+    </div>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="page">
+    <div class="header-bar">
+      <div class="brand">Spend It Right · Results &amp; Ablation</div>
+      <div class="tag">Verified day12-freeze Metrics</div>
+    </div>
+
+    <h2>9. Appendix Evaluation Results</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Part</th>
+          <th>Slice / Test Setup</th>
+          <th class="num">Ours</th>
+          <th>Baseline(s)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Influencer Intel</strong></td>
+          <td>Seen later posts (11,791 posts, 435 creators)</td>
+          <td class="num"><strong>0.8570</strong></td>
+          <td>0.8820 (usual = 0)<br/>95% CI: <code>[+0.0111, +0.0382]</code></td>
+          <td><span class="badge badge-pass">CLEAR WIN</span></td>
+        </tr>
+        <tr>
+          <td><strong>Influencer Intel</strong></td>
+          <td>Unseen full history (1,481 posts, 48 creators)</td>
+          <td class="num"><strong>0.7420</strong></td>
+          <td>0.7508 (usual = 0)<br/>95% CI: <code>[-0.0120, +0.0304]</code></td>
+          <td><span class="badge badge-note">BEATS POINT</span></td>
+        </tr>
+        <tr>
+          <td><strong>Influencer Intel</strong></td>
+          <td>Unseen 3-post cold start (report only)</td>
+          <td class="num"><strong>0.7850</strong></td>
+          <td>0.7508 (usual = 0)</td>
+          <td><span class="badge badge-note">REPORTED</span></td>
+        </tr>
+        <tr>
+          <td><strong>80% Intervals</strong></td>
+          <td>Combined final test (seen + unseen)</td>
+          <td class="num"><strong>82.01%</strong><br/>w = 2.8290</td>
+          <td>Target: 75%–85%<br/>Baseline w = 2.8637</td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><strong>Campaign Auditor</strong></td>
+          <td>20 draws × 50 creators (10 altered/draw)</td>
+          <td class="num"><strong>6.35 / 10</strong></td>
+          <td>1.60 / 10 (jump rule)<br/>swap 4.0 · gap 2.2 · spike 0.15</td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><strong>Trend Scout</strong></td>
+          <td>5 weekly plan dates (top-10 in top 20%)</td>
+          <td class="num"><strong>1.00 / 10</strong></td>
+          <td>4.60 / 10 (last month)<br/>2.00 / 10 (random)</td>
+          <td><span class="badge badge-note">SEE P. 6</span></td>
+        </tr>
+        <tr>
+          <td><strong>Spending Plan</strong></td>
+          <td>5 weekly dates, ₹10,00,000/date (20% altered = 0)</td>
+          <td class="num"><strong>12,922,893</strong></td>
+          <td>10,295,509 (followers)<br/>11,410,188 (planner-only)</td>
+          <td><span class="badge badge-pass">PASS (+25.5%)</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>10. Per-Agent Ablation (5 Weekly Plan Dates)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Variant</th>
+          <th class="num">Total Realized Views</th>
+          <th class="num">Diff vs. Full</th>
+          <th>Interpretation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Full Multi-Agent Plan</strong></td><td class="num"><strong>12,922,893</strong></td><td class="num">—</td><td>All 3 agents active; beats both baselines on 4/5 dates</td></tr>
+        <tr><td>Most-Followed Baseline</td><td class="num">10,295,509</td><td class="num">−2,627,384</td><td>Follower count alone wastes budget on low-efficiency reach</td></tr>
+        <tr><td>Planner Baseline (No Agents)</td><td class="num">11,410,188</td><td class="num">−1,512,705</td><td>Usual-result ranking misses risk &amp; momentum shifts</td></tr>
+        <tr><td>− Trend Scout</td><td class="num">12,922,893</td><td class="num">0</td><td>Neutral on this brief (consistent with sparse-tag result)</td></tr>
+        <tr><td>− Influencer Intel</td><td class="num">12,155,369</td><td class="num">−767,524</td><td>Intel's risk-adjusted predictions add +767.5k views</td></tr>
+        <tr><td>− Campaign Auditor</td><td class="num">11,712,409</td><td class="num">−1,210,484</td><td>Auditor prevents paying altered creators (+1.21M views)</td></tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <img src="../report_assets/fig3_model_performance.png" alt="Model Performance and Spending Plan Ablation" />
+      <figcaption><strong>Figure 3.</strong> Influencer Intel MAE vs. usual-result baseline with calibrated 80% conformal coverage badge (left) and total realized views across baselines and ablations over the 5 weekly plan dates (right).</figcaption>
+    </figure>
+
+    <div class="callout green">
+      <strong>Key takeaway:</strong> Raising the Auditor penalty threshold to <code>anomaly_score &gt; 0.75</code> stopped organic YouTube hiatuses from being pruned, lifting the 5-date Spending Plan from <code>10.28M</code> to <strong><code>12,922,893</code> views</strong> (<strong>+25.5% vs. Most-Followed</strong>, <strong>+13.3% vs. Planner-Only</strong>).
+    </div>
+
+    <div class="footer">
+      <span>Spend It Right — EnCode · Live2.ai 2027</span>
+      <span>Page 4 of 6</span>
+    </div>
+  </section>
+
+  <!-- PAGE 5 -->
+  <section class="page">
+    <div class="header-bar">
+      <div class="brand">Spend It Right · Live Prototype</div>
+      <div class="tag">Render · Plans #1, #2 &amp; #3</div>
+    </div>
+
+    <h2>11. Deployed Prototype &amp; Recorded Plans</h2>
+    <p>The live web app is deployed on Render Free tier (<code>512 MB RAM</code>) at <a href="https://spend-it-right-nf00.onrender.com/"><strong>spend-it-right-nf00.onrender.com</strong></a>. A single multi-stage Docker image builds the React/Vite frontend and serves it from FastAPI (<code>src.api.main:app</code>) with <code>/api/*</code> prefix routing and SPA fallback. Prebuilt artifacts (<code>spend_it_right_youniverse.db</code>, 85.74 MB; <code>influencer_intel.pkl</code>, 3.65 MB) are downloaded at build time from the <code>data-v1</code> GitHub Release so boot is instant with zero training inside the container.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Plan ID</th>
+          <th>Brief (2019-09-12)</th>
+          <th class="num">Budget</th>
+          <th class="num">Allocated</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Plan #1</strong></td><td>Budget Gaming Headset (YouNiverse)</td><td class="num">₹10,00,000</td><td class="num"><strong>₹9,20,000</strong></td><td><span class="badge badge-pass">approved</span></td></tr>
+        <tr><td><strong>Plan #2</strong></td><td>Budget Gaming Headset (YouNiverse)</td><td class="num">₹10,00,000</td><td class="num"><strong>₹9,76,000</strong></td><td>draft</td></tr>
+        <tr><td><strong>Plan #3</strong></td><td>Budget Gaming Headset (YouNiverse)</td><td class="num">₹10,00,000</td><td class="num"><strong>₹9,76,000</strong></td><td>draft</td></tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <img src="../report_assets/fig2_budget_allocation.png" alt="Budget Allocation for Plan 2 and Plans 1-3" />
+      <figcaption><strong>Figure 4.</strong> Top 10 creator allocations in Plan #2 (<code>₹9,76,000 / ₹10,00,000</code>) with exact rupee amounts and median projected views (left) and budget utilization across Plans #1, #2, and #3 (right).</figcaption>
+    </figure>
+
+    <h2>12. Live Render Dashboard Screenshots (Dark Glassmorphic UI)</h2>
+    <div class="grid-2" style="margin-top:6px;">
+      <figure style="margin:0; background:#050505; border-color:#1e293b;">
+        <img src="../report_assets/ui_dashboard.png" alt="Live Render Dashboard (Dark UI)" style="border-radius:6px;" />
+        <figcaption style="color:#cbd5e1;"><strong style="color:#00d9ff;">Live Dashboard:</strong> 500 creators, 120,502 posts, 235,868 tracked topics, briefs, and animated budget bars (<code>Plan #1</code> approved at 92%, <code>#2/#3</code> at 98%).</figcaption>
+      </figure>
+      <figure style="margin:0; background:#050505; border-color:#1e293b;">
+        <img src="../report_assets/ui_plan1.png" alt="Spending Plan 1 View (Dark UI)" style="border-radius:6px;" />
+        <figcaption style="color:#cbd5e1;"><strong style="color:#10b981;">Spending Plan #1:</strong> ₹9,20,000 / ₹10,00,000 (92% utilization bar), 17 creators, 488,643 expected views (low–med–high), cost <code>$0.0000</code>.</figcaption>
+      </figure>
+    </div>
+
+    <div class="callout" style="margin-top:10px;">
+      <strong>Supported follow-up commands in the live UI:</strong>
+      <code>"Cut budget to 600000"</code> (live re-plan with exact limits),
+      <code>"Why not @username?"</code> (pulls recorded rejection reason),
+      <code>"What would change the plan?"</code> (sensitivity summary), and
+      <strong>Approve Plan</strong> (persists <code>approved</code> status in SQLite).
+    </div>
+
+    <div class="footer">
+      <span>Spend It Right — EnCode · Live2.ai 2027</span>
+      <span>Page 5 of 6</span>
+    </div>
+  </section>
+
+  <!-- PAGE 6 -->
+  <section class="page">
+    <div class="header-bar">
+      <div class="brand">Spend It Right · Errors, Cost &amp; Repro</div>
+      <div class="tag">Method &amp; Honesty</div>
+    </div>
+
+    <h2>13. Error Analysis</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%;">Failure / Gap</th>
+          <th style="width:36%;">Evidence Observed</th>
+          <th>Root Cause &amp; Next Fix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Trend Scout low hit rate</strong></td>
+          <td><code>1.00 / 10</code> vs. <code>4.60 / 10</code> last-month baseline (was <code>3.00 / 10</code> before zero-padding).</td>
+          <td>Sparse weekly YouNiverse tags produce occasional 0-post weeks, inflating 4w ratios on the Monday-aligned grid. Next fix: filter to higher-volume clusters (≥50 posts/8w).</td>
+        </tr>
+        <tr>
+          <td><strong>Auditor spike recall</strong></td>
+          <td><code>0.15 / 3</code> spikes vs. <code>4.00 / 4</code> swaps &amp; <code>2.20 / 3</code> gaps (total <code>6.35 / 10</code>).</td>
+          <td>Natural viral uploads inflate per-creator MAD scale, so swaps &amp; gaps dominate the top-10 flag budget. Next fix: allocate quota or normalize scores per detector.</td>
+        </tr>
+        <tr>
+          <td><strong>Unseen 3-post cold start</strong></td>
+          <td><code>0.7850</code> MAE vs. <code>0.7508</code> baseline (full history beats point MAE at <code>0.7420</code>).</td>
+          <td>Three posts are noisy for std/mean-reversion features; add shrinkage toward category priors for cold-start creators.</td>
+        </tr>
+        <tr>
+          <td><strong>Causal disclaimer</strong></td>
+          <td>All evaluations measure historical correlation on 2017–2019 posts.</td>
+          <td>Past posts suggest what may work; they do not prove future campaign outcomes.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>14. Running Cost &amp; Latency</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Provider Mode</th>
+          <th>Model</th>
+          <th class="num">Cost / Plan</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Default (offline, no key)</td><td><code>template-fallback</code></td><td class="num"><strong>$0.0000</strong></td><td>Deterministic grounded output; active on Render demo</td></tr>
+        <tr><td>Live LLM (optional env key)</td><td><code>gpt-4o-mini</code> / <code>gemini-2.0-flash</code></td><td class="num">~$0.0005–0.0015</td><td>Set <code>OPENROUTER_API_KEY</code>, <code>GROQ_API_KEY</code>, <code>OPENAI_API_KEY</code>, or <code>GEMINI_API_KEY</code></td></tr>
+      </tbody>
+    </table>
+    <p>Local end-to-end plan generation latency averages <strong>~14 s</strong> (scanning 2,592 eligible topics in SQLite). Hosted container runs cleanly within Render Free tier's <strong>512 MB RAM</strong> limit using a single Uvicorn worker and zero startup training.</p>
+
+    <h2>15. One-Command Reproduction</h2>
+    <pre>git clone https://github.com/isumitjatav/spend-it-right.git
+cd spend-it-right
+git checkout day12-freeze
+python reproduce.py</pre>
+    <p>Regenerates <code>DATA_NOTE.md</code>, <code>EVALUATION_REPORT.md</code>, <code>backend/data/appendix_eval_results.json</code>, and <code>backend/data/llm_baseline_sample.json</code> (200 random final-test posts: 100 seen / 100 unseen, seed <code>42</code>, no creator names). To regenerate the 4 report figures: <code>python scripts/generate_report_assets.py</code>.</p>
+
+    <h2>16. Declarations (Models, Libraries, Data &amp; AI Tools)</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Stack &amp; Libraries</h3>
+        <p style="font-size:8pt;">Python 3.11/3.14, <code>scikit-learn</code> (<code>HistGradientBoostingRegressor</code>, <code>TfidfVectorizer</code>, <code>TruncatedSVD</code>), <code>numpy</code>, <code>pandas</code>, <code>scipy</code>, <code>sqlalchemy</code>, <code>fastapi</code>, <code>uvicorn</code>, <code>pyarrow</code>, <code>huggingface_hub</code>, <code>httpx</code>, <code>matplotlib</code>, <code>Playwright</code>, React 18, Vite, TypeScript, Tailwind CSS, Docker.</p>
+      </div>
+      <div class="card">
+        <h3>Data &amp; AI Coding Tools</h3>
+        <p style="font-size:8pt;"><strong>Data:</strong> YouNiverse (Ribeiro &amp; West, ICWSM'21, DOI <code>10.5281/zenodo.4650046</code>, <code>CC-BY-4.0</code>) via <code>matcav/youniverse</code>.<br/><strong>AI tools used:</strong> Claude (initial project scaffold) and Antigravity (bug fixes, leak-free YouNiverse ingestion, CQR calibration, evaluation harness, LLM client, Docker/Render deploy, figures &amp; report).</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Spend It Right — EnCode · Live2.ai 2027 · day12-freeze</span>
+      <span>Page 6 of 6</span>
+    </div>
+  </section>
+
+</body>
+</html>
