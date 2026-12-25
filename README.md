@@ -82,5 +82,15 @@ npm install
 npm run dev
 ```
 
+## Why Spend It Right (vs. Alternatives)
+
+- **Manual spreadsheets / follower-count ranking:** Often optimizes for vanity reach and ignores post-level diminishing returns. Spend It Right uses a zero-leakage calendar-date split to predict views + 80% Split-Conformal confidence intervals, delivering **+25.5% projected views** over the most-followed baseline across 5 test dates (**12,922,893 views**).
+- **Generic LLM wrappers:** Can hallucinate creator stats or budgets. Here, ML does the math and the LLM only explains the locked plan—and falls back cleanly to deterministic `template-fallback` if API keys are absent.
+
+## Roadmap
+
+- Replace the 2017–2019 YouNiverse snapshot with live YouTube Data API ingestion for current creator signals.
+- Expand tag/topic coverage beyond sparse historical tags to lift Trend Scout recall above `1.00 / 10`.
+
 ## Honesty & Limitations
 Past posts suggest what may work; they do not prove future campaign outcomes. See [`EVALUATION_REPORT.md`](EVALUATION_REPORT.md) for full baseline comparisons, 1,000× creator bootstrap confidence intervals, and per-agent ablations.
