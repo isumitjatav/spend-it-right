@@ -10,6 +10,7 @@ pinned: false
 # Spend It Right — EnCode · Live2.ai 2027
 
 **Live App:** https://spend-it-right-nf00.onrender.com/  
+**Demo Video (115s, 1080p):** [spend-it-right-gold.mp4 (Google Drive)](https://drive.google.com/file/d/13N2DI27AhbytUGOyJUbbpKubPsUSMDTS/view?usp=drivesdk)  
 **6-Page Report:** [`report/spend_it_right_report.md`](report/spend_it_right_report.md) · [`report/spend_it_right_report.html`](report/spend_it_right_report.html) · [PDF (`1.8 MB`)](report/Spend%20It%20Right%20%E2%80%94%20EnCode%20%C2%B7%20Live2.ai%202027%20Report.pdf)  
 **Freeze Tag:** `day12-freeze` · **Prebuilt Data & Model Release:** [`data-v1`](https://github.com/isumitjatav/spend-it-right/releases/tag/data-v1)
 
@@ -20,6 +21,7 @@ Multi-agent AI system for **creator marketing budget allocation** built for **UD
 | Deliverable | Location |
 | :--- | :--- |
 | Live Web Prototype (dark glassmorphic UI) | [spend-it-right-nf00.onrender.com](https://spend-it-right-nf00.onrender.com/) |
+| Demo Video (115s, 1080p) | [spend-it-right-gold.mp4 (Google Drive)](https://drive.google.com/file/d/13N2DI27AhbytUGOyJUbbpKubPsUSMDTS/view?usp=drivesdk) |
 | 6-Page Technical Report | [`report/`](report/) (`spend_it_right_report.html`, `.md`, and exported `.pdf`) |
 | Day 3 Data Note (CC-BY-4.0 YouNiverse) | [`DATA_NOTE.md`](DATA_NOTE.md) |
 | Appendix Evaluation & Ablation Report | [`EVALUATION_REPORT.md`](EVALUATION_REPORT.md) |
