@@ -22,12 +22,15 @@ RUN pip install --no-cache-dir --upgrade pip && \
 COPY backend/ ./backend/
 COPY reproduce.py ./reproduce.py
 
-# Download prebuilt YouNiverse DB (85.7 MB) & calibrated Influencer Intel model (3.7 MB)
-# from GitHub Release data-v1 at build time (zero training on boot, safe for 512 MB RAM)
+# Download prebuilt YouNiverse DB (85.7 MB) from data-v1 release and train
+# lean v2 models (TrendScout HGBR+Ridge & InfluencerIntel HGBR+Huber+CQR)
+# at build time when missing — zero training at container boot (safe for 512 MB RAM).
 RUN mkdir -p /app/backend/data /app/backend/models && \
-    python -c "import urllib.request; \
-urllib.request.urlretrieve('https://github.com/isumitjatav/spend-it-right/releases/download/data-v1/spend_it_right_youniverse.db', '/app/backend/data/spend_it_right_youniverse.db'); \
-urllib.request.urlretrieve('https://github.com/isumitjatav/spend-it-right/releases/download/data-v1/influencer_intel.pkl', '/app/backend/models/influencer_intel.pkl')"
+    (test -f /app/backend/data/spend_it_right_youniverse.db || \
+      python -c "import urllib.request; urllib.request.urlretrieve('https://github.com/isumitjatav/spend-it-right/releases/download/data-v1/spend_it_right_youniverse.db', '/app/backend/data/spend_it_right_youniverse.db')") && \
+    cd /app/backend && \
+    (test -f models/influencer_intel.pkl && test -f models/trend_scout.pkl || \
+      SPEND_IT_RIGHT_DB=data/spend_it_right_youniverse.db python -m src.evaluate_appendix)
 
 # Copy built frontend into /app/frontend_dist
 COPY --from=frontend-builder /app/frontend/dist ./frontend_dist

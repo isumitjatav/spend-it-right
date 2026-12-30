@@ -59,6 +59,10 @@ def main() -> None:
     print(f"  - Evaluation Report: {ROOT / 'EVALUATION_REPORT.md'}")
     print(f"  - Raw JSON Results:  {BACKEND / 'data' / 'appendix_eval_results.json'}")
     print(f"  - 200-Post LLM File: {BACKEND / 'data' / 'llm_baseline_sample.json'}")
+    print(f"  - Trend Scout Model: {BACKEND / 'models' / 'trend_scout.pkl'}")
+    print(f"  - Intel Model:       {BACKEND / 'models' / 'influencer_intel.pkl'}")
+    print("\nOptional (requires an LLM API key in env):")
+    print("  cd backend && python -m src.run_llm_baseline")
 
 
 if __name__ == "__main__":

@@ -113,7 +113,7 @@ def fig1_architecture(n_creators: int, n_posts: int, n_topics: int) -> None:
     draw_box(
         ax, 0.22, y_top, 0.165, h_box,
         "1. Trend Scout",
-        "EWMA / momentum\n4-week growth forecast\n(Optional Prophet)",
+        "Supervised HGBR + Ridge\n4-week growth forecast\nFrozen 200-topic pool",
         fc=BLUE_LIGHT, ec=BLUE, lw=1.6, title_color=NAVY,
     )
 
@@ -121,7 +121,7 @@ def fig1_architecture(n_creators: int, n_posts: int, n_topics: int) -> None:
     draw_box(
         ax, 0.42, y_top, 0.175, h_box,
         "2. Influencer Intel",
-        "HistGradientBoosting\nTF-IDF + SVD (40 dims)\nConformal 80% CI",
+        "HGBR + Huber ensemble\n66 leak-free dims\nSplit-CQR 80% CI",
         fc=BLUE_LIGHT, ec=BLUE, lw=1.6, title_color=NAVY,
     )
 
@@ -129,7 +129,7 @@ def fig1_architecture(n_creators: int, n_posts: int, n_topics: int) -> None:
     draw_box(
         ax, 0.63, y_top, 0.165, h_box,
         "3. Campaign Auditor",
-        "MAD spike bursts\nCreator p95 gap ratio\nTF-IDF topic drift",
+        "Boxcar LLR spike pulses\np90/p95 cadence gaps\nTF-IDF topic swaps",
         fc=BLUE_LIGHT, ec=BLUE, lw=1.6, title_color=NAVY, title_fs=9.3,
     )
 
@@ -305,13 +305,14 @@ def fig3_model_performance(ev: dict) -> None:
             ax1.text(bar.get_x() + bar.get_width() / 2, h + 0.015, f"{h:.4f}",
                      ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=NAVY)
 
-    # Clear callout badge for conformal 80% CI coverage & Auditor score
+    # Clear callout badge for conformal 80% CI coverage, Trend Scout & Auditor scores
     cov_pct = ii["combined_test_coverage_80"] * 100
+    ts = ev["trend_scout"]
     ax1.text(
         0.5, 0.07,
-        f"Conformal 80% CI Coverage: {cov_pct:.2f}% (width {ii['combined_test_width']:.4f} < {ii['baseline_interval_width']:.4f})  ·  Auditor: {ca['avg_caught_total']:.2f}/10",
+        f"80% CQR: {cov_pct:.1f}% ({ii['combined_test_width']:.2f}<{ii['baseline_interval_width']:.2f}) · Trend: {ts['avg_model_hits']:.1f}/10 · Audit: {ca['avg_caught_total']:.2f}/10",
         transform=ax1.transAxes, ha="center", va="center",
-        fontsize=7.3, fontweight="bold", color=NAVY,
+        fontsize=7.1, fontweight="bold", color=NAVY,
         bbox=dict(boxstyle="round,pad=0.35", facecolor=EMERALD_LIGHT, edgecolor=EMERALD, lw=1.0),
     )
 
@@ -336,24 +337,27 @@ def fig3_model_performance(ev: dict) -> None:
     ax2.set_xticks(xb)
     ax2.set_xticklabels(plan_labels, fontsize=8.0, color=NAVY)
     ax2.set_ylabel("Total Realized Views (Millions, 5 Plan Dates)", fontsize=9.0, fontweight="bold")
-    ax2.set_title("Spending Plan Performance & Ablation (₹10L / Date)", fontsize=10.8, fontweight="bold", pad=10, color=NAVY)
-    ax2.set_ylim(0, 16.4)
+    ax2.set_title("Spending Plan Performance & Ablation (Real Audit)", fontsize=10.8, fontweight="bold", pad=10, color=NAVY)
+    ymax = max(vals_m) * 1.40
+    ax2.set_ylim(0, ymax)
     ax2.grid(axis="y", linestyle="--", alpha=0.4, color=BORDER)
     ax2.set_axisbelow(True)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
     for bar, v in zip(bars2, vals_m):
-        ax2.text(bar.get_x() + bar.get_width() / 2, v + 0.24, f"{v:.2f}M",
+        ax2.text(bar.get_x() + bar.get_width() / 2, v + ymax * 0.015, f"{v:.2f}M",
                  ha="center", va="bottom", fontsize=8.2, fontweight="bold", color=NAVY)
 
-    # Highlight annotation for 12,922,893 views (positioned clear of all bar labels)
+    full_v = sp["full_agents"]
+    pct_fol = (full_v - sp["most_followed_baseline"]) / max(1, sp["most_followed_baseline"]) * 100
+    pct_pln = (full_v - sp["planner_baseline_no_agents"]) / max(1, sp["planner_baseline_no_agents"]) * 100
     ax2.annotate(
-        f"12,922,893 views\n(+25.5% vs Followers · +13.3% vs Planner)",
-        xy=(4, vals_m[4] + 0.1), xytext=(1.55, 14.9),
-        ha="center", va="center", fontsize=7.6, fontweight="bold", color=NAVY,
+        f"{full_v:,} views\n({pct_fol:+.1f}% vs Followers · {pct_pln:+.1f}% vs Planner)",
+        xy=(4, vals_m[4] + ymax * 0.065), xytext=(1.5, ymax * 0.90),
+        ha="center", va="center", fontsize=7.5, fontweight="bold", color=NAVY,
         bbox=dict(boxstyle="round,pad=0.35", facecolor=EMERALD_LIGHT, edgecolor=EMERALD, lw=1.1),
-        arrowprops=dict(arrowstyle="-|>", color=EMERALD, lw=1.3),
+        arrowprops=dict(arrowstyle="-|>", color=EMERALD, lw=1.3, connectionstyle="arc3,rad=-0.12"),
     )
 
     fig.tight_layout(w_pad=2.5)

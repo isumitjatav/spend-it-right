@@ -1,24 +1,26 @@
 """FastAPI backend for Spend It Right."""
 import json
-import os
 import logging
-from datetime import datetime
-from typing import List, Optional
+import os
+import time
 from contextlib import asynccontextmanager
-
+from datetime import datetime, timedelta
 from pathlib import Path
-from fastapi import FastAPI, HTTPException, Depends, Query, Request
+from types import SimpleNamespace
+from typing import Any, Dict, List, Optional
+
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
+from src.agents.graph import persist_plan_output, run_plan_generation, serialize_plan_output
 from src.data.schema import (
-    Base, Creator, Post, CampaignBrief, SpendingPlan, PlanAllocation, TopicTrend, ModelMetrics
+    Base, CampaignBrief, Creator, PlanAllocation, Post, SpendingPlan, TopicTrend
 )
-from src.agents.graph import run_plan_generation
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -28,8 +30,9 @@ DB_PATH = os.environ.get("SPEND_IT_RIGHT_DB", "data/spend_it_right_youniverse.db
 DATABASE_URL = f"sqlite:///{DB_PATH}"
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-
 Base.metadata.create_all(bind=engine)
+
+DEFAULT_PLAN_DATE = datetime(2019, 9, 12)
 
 
 def get_db():
@@ -50,7 +53,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Spend It Right API",
     description="Multi-agent system for creator marketing budget allocation",
-    version="1.0.0",
+    version="2.0.0",
     lifespan=lifespan,
 )
 
@@ -65,7 +68,6 @@ app.add_middleware(
 
 @app.middleware("http")
 async def strip_api_prefix(request: Request, call_next):
-    """Allow production frontend requests prefixed with /api/* to hit FastAPI routes."""
     if request.url.path.startswith("/api/"):
         request.scope["path"] = request.url.path[4:] or "/"
     return await call_next(request)
@@ -78,7 +80,7 @@ class BriefCreate(BaseModel):
     audience: str
     topics: List[str]
     avoid_topics: List[str] = []
-    budget: int = 1000000
+    budget: int = 1_000_000
 
 
 class BriefResponse(BaseModel):
@@ -100,52 +102,13 @@ class PlanRequest(BaseModel):
     brief_id: int
     plan_date: Optional[datetime] = None
     budget: Optional[int] = None
-
-
-class AllocationResponse(BaseModel):
-    creator_id: int
-    username: str
-    category: str
-    follower_count: int
-    num_posts: int
-    amount: int
-    expected_low: int
-    expected_high: int
-    expected_median: int
-    rank: int
-    reasoning: str
+    constraints: Optional[Dict[str, Any]] = None
 
 
 class PlanResponse(BaseModel):
     success: bool
     plan: Optional[dict] = None
     error: Optional[str] = None
-
-
-class StatsResponse(BaseModel):
-    creators: int
-    posts: int
-    topics: int
-    unseen_creators: int
-    categories: List[str]
-    platforms: List[str]
-
-
-@app.get("/health")
-def health_check():
-    return {"status": "ok", "service": "spend-it-right"}
-
-
-@app.get("/stats", response_model=StatsResponse)
-def get_stats(db: Session = Depends(get_db)):
-    return {
-        "creators": db.query(Creator).count(),
-        "posts": db.query(Post).count(),
-        "topics": db.query(TopicTrend).count(),
-        "unseen_creators": db.query(Creator).filter(Creator.is_unseen == True).count(),
-        "categories": [r[0] for r in db.query(Creator.category).distinct().all()],
-        "platforms": [r[0] for r in db.query(Creator.platform).distinct().all()],
-    }
 
 
 class FollowupRequest(BaseModel):
@@ -156,11 +119,37 @@ class ParseBriefRequest(BaseModel):
     text: str
 
 
+@app.get("/health")
+def health_check():
+    return {
+        "status": "ok",
+        "service": "spend-it-right",
+        "default_plan_date": DEFAULT_PLAN_DATE.strftime("%Y-%m-%d"),
+    }
+
+
+@app.get("/stats")
+def get_stats(db: Session = Depends(get_db)):
+    return {
+        "creators": db.query(Creator).count(),
+        "posts": db.query(Post).count(),
+        "topics": db.query(TopicTrend).count(),
+        "unseen_creators": db.query(Creator).filter(Creator.is_unseen == True).count(),
+        "categories": [r[0] for r in db.query(Creator.category).distinct().all()],
+        "platforms": [r[0] for r in db.query(Creator.platform).distinct().all()],
+        "default_plan_date": DEFAULT_PLAN_DATE.strftime("%Y-%m-%d"),
+        "model_stack": {
+            "trend_scout": "Supervised HGBR + Ridge (frozen pre-test pool)",
+            "influencer_intel": "HGBR + Huber ensemble (66 leak-free dims) + Split-CQR",
+            "campaign_auditor": "Boxcar LLR spike + p90/p95 gap + TF-IDF topic-swap",
+        },
+    }
+
+
 @app.post("/briefs/parse")
 def parse_brief_text(body: ParseBriefRequest):
     from src.llm import LLMClient
-    client = LLMClient()
-    return client.parse_brief(body.text)
+    return LLMClient().parse_brief(body.text)
 
 
 @app.get("/evaluation")
@@ -198,6 +187,64 @@ def _serialize_brief(b: CampaignBrief) -> dict:
     }
 
 
+def _load_json(raw, default):
+    if not raw:
+        return default
+    if not isinstance(raw, str):
+        return raw
+    try:
+        return json.loads(raw)
+    except Exception:
+        return default
+
+
+def _serialize_db_plan(plan: SpendingPlan, db: Session) -> dict:
+    allocations = db.query(PlanAllocation).filter(PlanAllocation.plan_id == plan.id).order_by(PlanAllocation.rank).all()
+    agent_outputs = _load_json(plan.agent_outputs, {})
+    disagreements = agent_outputs.get("disagreements", []) if isinstance(agent_outputs, dict) else []
+    constraints = agent_outputs.get("constraints", {}) if isinstance(agent_outputs, dict) else {}
+    rejected_creators = _load_json(plan.rejected_creators, [])
+    what_would_change = _load_json(plan.what_would_change, [])
+
+    alloc_out = []
+    for a in allocations:
+        c = db.query(Creator).filter(Creator.id == a.creator_id).first()
+        alloc_out.append({
+            "creator_id": a.creator_id,
+            "username": c.username if c else f"creator_{a.creator_id}",
+            "category": c.category if c else "unknown",
+            "follower_count": c.follower_count if c else 0,
+            "num_posts": a.num_posts,
+            "amount": a.amount,
+            "expected_low": a.expected_low,
+            "expected_high": a.expected_high,
+            "expected_median": a.expected_median,
+            "rank": a.rank,
+            "reasoning": a.rejection_reason,
+        })
+
+    return {
+        "id": plan.id,
+        "brief_id": plan.brief_id,
+        "plan_date": plan.plan_date,
+        "total_budget": plan.total_budget,
+        "allocated_budget": plan.allocated_budget,
+        "total_allocated": plan.allocated_budget,
+        "status": plan.status,
+        "reasoning": plan.reasoning or "",
+        "agent_outputs": agent_outputs,
+        "agent_contributions": agent_outputs,
+        "disagreements": disagreements,
+        "constraints": constraints,
+        "rejected_creators": rejected_creators,
+        "what_would_change": what_would_change,
+        "llm_cost_usd": plan.llm_cost_usd or 0.0,
+        "llm_model": plan.llm_model or "template-fallback",
+        "latency_ms": plan.latency_ms or 0.0,
+        "allocations": alloc_out,
+    }
+
+
 @app.post("/briefs", response_model=BriefResponse)
 def create_brief(brief: BriefCreate, db: Session = Depends(get_db)):
     db_brief = CampaignBrief(
@@ -230,12 +277,13 @@ def get_brief(brief_id: int, db: Session = Depends(get_db)):
 
 @app.post("/plans/generate", response_model=PlanResponse)
 def generate_plan(request: PlanRequest, db: Session = Depends(get_db)):
-    plan_date = request.plan_date or datetime.now()
+    plan_date = request.plan_date or DEFAULT_PLAN_DATE
     result = run_plan_generation(
         brief_id=request.brief_id,
         plan_date=plan_date,
         budget=request.budget,
-        session=db
+        constraints=request.constraints,
+        session=db,
     )
     if not result["success"]:
         raise HTTPException(status_code=500, detail=result["error"])
@@ -247,56 +295,7 @@ def get_plan(plan_id: int, db: Session = Depends(get_db)):
     plan = db.query(SpendingPlan).filter(SpendingPlan.id == plan_id).first()
     if not plan:
         raise HTTPException(status_code=404, detail="Plan not found")
-    allocations = db.query(PlanAllocation).filter(PlanAllocation.plan_id == plan_id).order_by(PlanAllocation.rank).all()
-
-    def _load_json(raw, default):
-        if not raw:
-            return default
-        if not isinstance(raw, str):
-            return raw
-        try:
-            return json.loads(raw)
-        except Exception:
-            return default
-
-    agent_outputs = _load_json(plan.agent_outputs, {})
-    rejected_creators = _load_json(plan.rejected_creators, [])
-    what_would_change = _load_json(plan.what_would_change, [])
-
-    alloc_out = []
-    for a in allocations:
-        c = db.query(Creator).filter(Creator.id == a.creator_id).first()
-        alloc_out.append({
-            "creator_id": a.creator_id,
-            "username": c.username if c else f"creator_{a.creator_id}",
-            "category": c.category if c else "unknown",
-            "follower_count": c.follower_count if c else 0,
-            "num_posts": a.num_posts,
-            "amount": a.amount,
-            "expected_low": a.expected_low,
-            "expected_high": a.expected_high,
-            "expected_median": a.expected_median,
-            "rank": a.rank,
-            "reasoning": a.rejection_reason,
-        })
-
-    return {
-        "id": plan.id,
-        "brief_id": plan.brief_id,
-        "plan_date": plan.plan_date,
-        "total_budget": plan.total_budget,
-        "allocated_budget": plan.allocated_budget,
-        "status": plan.status,
-        "reasoning": plan.reasoning or "",
-        "agent_outputs": agent_outputs,
-        "agent_contributions": agent_outputs,
-        "rejected_creators": rejected_creators,
-        "what_would_change": what_would_change,
-        "llm_cost_usd": plan.llm_cost_usd or 0.0,
-        "llm_model": plan.llm_model or "template-fallback",
-        "latency_ms": plan.latency_ms or 0.0,
-        "allocations": alloc_out,
-    }
+    return _serialize_db_plan(plan, db)
 
 
 @app.post("/plans/{plan_id}/approve")
@@ -331,37 +330,24 @@ def list_plans(brief_id: Optional[int] = None, db: Session = Depends(get_db)):
 
 @app.post("/plans/{plan_id}/followup")
 def ask_followup(plan_id: int, body: FollowupRequest, db: Session = Depends(get_db)):
-    question = body.question
     plan = db.query(SpendingPlan).filter(SpendingPlan.id == plan_id).first()
     if not plan:
         raise HTTPException(status_code=404, detail="Plan not found")
     brief = db.query(CampaignBrief).filter(CampaignBrief.id == plan.brief_id).first()
 
+    from src.agents.campaign_auditor import create_campaign_auditor_agent
+    from src.agents.influencer_intel import create_influencer_intel_agent
     from src.agents.planner import create_planner_agent
     from src.agents.trend_scout import create_trend_scout_agent
-    from src.agents.influencer_intel import create_influencer_intel_agent
-    from src.agents.campaign_auditor import create_campaign_auditor_agent
 
     scout = create_trend_scout_agent(db)
     intel = create_influencer_intel_agent(db)
     auditor = create_campaign_auditor_agent(db)
     planner = create_planner_agent(db, scout, intel, auditor)
 
-    try:
-        agent_outputs = json.loads(plan.agent_outputs) if plan.agent_outputs else {}
-    except Exception:
-        agent_outputs = {}
-    try:
-        rejected_creators = json.loads(plan.rejected_creators) if plan.rejected_creators else []
-    except Exception:
-        rejected_creators = []
-    try:
-        what_would_change = json.loads(plan.what_would_change) if plan.what_would_change else []
-    except Exception:
-        what_would_change = []
-
-    plan_output = {
-        "allocations": [
+    agent_outputs = _load_json(plan.agent_outputs, {})
+    plan_obj = SimpleNamespace(
+        allocations=[
             {
                 "creator_id": a.creator_id,
                 "num_posts": a.num_posts,
@@ -370,23 +356,35 @@ def ask_followup(plan_id: int, body: FollowupRequest, db: Session = Depends(get_
                 "expected_high": a.expected_high,
                 "expected_median": a.expected_median,
                 "rank": a.rank,
-                "reasoning": a.rejection_reason
+                "reasoning": a.rejection_reason,
             }
-            for a in db.query(PlanAllocation).filter(PlanAllocation.plan_id == plan_id).all()
+            for a in db.query(PlanAllocation).filter(PlanAllocation.plan_id == plan_id).order_by(PlanAllocation.rank).all()
         ],
-        "total_allocated": plan.allocated_budget,
-        "budget": plan.total_budget,
-        "rejected_creators": rejected_creators,
-        "what_would_change": what_would_change,
-        "reasoning": plan.reasoning,
-        "agent_contributions": agent_outputs,
+        total_allocated=plan.allocated_budget,
+        budget=plan.total_budget,
+        rejected_creators=_load_json(plan.rejected_creators, []),
+        what_would_change=_load_json(plan.what_would_change, []),
+        disagreements=agent_outputs.get("disagreements", []) if isinstance(agent_outputs, dict) else [],
+        reasoning=plan.reasoning or "",
+        agent_contributions=agent_outputs,
+    )
+
+    t0 = time.perf_counter()
+    answer, updated_plan_output = planner.answer_followup(brief, plan_obj, body.question, plan.plan_date)
+    latency_ms = (time.perf_counter() - t0) * 1000.0
+
+    updated_serialized = None
+    if updated_plan_output is not None:
+        new_db_plan = persist_plan_output(db, plan.brief_id, plan.plan_date, updated_plan_output, latency_ms)
+        updated_serialized = serialize_plan_output(
+            db, new_db_plan.id, plan.brief_id, plan.plan_date, updated_plan_output, status="draft", latency_ms=latency_ms
+        )
+
+    return {
+        "question": body.question,
+        "answer": answer,
+        "updated_plan": updated_serialized,
     }
-
-    from types import SimpleNamespace
-    plan_obj = SimpleNamespace(**plan_output)
-
-    answer = planner.answer_followup(brief, plan_obj, question, plan.plan_date)
-    return {"question": question, "answer": answer}
 
 
 @app.get("/creators")
@@ -396,7 +394,7 @@ def list_creators(
     max_followers: Optional[int] = None,
     limit: int = 50,
     offset: int = 0,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ):
     query = db.query(Creator)
     if category:
@@ -422,14 +420,9 @@ def list_creators(
 
 
 @app.get("/trends")
-def get_trends(
-    topic: Optional[str] = None,
-    weeks: int = 8,
-    db: Session = Depends(get_db)
-):
-    from datetime import timedelta
-    cutoff = datetime.now() - timedelta(weeks=weeks)
-    query = db.query(TopicTrend).filter(TopicTrend.week_start >= cutoff)
+def get_trends(topic: Optional[str] = None, weeks: int = 8, db: Session = Depends(get_db)):
+    cutoff = DEFAULT_PLAN_DATE - timedelta(weeks=weeks)
+    query = db.query(TopicTrend).filter(TopicTrend.week_start >= cutoff, TopicTrend.week_start <= DEFAULT_PLAN_DATE)
     if topic:
         query = query.filter(TopicTrend.topic.ilike(f"%{topic}%"))
     trends = query.order_by(TopicTrend.week_start.desc()).limit(100).all()
@@ -447,7 +440,7 @@ def get_trends(
     ]
 
 
-# Serve built React frontend (for Docker / Hugging Face Spaces)
+# Serve built React frontend (for Docker / Render / HF Spaces)
 frontend_dist = Path(__file__).resolve().parents[3] / "frontend_dist"
 if frontend_dist.exists():
     assets_dir = frontend_dist / "assets"

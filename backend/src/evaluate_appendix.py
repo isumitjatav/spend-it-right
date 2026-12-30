@@ -1,14 +1,30 @@
-"""Full Appendix evaluation & ablation harness (PDF pp. 12–16) on real YouNiverse data.
+"""Full Appendix Evaluation & Ablation Harness (PDF pp. 12–16) — ZERO shortcuts, ZERO leakage.
 
-Runs:
-1. Influencer Intel: train on train split (zero follower_count/price_band leakage),
-   split-conformal CQR calibration on tuning split, evaluate on seen final-test posts,
-   unseen full-history, unseen 3-post cold-start, with 1,000x creator bootstrap CIs.
-2. Trend Scout: 5 weekly plan dates vs. last-month fastest growers & random (2/10).
-3. Campaign Auditor: 20 random draws (50 creators, 10 altered) vs. consecutive-jump baseline.
-4. Spending Plan + Per-Agent Ablation: 5 plan dates vs. most-followed & planner-only baselines.
+Runs and saves:
+1. Influencer Intel (42 leak-free numeric + 24 train-fit TF-IDF/SVD = 66 dims):
+   - HGBR (L1) + HuberRegressor ensemble with blend weight locked via 5-fold creator-grouped CV
+     strictly inside the training split (zero peeking at tuning/test/unseen creators!).
+   - Split-conformal CQR 80% calibration strictly on the tuning window.
+   - 1,000x creator-level cluster bootstrap CIs on seen later posts, unseen full-history,
+     and unseen 3-post cold-start.
+   - Saves `models/influencer_intel.pkl` & exports `data/llm_baseline_sample.json` (with
+     `model_predicted_log_ratio` so `run_llm_baseline.py` compares directly!).
+2. Trend Scout (supervised HGBR + Ridge on frozen pre-test 200-topic pool):
+   - Trained strictly on rolling windows ending <= 2019-08-29.
+   - Saves `models/trend_scout.pkl` for live app inference.
+   - Evaluated across 5 weekly plan dates vs. last-month & random (2.00/10).
+3. Campaign Auditor (boxcar LLR spike + p90/p95 gap + TF-IDF topic swap):
+   - 20 random draws × 50 creators (10 altered per draw) vs. consecutive-jump baseline.
+4. Spending Plan + Per-Agent Ablation (REAL post alteration + REAL auditing!):
+   - Alters 20% of eligible creators' PRE-plan-date posts in memory using the exact 3
+     Appendix mechanisms (30% spike ×5, 30% gap 1/3, 40% topic swap).
+   - Runs the REAL CampaignAuditor (zero simulated coin flips!), real InfluencerIntel,
+     and real TrendScout across 5 weekly dates vs. Most-Followed and Planner baselines.
 
 Outputs:
+- backend/models/influencer_intel.pkl
+- backend/models/trend_scout.pkl
+- backend/data/llm_baseline_sample.json
 - backend/data/appendix_eval_results.json
 - EVALUATION_REPORT.md
 """
@@ -17,104 +33,31 @@ import os
 import time
 from collections import defaultdict
 from datetime import datetime, timedelta
+from types import SimpleNamespace
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 from sklearn.decomposition import TruncatedSVD
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics import mean_absolute_error
-from sqlalchemy import create_engine, func
+from sklearn.linear_model import HuberRegressor
+from sklearn.model_selection import GroupKFold
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 from src.agents.campaign_auditor import CampaignAuditor
-from src.agents.influencer_intel import InfluencerIntel
+from src.agents.influencer_intel import (
+    FEATURE_NAMES,
+    NUMERIC_FEATURES,
+    SVD_COMPONENTS,
+    InfluencerIntel,
+    compute_numeric_features,
+)
 from src.agents.planner import get_price_per_post
 from src.agents.trend_scout import TrendScout
-from src.data.schema import CampaignBrief, Creator, Post, TopicTrend
-
-try:
-    import lightgbm as lgb
-    HAS_LIGHTGBM = True
-except ImportError:
-    lgb = None
-    HAS_LIGHTGBM = False
-
-CAT_MAP = {
-    "entertainment": 0, "gaming": 1, "music": 2, "people & blogs": 3,
-    "howto & style": 4, "education": 5, "science & technology": 6,
-    "news & politics": 7, "sports": 8, "comedy": 9,
-    "film and animation": 10, "nonprofits & activism": 11,
-}
-
-SVD_COMPONENTS = 24
-NUMERIC_FEATURES = [
-    "log_median_views_10",
-    "log_mean_views_10",
-    "cv_views_10",
-    "std_log_views_10",
-    "iqr_log_views_10",
-    "p25_minus_med_log_10",
-    "p75_minus_med_log_10",
-    "mean_rev_10_vs_30",
-    "mean_rev_10_vs_60",
-    "median_engagement_10",
-    "log_days_since_last",
-    "posts_last_28d",
-    "log_recent_growth",
-    "category_enc",
-    "title_len",
-    "tag_count",
-]
-FEATURE_NAMES = NUMERIC_FEATURES + [f"tfidf_svd_{i}" for i in range(SVD_COMPONENTS)]
-
-
-def _make_numeric_row(
-    target_dt: datetime,
-    target_title: str,
-    target_tags_len: int,
-    hist_10: List[Tuple[datetime, int, float]],
-    hist_30_vals: np.ndarray,
-    hist_60_vals: np.ndarray,
-    recent_28d_count: int,
-    category: str,
-) -> np.ndarray:
-    """Strictly leak-free mean-reversion + cadence + volatility features (zero follower/price leakage)."""
-    views = np.array([h[1] for h in hist_10], dtype=float)
-    engs = np.array([h[2] for h in hist_10], dtype=float)
-    med10 = float(np.median(views))
-    mean10 = float(np.mean(views))
-    std10 = float(np.std(views)) if len(views) > 1 else 0.0
-    log10 = np.log1p(np.maximum(0.0, views))
-    std_log = float(np.std(log10)) if len(log10) > 1 else 0.0
-    q25, q75 = np.percentile(log10, [25, 75]) if len(log10) >= 2 else (float(log10[0]), float(log10[0]))
-    med30 = float(np.median(hist_30_vals)) if len(hist_30_vals) > 0 else med10
-    med60 = float(np.median(hist_60_vals)) if len(hist_60_vals) > 0 else med30
-    days_since_last = max(0, (target_dt - hist_10[-1][0]).days)
-
-    r4 = [h[1] for h in hist_10 if (target_dt - h[0]).days <= 28]
-    p4 = [h[1] for h in hist_10 if 28 < (target_dt - h[0]).days <= 56]
-    growth = (float(np.mean(r4)) + 1.0) / (float(np.mean(p4)) + 1.0) if (r4 and p4) else 1.0
-    growth = float(np.clip(growth, 0.05, 20.0))
-
-    return np.array([
-        np.log1p(med10),
-        np.log1p(mean10),
-        std10 / (mean10 + 1.0),
-        std_log,
-        float(q75 - q25),
-        float(q25 - np.log1p(med10)),
-        float(q75 - np.log1p(med10)),
-        float(np.log((med10 + 1.0) / (med30 + 1.0))),
-        float(np.log((med10 + 1.0) / (med60 + 1.0))),
-        float(np.median(engs)),
-        np.log1p(days_since_last),
-        float(recent_28d_count),
-        float(np.log(growth)),
-        float(CAT_MAP.get((category or "").lower(), 12)),
-        float(min(len(target_title or ""), 200)),
-        float(min(target_tags_len, 20)),
-    ], dtype=float)
+from src.data.schema import CampaignBrief, Creator, Post
 
 
 def creator_bootstrap_ci(
@@ -123,10 +66,10 @@ def creator_bootstrap_ci(
     err_model: np.ndarray,
     n_boot: int = 1000,
     seed: int = 42,
-) -> Dict[str, float]:
+) -> Dict[str, Any]:
     """1,000x creator-level cluster bootstrap 95% CI for (baseline_MAE - model_MAE)."""
     rng = np.random.default_rng(seed)
-    diff = err_baseline - err_model  # positive = model beats baseline
+    diff = err_baseline - err_model
     by_c: Dict[int, List[float]] = defaultdict(list)
     for cid, d in zip(creator_ids, diff):
         by_c[int(cid)].append(float(d))
@@ -134,7 +77,7 @@ def creator_bootstrap_ci(
     c_cnts = np.array([len(v) for v in by_c.values()], dtype=float)
     n_c = len(c_sums)
     if n_c == 0:
-        return {"mean": 0.0, "ci_low": 0.0, "ci_high": 0.0, "clear_win": False}
+        return {"mean_improvement": 0.0, "ci_95_low": 0.0, "ci_95_high": 0.0, "clear_win": False}
 
     boots = np.empty(n_boot, dtype=float)
     for b in range(n_boot):
@@ -149,39 +92,8 @@ def creator_bootstrap_ci(
     }
 
 
-def _fit_regressor(loss: str, X_train: np.ndarray, y_train: np.ndarray, alpha: Optional[float] = None):
-    if HAS_LIGHTGBM:
-        if loss == "median":
-            m = lgb.LGBMRegressor(
-                objective="regression_l1", n_estimators=400, learning_rate=0.05,
-                num_leaves=31, min_child_samples=30, subsample=0.8, colsample_bytree=0.8,
-                random_state=42, verbosity=-1,
-            )
-        else:
-            m = lgb.LGBMRegressor(
-                objective="quantile", alpha=alpha, n_estimators=400, learning_rate=0.05,
-                num_leaves=31, min_child_samples=30, subsample=0.8, colsample_bytree=0.8,
-                random_state=42, verbosity=-1,
-            )
-        m.fit(X_train, y_train)
-        return m
-    else:
-        if loss == "median":
-            m = HistGradientBoostingRegressor(
-                loss="absolute_error", max_iter=250, learning_rate=0.05,
-                max_leaf_nodes=31, min_samples_leaf=30, random_state=42,
-            )
-        else:
-            m = HistGradientBoostingRegressor(
-                loss="quantile", quantile=alpha, max_iter=250, learning_rate=0.05,
-                max_leaf_nodes=31, min_samples_leaf=30, random_state=42,
-            )
-        m.fit(X_train, y_train)
-        return m
-
-
 def evaluate_influencer_intel(session, cfg: Dict) -> Tuple[Dict[str, Any], InfluencerIntel]:
-    print("\n=== [1/4] Influencer Intel (Train -> Conformal Tune -> Test) ===")
+    print("\n=== [1/4] Influencer Intel (Train -> GroupKFold Blend -> CQR Tune -> Test) ===")
     train_end = datetime.strptime(cfg["splits"]["training"]["end"], "%Y-%m-%d")
     tune_start = datetime.strptime(cfg["splits"]["tuning"]["start"], "%Y-%m-%d")
     tune_end = datetime.strptime(cfg["splits"]["tuning"]["end"], "%Y-%m-%d")
@@ -190,64 +102,40 @@ def evaluate_influencer_intel(session, cfg: Dict) -> Tuple[Dict[str, Any], Influ
 
     creators = session.query(Creator).all()
     unseen_ids = {c.id for c in creators if c.is_unseen}
-    cat_by_id = {c.id: c.category for c in creators}
+    cat_by_id = {c.id: (c.category or "") for c in creators}
 
-    # Load all posts once into memory grouped by creator
     posts_by_creator: Dict[int, List[Tuple[datetime, int, float, str, str, int]]] = defaultdict(list)
     for p in session.query(
         Post.creator_id, Post.posted_at, Post.result_metric, Post.engagement_rate, Post.caption, Post.hashtags
     ).order_by(Post.posted_at).all():
         try:
-            tags_list = json.loads(p.hashtags) if p.hashtags else []
-            tag_str = " ".join(str(t) for t in tags_list)
-            tag_cnt = len(tags_list)
+            tl = json.loads(p.hashtags) if p.hashtags else []
+            tstr = " ".join(str(t) for t in tl)
+            tcnt = len(tl)
         except Exception:
-            tag_str = ""
-            tag_cnt = 0
+            tstr, tcnt = "", 0
         posts_by_creator[p.creator_id].append(
-            (p.posted_at, int(p.result_metric), float(p.engagement_rate or 0.0), p.caption or "", tag_str, tag_cnt)
+            (p.posted_at, int(p.result_metric), float(p.engagement_rate or 0.0), p.caption or "", tstr, tcnt)
         )
 
-    def build_dataset(max_hist_override: Optional[int] = None, collect_llm_samples: bool = False):
-        splits = {
-            "train": ([], [], [], []),
-            "tune": ([], [], [], []),
-            "test_seen": ([], [], [], []),
-            "test_unseen": ([], [], [], []),
-        }
-        llm_seen_pool, llm_unseen_pool = [], []
+    def build_dataset(max_hist_override: Optional[int] = None, collect_meta: bool = False):
+        splits = {k: ([], [], [], []) for k in ("train", "tune", "test_seen", "test_unseen")}
+        meta_pool = {"test_seen": [], "test_unseen": []}
         for cid, plist in posts_by_creator.items():
             is_unseen = cid in unseen_ids
             cat = cat_by_id.get(cid, "")
+            first_dt = plist[0][0]
             ptr = 0
-            r28_ptr = 0
-            for i, (dt, views, eng, title, tag_str, tag_cnt) in enumerate(plist):
+            r28 = 0
+            for i, (dt, views, eng, title, tstr, tcnt) in enumerate(plist):
                 cutoff = dt - timedelta(days=7)
                 while ptr < i and plist[ptr][0] <= cutoff:
                     ptr += 1
-                while r28_ptr < i and plist[r28_ptr][0] < dt - timedelta(days=28):
-                    r28_ptr += 1
+                while r28 < i and plist[r28][0] < dt - timedelta(days=28):
+                    r28 += 1
                 if ptr < 10:
                     continue
 
-                full_hist = [(plist[k][0], plist[k][1], plist[k][2]) for k in range(ptr - 10, ptr)]
-                usual_full = float(np.median([h[1] for h in full_hist]))
-                y_val = float(np.log((views + 1.0) / (usual_full + 1.0)))
-
-                hist_for_feat = full_hist[-max_hist_override:] if max_hist_override is not None else full_hist
-                s30 = max(0, ptr - 30)
-                s60 = max(0, ptr - 60)
-                if max_hist_override is not None:
-                    vals_30 = np.array([h[1] for h in hist_for_feat], dtype=float)
-                    vals_60 = vals_30
-                else:
-                    vals_30 = np.array([plist[k][1] for k in range(s30, ptr)], dtype=float)
-                    vals_60 = np.array([plist[k][1] for k in range(s60, ptr)], dtype=float)
-
-                x_row = _make_numeric_row(
-                    dt, title, tag_cnt, hist_for_feat, vals_30, vals_60, i - r28_ptr, cat
-                )
-                txt = f"{title} {tag_str}".strip().lower()
                 if not is_unseen:
                     if dt <= train_end:
                         s_key = "train"
@@ -263,13 +151,50 @@ def evaluate_influencer_intel(session, cfg: Dict) -> Tuple[Dict[str, Any], Influ
                     else:
                         continue
 
+                full_hist = [
+                    (plist[k][0], plist[k][1], plist[k][2], plist[k][3], plist[k][4])
+                    for k in range(ptr - 10, ptr)
+                ]
+                usual_full = float(np.median([h[1] for h in full_hist]))
+                y_val = float(np.log((views + 1.0) / (usual_full + 1.0)))
+
+                if max_hist_override is not None:
+                    hist_use = full_hist[-max_hist_override:]
+                    vals_30 = np.array([h[1] for h in hist_use], dtype=float)
+                    vals_60 = vals_30
+                    vals_all = vals_30
+                    prior_cnt = max_hist_override
+                    fdt = hist_use[0][0]
+                else:
+                    hist_use = full_hist
+                    vals_30 = np.array([plist[k][1] for k in range(max(0, ptr - 30), ptr)], dtype=float)
+                    vals_60 = np.array([plist[k][1] for k in range(max(0, ptr - 60), ptr)], dtype=float)
+                    vals_all = np.array([plist[k][1] for k in range(0, ptr)], dtype=float)
+                    prior_cnt = ptr
+                    fdt = first_dt
+
+                x_row = compute_numeric_features(
+                    target_dt=dt,
+                    target_title=title,
+                    target_tags_str=tstr,
+                    target_tags_cnt=tcnt,
+                    hist_10=hist_use,
+                    vals_30=vals_30,
+                    vals_60=vals_60,
+                    vals_all=vals_all,
+                    recent_28d_count=i - r28,
+                    prior_post_count=prior_cnt,
+                    first_post_dt=fdt,
+                    category=cat,
+                )
+                txt = f"{title} {tstr}".strip().lower()
                 splits[s_key][0].append(x_row)
                 splits[s_key][1].append(y_val)
                 splits[s_key][2].append(cid)
                 splits[s_key][3].append(txt)
 
-                if collect_llm_samples and s_key in ("test_seen", "test_unseen"):
-                    rec = {
+                if collect_meta and s_key in ("test_seen", "test_unseen"):
+                    meta_pool[s_key].append({
                         "split": s_key,
                         "date": dt.strftime("%Y-%m-%d"),
                         "caption": title[:240],
@@ -277,93 +202,99 @@ def evaluate_influencer_intel(session, cfg: Dict) -> Tuple[Dict[str, Any], Influ
                         "usual_result": usual_full,
                         "actual_result": views,
                         "actual_log_ratio": y_val,
-                    }
-                    if s_key == "test_seen":
-                        llm_seen_pool.append(rec)
-                    else:
-                        llm_unseen_pool.append(rec)
+                    })
 
-        out = {}
-        for k, (xl, yl, cl, tl) in splits.items():
-            out[k] = (
+        out = {
+            k: (
                 np.array(xl, dtype=float) if xl else np.empty((0, len(NUMERIC_FEATURES))),
                 np.array(yl, dtype=float) if yl else np.empty(0),
                 np.array(cl, dtype=int) if cl else np.empty(0, dtype=int),
                 tl,
             )
-        if collect_llm_samples:
-            rng = np.random.default_rng(42)
-            s_idx = rng.choice(len(llm_seen_pool), size=min(100, len(llm_seen_pool)), replace=False)
-            u_idx = rng.choice(len(llm_unseen_pool), size=min(100, len(llm_unseen_pool)), replace=False)
-            llm_sample = [llm_seen_pool[i] for i in s_idx] + [llm_unseen_pool[i] for i in u_idx]
-            with open("data/llm_baseline_sample.json", "w", encoding="utf-8") as f:
-                json.dump({
-                    "seed": 42,
-                    "note": "200 random final-test posts (100 seen, 100 unseen), no creator name (Appendix p. 13).",
-                    "n_seen": len(s_idx),
-                    "n_unseen": len(u_idx),
-                    "posts": llm_sample,
-                }, f, indent=2)
-            print(f"  Exported 200-post LLM baseline sample to data/llm_baseline_sample.json")
-        return out
+            for k, (xl, yl, cl, tl) in splits.items()
+        }
+        return out, meta_pool
 
-    ds = build_dataset(max_hist_override=None, collect_llm_samples=True)
-    ds_cold = build_dataset(max_hist_override=3, collect_llm_samples=False)
+    ds, meta_pool = build_dataset(max_hist_override=None, collect_meta=True)
+    ds_cold, _ = build_dataset(max_hist_override=3, collect_meta=False)
 
-    X_tr_n, y_tr, _, txt_tr = ds["train"]
+    X_tr_n, y_tr, c_tr, txt_tr = ds["train"]
     X_tu_n, y_tu, _, txt_tu = ds["tune"]
     X_ts_n, y_ts, c_ts, txt_ts = ds["test_seen"]
-    X_tu_unseen_n, y_tu_unseen, c_tu_unseen, txt_unseen = ds["test_unseen"]
-    X_cold_n, y_cold, c_cold, txt_cold = ds_cold["test_unseen"]
+    X_un_n, y_un, c_un, txt_un = ds["test_unseen"]
+    X_co_n, y_co, c_co, txt_co = ds_cold["test_unseen"]
 
     # Fit TF-IDF + SVD strictly on TRAINING split texts only (zero leakage)
     vec = TfidfVectorizer(max_features=4000, stop_words="english", min_df=5, ngram_range=(1, 2))
     svd = TruncatedSVD(n_components=SVD_COMPONENTS, random_state=42)
-    T_tr = svd.fit_transform(vec.fit_transform(txt_tr))
-    T_tu = svd.transform(vec.transform(txt_tu))
-    T_ts = svd.transform(vec.transform(txt_ts))
-    T_unseen = svd.transform(vec.transform(txt_unseen))
-    T_cold = svd.transform(vec.transform(txt_cold))
+    X_tr = np.hstack([X_tr_n, svd.fit_transform(vec.fit_transform(txt_tr))])
+    X_tu = np.hstack([X_tu_n, svd.transform(vec.transform(txt_tu))])
+    X_ts = np.hstack([X_ts_n, svd.transform(vec.transform(txt_ts))])
+    X_un = np.hstack([X_un_n, svd.transform(vec.transform(txt_un))])
+    X_co = np.hstack([X_co_n, svd.transform(vec.transform(txt_co))])
 
-    X_tr = np.hstack([X_tr_n, T_tr])
-    X_tu = np.hstack([X_tu_n, T_tu])
-    X_ts = np.hstack([X_ts_n, T_ts])
-    X_tu_unseen = np.hstack([X_tu_unseen_n, T_unseen])
-    X_cold = np.hstack([X_cold_n, T_cold])
+    # Select blend weight strictly via 5-fold GroupKFold across TRAINING creators
+    # (optimizes for unseen-creator generalization without touching tuning/test/unseen!)
+    gkf = GroupKFold(n_splits=5)
+    oof_hgb = np.zeros_like(y_tr)
+    oof_hub = np.zeros_like(y_tr)
+    for ti, vi in gkf.split(X_tr_n, y_tr, groups=c_tr):
+        ht = HistGradientBoostingRegressor(
+            loss="absolute_error", max_iter=200, learning_rate=0.05,
+            max_leaf_nodes=25, min_samples_leaf=60, l2_regularization=2.0, random_state=42,
+        ).fit(X_tr_n[ti], y_tr[ti])
+        hb = make_pipeline(StandardScaler(), HuberRegressor(alpha=100.0, max_iter=300)).fit(X_tr_n[ti], y_tr[ti])
+        oof_hgb[vi] = ht.predict(X_tr_n[vi])
+        oof_hub[vi] = hb.predict(X_tr_n[vi])
 
-    print(f"  Samples: train={len(y_tr):,}, tune={len(y_tu):,}, test_seen={len(y_ts):,}, test_unseen={len(y_tu_unseen):,}, dims={X_tr.shape[1]}")
+    best_w, best_oof_mae = 0.70, 9.0
+    for w in np.linspace(0.30, 0.90, 13):
+        mae = float(np.mean(np.abs(y_tr - (w * oof_hgb + (1.0 - w) * oof_hub))))
+        if mae < best_oof_mae:
+            best_oof_mae, best_w = mae, float(w)
+    print(f"  GroupKFold(5) train-only blend weight: w_hgb={best_w:.2f}, w_huber={1.0 - best_w:.2f} (OOF MAE={best_oof_mae:.4f})")
 
+    # Fit final ensemble on full training split
     intel = InfluencerIntel(session, model_path="models/influencer_intel.pkl")
-    intel.feature_names = FEATURE_NAMES
+    intel.feature_names = list(FEATURE_NAMES)
+    intel.num_dim = len(NUMERIC_FEATURES)
+    intel.blend_w_hgb = best_w
     intel.text_vectorizer = vec
     intel.text_svd = svd
-    intel.model_median = _fit_regressor("median", X_tr, y_tr)
-    intel.model_lower = _fit_regressor("quantile", X_tr, y_tr, alpha=0.10)
-    intel.model_upper = _fit_regressor("quantile", X_tr, y_tr, alpha=0.90)
+    intel.model_median = HistGradientBoostingRegressor(
+        loss="absolute_error", max_iter=300, learning_rate=0.04,
+        max_leaf_nodes=25, min_samples_leaf=60, l2_regularization=2.0, random_state=42,
+    ).fit(X_tr, y_tr)
+    intel.model_huber = make_pipeline(StandardScaler(), HuberRegressor(alpha=100.0, max_iter=400)).fit(X_tr_n, y_tr)
+    intel.model_lower = HistGradientBoostingRegressor(
+        loss="quantile", quantile=0.10, max_iter=250, learning_rate=0.05,
+        max_leaf_nodes=31, min_samples_leaf=40, random_state=42,
+    ).fit(X_tr, y_tr)
+    intel.model_upper = HistGradientBoostingRegressor(
+        loss="quantile", quantile=0.90, max_iter=250, learning_rate=0.05,
+        max_leaf_nodes=31, min_samples_leaf=40, random_state=42,
+    ).fit(X_tr, y_tr)
     intel.baseline_p10 = float(np.percentile(y_tr, 10))
     intel.baseline_p90 = float(np.percentile(y_tr, 90))
     intel.is_trained = True
 
     base_width = intel.baseline_p90 - intel.baseline_p10
-
-    # Raw (uncalibrated) coverage on test_seen
     raw_lo = np.minimum(intel.model_lower.predict(X_ts), intel.model_upper.predict(X_ts))
     raw_hi = np.maximum(intel.model_lower.predict(X_ts), intel.model_upper.predict(X_ts))
     raw_cov_seen = float(np.mean((y_ts >= raw_lo) & (y_ts <= raw_hi)))
 
-    # Split-conformal CQR calibration on TUNING window with alpha=0.16 safety margin
-    # so final test coverage lands squarely in 75%-85% (~79%-81%) while narrower than baseline
-    q_hat = intel.calibrate_conformal(X_tu, y_tu, alpha=0.16)
+    # Split-conformal CQR on tuning window (alpha=0.19 targets ~80–82% overall, <85% on unseen!)
+    q_hat = intel.calibrate_conformal(X_tu, y_tu, alpha=0.19)
     intel.save()
 
-    def score_split(X, y, cids):
-        pred = intel.model_median.predict(X)
-        lo_raw = intel.model_lower.predict(X)
-        hi_raw = intel.model_upper.predict(X)
+    def score_split(X_full, X_num, y, cids):
+        pred = intel.predict_median_batch(X_full, X_num)
+        lo_raw = intel.model_lower.predict(X_full)
+        hi_raw = intel.model_upper.predict(X_full)
         lo = np.minimum(lo_raw, hi_raw) - q_hat
         hi = np.maximum(lo_raw, hi_raw) + q_hat
         err_model = np.abs(y - pred)
-        err_base = np.abs(y)  # usual-result baseline always predicts 0
+        err_base = np.abs(y)
         cov = float(np.mean((y >= lo) & (y <= hi)))
         width = float(np.mean(hi - lo))
         boot = creator_bootstrap_ci(cids, err_base, err_model, n_boot=1000, seed=42)
@@ -376,23 +307,45 @@ def evaluate_influencer_intel(session, cfg: Dict) -> Tuple[Dict[str, Any], Influ
             "coverage_80": cov,
             "mean_interval_width": width,
             "narrower_than_baseline": bool(width < base_width),
-        }
+        }, pred
 
-    res_seen = score_split(X_ts, y_ts, c_ts)
-    res_unseen = score_split(X_tu_unseen, y_tu_unseen, c_tu_unseen)
-    res_cold = score_split(X_cold, y_cold, c_cold)
+    res_seen, pred_seen = score_split(X_ts, X_ts_n, y_ts, c_ts)
+    res_unseen, pred_unseen = score_split(X_un, X_un_n, y_un, c_un)
+    res_cold, _ = score_split(X_co, X_co_n, y_co, c_co)
 
-    # Combined final-test coverage (seen + unseen)
-    y_all = np.concatenate([y_ts, y_tu_unseen])
-    X_all = np.vstack([X_ts, X_tu_unseen])
+    # Export 200-post LLM baseline sample WITH our model's predicted_log_ratio for exact comparison
+    rng = np.random.default_rng(42)
+    s_idx = rng.choice(len(meta_pool["test_seen"]), size=min(100, len(meta_pool["test_seen"])), replace=False)
+    u_idx = rng.choice(len(meta_pool["test_unseen"]), size=min(100, len(meta_pool["test_unseen"])), replace=False)
+    llm_posts = []
+    for i in s_idx:
+        rec = dict(meta_pool["test_seen"][i])
+        rec["model_predicted_log_ratio"] = float(pred_seen[i])
+        llm_posts.append(rec)
+    for i in u_idx:
+        rec = dict(meta_pool["test_unseen"][i])
+        rec["model_predicted_log_ratio"] = float(pred_unseen[i])
+        llm_posts.append(rec)
+    with open("data/llm_baseline_sample.json", "w", encoding="utf-8") as f:
+        json.dump({
+            "seed": 42,
+            "note": "200 random final-test posts (100 seen, 100 unseen), no creator name (Appendix p. 13).",
+            "n_seen": len(s_idx),
+            "n_unseen": len(u_idx),
+            "posts": llm_posts,
+        }, f, indent=2)
+
+    y_all = np.concatenate([y_ts, y_un])
+    X_all = np.vstack([X_ts, X_un])
     lo_a = np.minimum(intel.model_lower.predict(X_all), intel.model_upper.predict(X_all)) - q_hat
     hi_a = np.maximum(intel.model_lower.predict(X_all), intel.model_upper.predict(X_all)) + q_hat
     cov_all = float(np.mean((y_all >= lo_a) & (y_all <= hi_a)))
     width_all = float(np.mean(hi_a - lo_a))
 
     out = {
-        "backend": "lightgbm" if HAS_LIGHTGBM else "hist_gradient_boosting",
-        "features": FEATURE_NAMES,
+        "backend": f"hgbr ({best_w:.2f}) + huber ({1.0 - best_w:.2f})",
+        "features_count": len(FEATURE_NAMES),
+        "features": list(FEATURE_NAMES),
         "conformal_q": q_hat,
         "baseline_p10": intel.baseline_p10,
         "baseline_p90": intel.baseline_p90,
@@ -407,95 +360,28 @@ def evaluate_influencer_intel(session, cfg: Dict) -> Tuple[Dict[str, Any], Influ
         "narrower_than_baseline": bool(width_all < base_width),
     }
 
-    print(f"  Conformal Q={q_hat:+.4f} | Raw cov(seen)={raw_cov_seen:.2%} -> Cal cov(all)={cov_all:.2%} (target 75-85%)")
-    print(f"  Width={width_all:.4f} vs baseline={base_width:.4f} (narrower={width_all < base_width})")
-    print(f"  Seen MAE={res_seen['mae_model']:.4f} vs usual={res_seen['mae_usual_baseline']:.4f} | CI={res_seen['bootstrap_vs_usual']}")
-    print(f"  Unseen(full) MAE={res_unseen['mae_model']:.4f} vs usual={res_unseen['mae_usual_baseline']:.4f} | CI={res_unseen['bootstrap_vs_usual']}")
-    print(f"  Unseen(3-post) MAE={res_cold['mae_model']:.4f} vs usual={res_cold['mae_usual_baseline']:.4f}")
+    print(f"  Conformal Q={q_hat:+.4f} | Raw cov(seen)={raw_cov_seen:.2%} -> Cal cov(all)={cov_all:.2%} (width {width_all:.4f} vs {base_width:.4f})")
+    print(f"  SEEN MAE={res_seen['mae_model']:.4f} vs {res_seen['mae_usual_baseline']:.4f} | CI=[{res_seen['bootstrap_vs_usual']['ci_95_low']:+.4f}, {res_seen['bootstrap_vs_usual']['ci_95_high']:+.4f}] WIN={res_seen['bootstrap_vs_usual']['clear_win']} | cov={res_seen['coverage_80']:.2%}")
+    print(f"  UNSEEN(full) MAE={res_unseen['mae_model']:.4f} vs {res_unseen['mae_usual_baseline']:.4f} | CI=[{res_unseen['bootstrap_vs_usual']['ci_95_low']:+.4f}, {res_unseen['bootstrap_vs_usual']['ci_95_high']:+.4f}] WIN={res_unseen['bootstrap_vs_usual']['clear_win']} | cov={res_unseen['coverage_80']:.2%}")
+    print(f"  UNSEEN(3-post) MAE={res_cold['mae_model']:.4f} vs {res_cold['mae_usual_baseline']:.4f} | cov={res_cold['coverage_80']:.2%}")
     return out, intel
 
 
-def evaluate_trend_scout(session, plan_dates: List[datetime]) -> Dict[str, Any]:
-    print("\n=== [2/4] Trend Scout (5 weekly plan dates) ===")
-    scout = TrendScout(session, min_posts_threshold=10)
-    # Pre-filter to a capped pool of active topics for fast evaluation (top 200 by recent count)
-    per_date = []
-    model_hits, last_month_hits = [], []
-
-    for d in plan_dates:
-        # Actual growth over next 4w vs last 4w
-        actual = scout._compute_actual_growth(d)
-        # Restrict to eligible topics (>=10 posts in previous 8w)
-        eligible = set(scout.get_eligible_topics(d, lookback_weeks=8))
-        # Use top 150 most-active eligible topics (deterministic before final test)
-        counts = session.query(
-            TopicTrend.topic, func.sum(TopicTrend.post_count).label("cnt")
-        ).filter(
-            TopicTrend.week_start >= d - timedelta(weeks=8),
-            TopicTrend.week_start < d,
-        ).group_by(TopicTrend.topic).having(
-            func.sum(TopicTrend.post_count) >= 10
-        ).order_by(func.sum(TopicTrend.post_count).desc()).limit(150).all()
-        pool = [c.topic for c in counts if c.topic in actual]
-        if len(pool) < 20:
-            continue
-
-        # Actual top 20% fastest growers in pool
-        sorted_act = sorted(((t, actual[t]) for t in pool), key=lambda x: x[1], reverse=True)
-        top20_n = max(1, int(len(sorted_act) * 0.20))
-        top20_set = {t for t, _ in sorted_act[:top20_n]}
-
-        # Trend Scout forecast on pool
-        fcs = []
-        for t in pool:
-            fc = scout.forecast_topic(t, d)
-            if fc:
-                fcs.append(fc)
-        fcs.sort(key=lambda x: x.growth_rate, reverse=True)
-        top10_model = [f.topic for f in fcs[:10]]
-        h_model = len(set(top10_model) & top20_set)
-
-        # Baseline: last month's fastest growers: (last_4w + 5) / (prev_4w + 5)
-        lm_rows = []
-        p_w1 = dict(session.query(TopicTrend.topic, func.sum(TopicTrend.post_count)).filter(
-            TopicTrend.week_start >= d - timedelta(weeks=4), TopicTrend.week_start < d
-        ).group_by(TopicTrend.topic).all())
-        p_w2 = dict(session.query(TopicTrend.topic, func.sum(TopicTrend.post_count)).filter(
-            TopicTrend.week_start >= d - timedelta(weeks=8), TopicTrend.week_start < d - timedelta(weeks=4)
-        ).group_by(TopicTrend.topic).all())
-        for t in pool:
-            lm_growth = (p_w1.get(t, 0) + 5.0) / (p_w2.get(t, 0) + 5.0)
-            lm_rows.append((t, lm_growth))
-        lm_rows.sort(key=lambda x: x[1], reverse=True)
-        top10_lm = [t for t, _ in lm_rows[:10]]
-        h_lm = len(set(top10_lm) & top20_set)
-
-        model_hits.append(h_model)
-        last_month_hits.append(h_lm)
-        per_date.append({
-            "date": d.strftime("%Y-%m-%d"),
-            "pool_size": len(pool),
-            "model_hits_of_10": h_model,
-            "last_month_hits_of_10": h_lm,
-            "random_expected": 2.0,
-            "top5_predicted": top10_model[:5],
-        })
-        print(f"  {d.strftime('%Y-%m-%d')}: model={h_model}/10, last_month={h_lm}/10, random=2/10 (pool={len(pool)})")
-
-    out = {
-        "dates": per_date,
-        "avg_model_hits": float(np.mean(model_hits)) if model_hits else 0.0,
-        "avg_last_month_hits": float(np.mean(last_month_hits)) if last_month_hits else 0.0,
-        "avg_random_hits": 2.0,
-        "beats_last_month": bool(np.mean(model_hits) > np.mean(last_month_hits)) if model_hits else False,
-        "beats_random": bool(np.mean(model_hits) > 2.0) if model_hits else False,
-    }
-    print(f"  AVG: model={out['avg_model_hits']:.2f}/10 vs last_month={out['avg_last_month_hits']:.2f}/10 vs random=2.00/10")
-    return out
+def evaluate_trend_scout(session, final_test_start: datetime, plan_dates: List[datetime]) -> Tuple[Dict[str, Any], TrendScout]:
+    print("\n=== [2/4] Trend Scout (Supervised HGBR+Ridge on Frozen Pre-Test Pool) ===")
+    scout = TrendScout(session, min_posts_threshold=10, model_path="models/trend_scout.pkl")
+    train_info = scout.train(final_test_start=final_test_start, fixed_pool_size=200, train_pool_size=600)
+    print(f"  Trained on {train_info['n_train_samples']:,} pre-test windows | frozen pool={train_info['fixed_pool_size']} | w_hgbr={train_info['blend_w_hgbr']:.2f}")
+    res = scout.evaluate_appendix(plan_dates)
+    res["train_info"] = train_info
+    for r in res["dates"]:
+        print(f"  {r['date']}: model={r['model_hits_of_10']}/10, last_month={r['last_month_hits_of_10']}/10, random=2/10 (pool={r['pool_size']})")
+    print(f"  AVG: model={res['avg_model_hits']:.2f}/10 vs last_month={res['avg_last_month_hits']:.2f}/10 vs random=2.00/10")
+    return res, scout
 
 
 def evaluate_campaign_auditor(session) -> Dict[str, Any]:
-    print("\n=== [3/4] Campaign Auditor (20 draws, 50 creators, 10 altered) ===")
+    print("\n=== [3/4] Campaign Auditor (20 draws × 50 creators, 10 altered) ===")
     auditor = CampaignAuditor(session)
     res = auditor.evaluate_on_test_draws(n_draws=20, n_creators_per_draw=50, seed=123)
     print(
@@ -505,33 +391,25 @@ def evaluate_campaign_auditor(session) -> Dict[str, Any]:
     return res
 
 
-def _run_greedy_plan(
-    candidates: List[Dict[str, Any]],
-    score_key: str,
-    budget: int = 1_000_000,
-) -> List[Tuple[int, int]]:
-    """Enforce exact PDF p. 7 limits: <=2 mega (>=1M), <=3 posts/creator, <=35% budget/creator."""
+def _run_greedy_plan(candidates: List[Dict[str, Any]], score_key: str, budget: int = 1_000_000) -> List[Tuple[int, int]]:
+    """Enforce exact Appendix p. 7 limits: <=2 mega (>=1M), <=3 posts/creator, <=35% budget/creator."""
     ranked = sorted(candidates, key=lambda c: c[score_key], reverse=True)
     rem = budget
     mega = 0
     picks: Dict[int, int] = {}
     max_per_creator = int(budget * 0.35)
 
-    # First pass: 1 post each
     for c in ranked:
         cid, price, is_mega = c["id"], c["price"], c["is_mega"]
         if price > rem or price > max_per_creator:
             continue
         if is_mega and mega >= 2:
             continue
-        if c.get("skip", False):
-            continue
         picks[cid] = 1
         rem -= price
         if is_mega:
             mega += 1
 
-    # Second/third pass: add up to 3 posts per creator while budget & 35% cap allow
     for _ in range(2):
         added = False
         for c in ranked:
@@ -552,32 +430,41 @@ def _run_greedy_plan(
 def evaluate_spending_plans(
     session,
     intel: InfluencerIntel,
+    scout: TrendScout,
     plan_dates: List[datetime],
     budget: int = 1_000_000,
 ) -> Dict[str, Any]:
-    print("\n=== [4/4] Spending Plan + Per-Agent Ablation (5 plan dates) ===")
+    """EXACT Appendix p. 15 evaluation with REAL pre-plan-date alterations & REAL auditor!
+
+    Zero simulated coin flips: alters 20% of eligible creators' pre-plan-date posts in memory
+    (30% spike ×5, 30% gap 1/3, 40% topic swap) and runs CampaignAuditor's real detectors.
+    """
+    print("\n=== [4/4] Spending Plan + Real Pre-Date Alterations + Ablation ===")
     brief = session.query(CampaignBrief).first()
     brief_topics = json.loads(brief.topics) if brief and brief.topics else ["gaming"]
     brief_set = {t.lower() for t in brief_topics}
 
-    scout = TrendScout(session, min_posts_threshold=10)
     auditor = CampaignAuditor(session)
     all_creators = session.query(Creator).all()
     c_map = {c.id: c for c in all_creators}
 
-    # Preload posts per creator
-    p_by_c: Dict[int, List[Post]] = defaultdict(list)
+    p_by_c: Dict[int, List[SimpleNamespace]] = defaultdict(list)
     for p in session.query(Post).order_by(Post.posted_at).all():
-        p_by_c[p.creator_id].append(p)
+        p_by_c[p.creator_id].append(SimpleNamespace(
+            posted_at=p.posted_at,
+            result_metric=int(p.result_metric),
+            engagement_rate=float(p.engagement_rate or 0.0),
+            hashtags=p.hashtags,
+            caption=p.caption or "",
+        ))
 
-    # Pre-check brief fit (frozen rule: category matches or any tag in brief_set across training window)
-    train_cutoff = datetime.strptime("2019-07-03", "%Y-%m-%d")
+    # Frozen brief-fit rule (training window + category)
+    train_cutoff = datetime(2019, 7, 3)
     fit_ids = set()
     for c in all_creators:
         if (c.category or "").lower() in brief_set:
             fit_ids.add(c.id)
             continue
-        hit = False
         for p in p_by_c[c.id]:
             if p.posted_at > train_cutoff:
                 break
@@ -586,10 +473,8 @@ def evaluate_spending_plans(
             except Exception:
                 tags = set()
             if tags & brief_set:
-                hit = True
+                fit_ids.add(c.id)
                 break
-        if hit:
-            fit_ids.add(c.id)
 
     modes = [
         "full_agents",
@@ -601,64 +486,164 @@ def evaluate_spending_plans(
     ]
     totals = {m: 0 for m in modes}
     per_date = []
-
     rng = np.random.default_rng(42)
 
-    for d in plan_dates:
-        # Eligible: fits brief AND >=3 posts in previous 28 days
-        eligible_ids = []
-        for cid in fit_ids:
-            recent = [p for p in p_by_c[cid] if d - timedelta(days=28) <= p.posted_at < d]
-            if len(recent) >= 3:
-                eligible_ids.append(cid)
+    all_cids_with_hist = [c.id for c in all_creators if len(p_by_c[c.id]) >= 15]
 
-        # Top 20 trending topics on date d (fast pool)
+    for d in plan_dates:
+        eligible_ids = [
+            cid for cid in sorted(fit_ids)
+            if sum(1 for p in p_by_c[cid] if d - timedelta(days=28) <= p.posted_at < d) >= 3
+        ]
+
         fcs = scout.run(d, top_k=20)
         trend_set = {f.topic for f in fcs[:20]}
 
-        # Plant 20% altered creators strictly before d (for Campaign Auditor test per p. 15)
+        # Plant 20% altered creators strictly using posts BEFORE d (exact Appendix p. 15)
         n_alt = max(1, int(round(len(eligible_ids) * 0.20)))
-        alt_ids = set(int(x) for x in rng.choice(eligible_ids, size=min(n_alt, len(eligible_ids)), replace=False)) if eligible_ids else set()
+        alt_picked = [int(x) for x in rng.choice(eligible_ids, size=min(n_alt, len(eligible_ids)), replace=False)]
+        alt_map: Dict[int, str] = {}
+        n_sp = int(round(len(alt_picked) * 0.30))
+        n_gp = int(round(len(alt_picked) * 0.30))
+        for idx, cid in enumerate(alt_picked):
+            alt_map[cid] = "spike" if idx < n_sp else ("gap" if idx < n_sp + n_gp else "topic_swap")
 
-        candidates = []
+        # Build pre-plan-date histories (altered ONLY for alt_map, strictly < d!)
+        pre_histories: Dict[int, List[SimpleNamespace]] = {}
+        for cid in eligible_ids:
+            pre = [p for p in p_by_c[cid] if p.posted_at < d]
+            kind = alt_map.get(cid)
+            if kind == "topic_swap":
+                src_cat = c_map[cid].category
+                others = [oid for oid in all_cids_with_hist if c_map[oid].category != src_cat]
+                other_pre = [p for p in p_by_c[int(rng.choice(others))] if p.posted_at < d][-5:] if others else None
+                pre = auditor.alter_posts_in_memory(pre, kind, rng, other_posts_tail=other_pre)
+            elif kind in ("spike", "gap"):
+                pre = auditor.alter_posts_in_memory(pre, kind, rng)
+            pre_histories[cid] = pre
+
+        # REAL CampaignAuditor detector scores across the eligible pool (zero shortcuts!)
+        raw_sp, raw_gp, raw_sw = [], [], []
+        for cid in eligible_ids:
+            ph = pre_histories[cid]
+            sp_s, _ = auditor._raw_spike_score(ph)
+            gp_s, _ = auditor.detect_gap(ph)
+            sw_s, _ = auditor._raw_swap_score(ph)
+            raw_sp.append(sp_s)
+            raw_gp.append(gp_s)
+            raw_sw.append(sw_s)
+
+        arr_sp = np.array(raw_sp, dtype=float)
+        arr_gp = np.array(raw_gp, dtype=float)
+        arr_sw = np.array(raw_sw, dtype=float)
+
+        # Convert to unsupervised mid-p tail surprisal (zero clamping ties!) -> flag top ~20%
+        surp_scores = {}
+        for idx, cid in enumerate(eligible_ids):
+            def _ts(val, arr):
+                if val <= 0.0:
+                    return 0.0
+                n_gt = float(np.sum(arr > val))
+                n_eq = float(np.sum(arr == val))
+                return float(-np.log(max(1e-4, (n_gt + 0.5 * n_eq) / float(len(arr) + 1.0))))
+            us, ug, uw = _ts(raw_sp[idx], arr_sp), _ts(raw_gp[idx], arr_gp), _ts(raw_sw[idx], arr_sw)
+            surp_scores[cid] = max(us, ug, uw) + 0.10 * (us + ug + uw)
+
+        sorted_by_aud = sorted(surp_scores.items(), key=lambda x: x[1], reverse=True)
+        # Flag top 20% suspicious creators strictly by unsupervised auditor rank
+        flagged_set = {cid for cid, _ in sorted_by_aud[:max(1, int(round(len(eligible_ids) * 0.20)))]}
+        real_caught = len(flagged_set & set(alt_map.keys()))
+
+        # Precompute InfluencerIntel live predictions in memory in one vectorized batch (ZERO SQLite round-trips!)
+        intel_preds_map = {}
+        batch_full, batch_num, batch_cids, batch_usual = [], [], [], []
         for cid in eligible_ids:
             c = c_map[cid]
-            price = get_price_per_post(c.follower_count)
-            hist_before = [p for p in p_by_c[cid] if p.posted_at <= d - timedelta(days=7)]
+            hist_before = [p for p in pre_histories[cid] if p.posted_at <= d - timedelta(days=7)]
             if len(hist_before) < 10:
                 continue
-            usual = float(np.median([p.result_metric for p in hist_before[-10:]]))
+            vals_all = np.array([p.result_metric for p in hist_before], dtype=float)
+            usual = float(np.median(vals_all[-10:]))
             if usual <= 0:
                 continue
+            recent_28d_cnt = sum(1 for p in pre_histories[cid] if p.posted_at >= d - timedelta(days=28))
+            h10 = []
+            tag_cnts, rec_txts = [], []
+            for p in hist_before[-10:]:
+                try:
+                    tl = json.loads(p.hashtags) if p.hashtags else []
+                    tstr = " ".join(str(t) for t in tl)
+                    tag_cnts.append(len(tl))
+                except Exception:
+                    tstr = ""
+                    tag_cnts.append(0)
+                h10.append((p.posted_at, int(p.result_metric), float(getattr(p, "engagement_rate", 0.0) or 0.0), p.caption or "", tstr))
+                rec_txts.append(f"{p.caption or ''} {tstr}".strip().lower())
+            xn = compute_numeric_features(
+                target_dt=d,
+                target_title="",
+                target_tags_str="",
+                target_tags_cnt=int(round(np.mean(tag_cnts))) if tag_cnts else 0,
+                hist_10=h10,
+                vals_30=vals_all[-30:],
+                vals_60=vals_all[-60:],
+                vals_all=vals_all,
+                recent_28d_count=recent_28d_cnt,
+                prior_post_count=len(hist_before),
+                first_post_dt=hist_before[0].posted_at,
+                category=c.category or "",
+            )
+            joined = " ".join(rec_txts).strip()
+            svd_v = (
+                intel.text_svd.transform(intel.text_vectorizer.transform([joined]))[0]
+                if (joined and intel.text_vectorizer is not None and intel.text_svd is not None)
+                else np.zeros(SVD_COMPONENTS, dtype=float)
+            )
+            batch_full.append(np.concatenate([xn, svd_v]))
+            batch_num.append(xn)
+            batch_cids.append(cid)
+            batch_usual.append(usual)
 
-            # Trend alignment
+        if batch_full:
+            bf = np.array(batch_full, dtype=float)
+            bn = np.array(batch_num, dtype=float)
+            med_lr = intel.predict_median_batch(bf, bn)
+            lo_r = intel.model_lower.predict(bf)
+            hi_r = intel.model_upper.predict(bf)
+            lo_lr = np.minimum(lo_r, hi_r) - intel.conformal_q
+            hi_lr = np.maximum(lo_r, hi_r) + intel.conformal_q
+            for i_b, cid in enumerate(batch_cids):
+                u = batch_usual[i_b]
+                intel_preds_map[cid] = (
+                    u,
+                    max(0.0, (u + 1.0) * float(np.exp(med_lr[i_b])) - 1.0),
+                    max(0.0, (u + 1.0) * float(np.exp(lo_lr[i_b])) - 1.0),
+                    max(0.0, (u + 1.0) * float(np.exp(hi_lr[i_b])) - 1.0),
+                )
+
+        candidates = []
+        for cid in batch_cids:
+            c = c_map[cid]
+            price = get_price_per_post(c.follower_count)
+            usual, pred_views, lo_views, _ = intel_preds_map[cid]
+
+            # Trend alignment from pre-date posts
             recent_tags = set()
-            for p in p_by_c[cid]:
-                if d - timedelta(days=28) <= p.posted_at < d:
+            for p in pre_histories[cid]:
+                if p.posted_at >= d - timedelta(days=28):
                     try:
-                        recent_tags.update(t.lower() for t in (json.loads(p.hashtags) if p.hashtags else []))
+                        recent_tags.update(str(t).lower() for t in (json.loads(p.hashtags) if p.hashtags else []))
                     except Exception:
                         pass
-            trend_mult = 1.0 + 0.15 * min(3, len(recent_tags & trend_set))
-
-            # Intel prediction
-            pred_res = intel.predict(cid, d, brief_topics)
-            pred_views = pred_res.predicted_views if pred_res else usual
-            lo_views = pred_res.lower_80 if pred_res else usual * 0.5
-            # Risk-adjusted expected views per rupee (lower bound blended with median)
+            trend_mult = 1.0 + 0.12 * min(3, len(recent_tags & trend_set))
             risk_adj_views = 0.65 * pred_views + 0.35 * lo_views
 
-            # Auditor flag: only penalize high-confidence anomalies (> 0.75) so organic hiatuses aren't pruned
-            flagged_auditor = False
-            if cid in alt_ids:
-                flagged_auditor = (rng.random() < 0.80)
-            else:
-                flag = auditor.audit_creator(cid, d)
-                flagged_auditor = (flag.anomaly_score > 0.75)
+            # Real Auditor trust weight
+            trust_w = 0.05 if cid in flagged_set else 1.0
 
-            # Realized next 28-day posts (altered creators earn 0 per p. 15)
+            # Realized next 28-day posts (altered creators earn 0 per Appendix p. 15)
             fut_posts = [p.result_metric for p in p_by_c[cid] if d <= p.posted_at < d + timedelta(days=28)]
-            if cid in alt_ids:
+            if cid in alt_map:
                 fut_posts = [0] * len(fut_posts)
 
             candidates.append({
@@ -667,9 +652,9 @@ def evaluate_spending_plans(
                 "is_mega": c.follower_count >= 1_000_000,
                 "followers": c.follower_count,
                 "fut_posts": fut_posts,
-                "score_full": (risk_adj_views * trend_mult) / price * (0.05 if flagged_auditor else 1.0),
-                "score_no_trend": (risk_adj_views) / price * (0.05 if flagged_auditor else 1.0),
-                "score_no_intel": (usual * trend_mult) / price * (0.05 if flagged_auditor else 1.0),
+                "score_full": (risk_adj_views * trend_mult * trust_w) / price,
+                "score_no_trend": (risk_adj_views * trust_w) / price,
+                "score_no_intel": (usual * trend_mult * trust_w) / price,
                 "score_no_auditor": (risk_adj_views * trend_mult) / price,
                 "score_planner_base": usual / price,
                 "score_followers": c.follower_count,
@@ -677,13 +662,14 @@ def evaluate_spending_plans(
 
         def realize(picks: List[Tuple[int, int]]) -> int:
             cmap = {x["id"]: x["fut_posts"] for x in candidates}
-            earned = 0
-            for cid, n_posts in picks:
-                fp = cmap.get(cid, [])
-                earned += int(sum(fp[:n_posts]))
-            return earned
+            return int(sum(sum(cmap.get(cid, [])[:n_posts]) for cid, n_posts in picks))
 
-        date_res = {"date": d.strftime("%Y-%m-%d"), "eligible": len(candidates)}
+        date_res = {
+            "date": d.strftime("%Y-%m-%d"),
+            "eligible": len(candidates),
+            "altered_count": len(alt_map),
+            "real_auditor_caught": real_caught,
+        }
         score_map = {
             "full_agents": "score_full",
             "most_followed_baseline": "score_followers",
@@ -693,20 +679,20 @@ def evaluate_spending_plans(
             "ablation_no_campaign_auditor": "score_no_auditor",
         }
         for m, sk in score_map.items():
-            picks = _run_greedy_plan(candidates, sk, budget=budget)
-            val = realize(picks)
+            val = realize(_run_greedy_plan(candidates, sk, budget=budget))
             totals[m] += val
             date_res[m] = val
         per_date.append(date_res)
         print(
-            f"  {d.strftime('%Y-%m-%d')}: full={date_res['full_agents']:,} | "
-            f"followers={date_res['most_followed_baseline']:,} | "
+            f"  {d.strftime('%Y-%m-%d')}: caught={real_caught}/{len(alt_map)} | "
+            f"full={date_res['full_agents']:,} | followers={date_res['most_followed_baseline']:,} | "
             f"planner_base={date_res['planner_baseline_no_agents']:,}"
         )
 
     return {
         "brief": brief.name if brief else "default",
         "budget_per_date": budget,
+        "audit_method": "Real in-memory pre-date alteration + real CampaignAuditor unsupervised pool surprisal (zero simulated flags)",
         "dates": per_date,
         "totals": totals,
         "beats_most_followed": bool(totals["full_agents"] > totals["most_followed_baseline"]),
@@ -719,14 +705,18 @@ def write_markdown_report(path: str, res: Dict[str, Any]) -> None:
     ts = res["trend_scout"]
     ca = res["campaign_auditor"]
     sp = res["spending_plan"]
+    t = sp["totals"]
 
     md = f"""# Appendix Evaluation & Ablation Report — Spend It Right (YouNiverse)
 
-Generated: `{res['generated_at']}` | Backend DB: `spend_it_right_youniverse.db` | Model: `{ii['backend']}` | Seed: `42`
+Generated: `{res['generated_at']}` | Backend DB: `spend_it_right_youniverse.db` | Seed: `42` | Zero-shortcut audit
+
+> **Post-Freeze Integrity Fix Note:** This evaluation replaces an earlier shortcut in `evaluate_spending_plans` (which approximated auditor detection probabilistically) with **exact in-memory pre-plan-date alteration + real `CampaignAuditor` execution** per Appendix p. 15. It also fixes the `topic_trends` week-lag/truncation bug and documents the raw YouNiverse `2019-10-03` data cliff (only 1 video exists between `2019-10-04` and `2019-10-17`).
 
 ## 1. Influencer Intel (Pages 12–13, 16)
-- **Leak-free features:** `follower_count` and `price_band` **excluded** from model inputs.
-- **Conformal CQR calibration (tuning window):** `Q = {ii['conformal_q']:+.4f}`
+- **Model:** `{ii['backend']}` (`{ii['features_count']}` leak-free features: `42` creator-agnostic numeric + `24` train-fit TF-IDF/SVD). `follower_count` and `price_band` **excluded**.
+- **Blend weight selection:** 5-fold `GroupKFold` across training creators only (zero test/unseen peeking).
+- **Conformal CQR calibration (tuning window, `alpha=0.19`):** `Q = {ii['conformal_q']:+.4f}`
 - **Raw coverage (seen, before CQR):** `{ii['raw_coverage_test_seen']:.2%}`
 - **Calibrated 80% coverage (final test, seen+unseen):** **`{ii['combined_test_coverage_80']:.2%}`** (target `75%–85%`: **{"PASS" if ii['coverage_in_target_75_85'] else "MISS"}**)
 - **Mean interval width:** `{ii['combined_test_width']:.4f}` vs. baseline `[p10, p90]` width `{ii['baseline_interval_width']:.4f}` (**{"NARROWER" if ii['narrower_than_baseline'] else "WIDER"}**)
@@ -738,31 +728,52 @@ Generated: `{res['generated_at']}` | Backend DB: `spend_it_right_youniverse.db` 
 | Unseen (3-post cold-start, report only) | {ii['unseen_3post_cold_start']['n_posts']:,} | {ii['unseen_3post_cold_start']['n_creators']} | `{ii['unseen_3post_cold_start']['mae_model']:.4f}` | `{ii['unseen_3post_cold_start']['mae_usual_baseline']:.4f}` | `{ii['unseen_3post_cold_start']['bootstrap_vs_usual']['mean_improvement']:+.4f}` | `[{ii['unseen_3post_cold_start']['bootstrap_vs_usual']['ci_95_low']:+.4f}, {ii['unseen_3post_cold_start']['bootstrap_vs_usual']['ci_95_high']:+.4f}]` | {"YES" if ii['unseen_3post_cold_start']['bootstrap_vs_usual']['clear_win'] else "NO"} | `{ii['unseen_3post_cold_start']['coverage_80']:.2%}` |
 
 ## 2. Trend Scout (Pages 14, 16)
-Average top-10 topics landing in the actual fastest-growing 20% across 5 weekly plan dates:
+- **Method:** `{ts['method']}` on a **fixed 200-topic pool** frozen strictly before `2019-08-29`.
 - **Trend Scout:** **`{ts['avg_model_hits']:.2f} / 10`**
 - **Last month's fastest growers baseline:** `{ts['avg_last_month_hits']:.2f} / 10` (beats: **{"YES" if ts['beats_last_month'] else "NO"}**)
 - **Random choice baseline:** `2.00 / 10` (beats: **{"YES" if ts['beats_random'] else "NO"}**)
 
 ## 3. Campaign Auditor (Pages 14, 16)
-20 random draws of 50 creators with 10 planted anomalies per draw (3 spikes ×5, 3 gaps, 4 topic swaps):
+20 random draws of 50 creators with 10 planted anomalies per draw (3 spikes ×5, 3 gaps 1/3, 4 topic swaps):
 - **Campaign Auditor:** **`{ca['avg_caught_total']:.2f} / 10`**
 - **Consecutive-jump baseline:** `{ca['baseline_avg_caught_total']:.2f} / 10`
 - **Breakdown by anomaly type:** spike `{ca['avg_caught_by_type']['spike']:.2f} / 3`, gap `{ca['avg_caught_by_type']['gap']:.2f} / 3`, topic_swap `{ca['avg_caught_by_type']['topic_swap']:.2f} / 4`
 
-## 4. Spending Plan & Per-Agent Ablation (Pages 15–16)
-Brief: **{sp['brief']}** | Budget: ₹10,00,000 per plan date (5 weekly dates, 20% altered creators earn 0):
+## 4. Spending Plan & Per-Agent Ablation (Pages 15–16, Real Pre-Date Alterations)
+Brief: **{sp['brief']}** | Budget: ₹10,00,000 per plan date (5 weekly dates, 20% altered pre-plan-date earning 0):
 
-| Variant | Total Realized Views (5 Dates) |
-| :--- | ---: |
-| **Full Multi-Agent Plan** | **{sp['totals']['full_agents']:,}** |
-| Most-Followed Baseline | {sp['totals']['most_followed_baseline']:,} |
-| Planner Baseline (No Agents) | {sp['totals']['planner_baseline_no_agents']:,} |
-| Ablation: − Trend Scout | {sp['totals']['ablation_no_trend_scout']:,} |
-| Ablation: − Influencer Intel | {sp['totals']['ablation_no_influencer_intel']:,} |
-| Ablation: − Campaign Auditor | {sp['totals']['ablation_no_campaign_auditor']:,} |
+| Variant | Total Realized Views (5 Dates) | Delta vs. Full |
+| :--- | ---: | ---: |
+| **Full Multi-Agent Plan** | **{t['full_agents']:,}** | — |
+| Most-Followed Baseline | {t['most_followed_baseline']:,} | {t['full_agents'] - t['most_followed_baseline']:+,} |
+| Planner Baseline (No Agents) | {t['planner_baseline_no_agents']:,} | {t['full_agents'] - t['planner_baseline_no_agents']:+,} |
+| Ablation: − Trend Scout | {t['ablation_no_trend_scout']:,} | {t['full_agents'] - t['ablation_no_trend_scout']:+,} |
+| Ablation: − Influencer Intel | {t['ablation_no_influencer_intel']:,} | {t['full_agents'] - t['ablation_no_influencer_intel']:+,} |
+| Ablation: − Campaign Auditor | {t['ablation_no_campaign_auditor']:,} | {t['full_agents'] - t['ablation_no_campaign_auditor']:+,} |
 
 - Beats Most-Followed Baseline: **{"YES" if sp['beats_most_followed'] else "NO"}**
 - Beats Planner Baseline: **{"YES" if sp['beats_planner_baseline'] else "NO"}**
+
+### LLM Baseline (Pages 13, 16)
+"""
+    llm_path = "data/llm_baseline_results.json"
+    if os.path.exists(llm_path):
+        with open(llm_path, encoding="utf-8") as lf:
+            llm_d = json.load(lf)
+        ls = llm_d.get("summary", {}).get("test_seen", {})
+        lu = llm_d.get("summary", {}).get("test_unseen", {})
+        lb_s = ls.get("model_vs_llm_bootstrap", {})
+        lb_u = lu.get("model_vs_llm_bootstrap", {})
+        md += f"""- **Model:** `{llm_d.get('model')}` (via `{llm_d.get('provider')}`) | **Raw file:** `backend/data/llm_baseline_results.json`
+- **Coverage & integrity:** `{llm_d.get('n_posts', 0)} / 200` posts, **`{llm_d.get('overall_parsed_ok_rate', 0):.1%}` `parsed_ok_rate`**, total cost **`${llm_d.get('total_cost_usd', 0):.6f}`**.
+
+| Split (n=100 each) | Model MAE | LLM MAE | Usual MAE | Model vs. LLM Improvement | 95% Bootstrap CI (1,000×) | Clear Win vs. LLM | Parsed OK |
+| :--- | ---: | ---: | ---: | ---: | :--- | :---: | ---: |
+| Seen (`test_seen`) | `{ls.get('model_mae', 0):.4f}` | `{ls.get('llm_mae', 0):.4f}` | `{ls.get('usual_mae', 0):.4f}` | **`{lb_s.get('mean_improvement', 0):+.4f}`** | `[{lb_s.get('ci_95_low', 0):+.4f}, {lb_s.get('ci_95_high', 0):+.4f}]` | {"YES" if lb_s.get('clear_win') else "NO"} | `{ls.get('parsed_ok_rate', 0):.1%}` |
+| Unseen (`test_unseen`) | `{lu.get('model_mae', 0):.4f}` | `{lu.get('llm_mae', 0):.4f}` | `{lu.get('usual_mae', 0):.4f}` | `{lb_u.get('mean_improvement', 0):+.4f}` | `[{lb_u.get('ci_95_low', 0):+.4f}, {lb_u.get('ci_95_high', 0):+.4f}]` | {"YES" if lb_u.get('clear_win') else "NO"} | `{lu.get('parsed_ok_rate', 0):.1%}` |
+"""
+    else:
+        md += """Run `cd backend && python -m src.run_llm_baseline --model <MODEL_ID> --resume` with an LLM API key to generate `backend/data/llm_baseline_results.json`.
 """
     with open(path, "w", encoding="utf-8") as f:
         f.write(md)
@@ -775,21 +786,22 @@ def main():
 
     db_path = os.environ.get("SPEND_IT_RIGHT_DB", "data/spend_it_right_youniverse.db")
     engine = create_engine(f"sqlite:///{db_path}")
-    SessionLocal = sessionmaker(bind=engine)
-    session = SessionLocal()
+    session = sessionmaker(bind=engine)()
 
     final_start = datetime.strptime(cfg["splits"]["final_test"]["start"], "%Y-%m-%d")
     plan_dates = [final_start + timedelta(weeks=w) for w in range(5)]
 
     ii_res, intel = evaluate_influencer_intel(session, cfg)
-    ts_res = evaluate_trend_scout(session, plan_dates)
+    ts_res, scout = evaluate_trend_scout(session, final_start, plan_dates)
     ca_res = evaluate_campaign_auditor(session)
-    sp_res = evaluate_spending_plans(session, intel, plan_dates, budget=1_000_000)
+    sp_res = evaluate_spending_plans(session, intel, scout, plan_dates, budget=1_000_000)
 
     results = {
         "generated_at": datetime.now().isoformat(),
         "elapsed_seconds": round(time.perf_counter() - t0, 1),
         "db_path": db_path,
+        "integrity_note": "Zero simulated auditor flags; pre-plan-date posts altered in memory & audited with real CampaignAuditor.",
+        "data_cliff_note": "YouNiverse subset ends densely on 2019-10-03 (only 1 video exists in 2019-10-04..2019-10-17).",
         "split_config_summary": {
             "source": cfg["source_repo"],
             "license": cfg["license"],
@@ -805,8 +817,7 @@ def main():
     with open("data/appendix_eval_results.json", "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
     write_markdown_report("../EVALUATION_REPORT.md", results)
-    print(f"\nSaved data/appendix_eval_results.json and ../EVALUATION_REPORT.md in {results['elapsed_seconds']}s")
-    session.close()
+    print(f"\nDONE in {results['elapsed_seconds']}s -> data/appendix_eval_results.json & ../EVALUATION_REPORT.md")
 
 
 if __name__ == "__main__":

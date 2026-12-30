@@ -261,21 +261,21 @@ export function Dashboard() {
               <TrendingUp className="w-7 h-7 text-[#00d9ff]" />
             </div>
             <h4 className="font-semibold text-zinc-100 mb-1.5">Trend Scout</h4>
-            <p className="text-sm text-zinc-400">Forecasts topic growth over 4 weeks using Prophet time-series models</p>
+            <p className="text-sm text-zinc-400">Supervised HGBR + Ridge forecaster predicting 4-week growth on a frozen pre-test topic pool</p>
           </div>
           <div className="text-center p-5 rounded-xl bg-white/[0.02] border border-white/10">
             <div className="w-14 h-14 mx-auto mb-4 bg-emerald-500/10 border border-emerald-500/25 rounded-2xl flex items-center justify-center">
               <BarChart2 className="w-7 h-7 text-emerald-400" />
             </div>
             <h4 className="font-semibold text-zinc-100 mb-1.5">Influencer Intel</h4>
-            <p className="text-sm text-zinc-400">Predicts creator post performance with 80% confidence intervals (LightGBM)</p>
+            <p className="text-sm text-zinc-400">Leak-free HGBR + Huber ensemble (66 features) with Split-CQR calibrated 80% intervals</p>
           </div>
           <div className="text-center p-5 rounded-xl bg-white/[0.02] border border-white/10">
             <div className="w-14 h-14 mx-auto mb-4 bg-rose-500/10 border border-rose-500/25 rounded-2xl flex items-center justify-center">
               <AlertCircle className="w-7 h-7 text-rose-400" />
             </div>
             <h4 className="font-semibold text-zinc-100 mb-1.5">Campaign Auditor</h4>
-            <p className="text-sm text-zinc-400">Detects anomalous behavior: spikes, gaps, and topic swaps</p>
+            <p className="text-sm text-zinc-400">Boxcar LLR spike pulses, p90/p95 cadence gaps &amp; TF-IDF cosine topic-swap detection</p>
           </div>
         </div>
       </div>

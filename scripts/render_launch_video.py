@@ -455,7 +455,7 @@ def render_video(config_path: Path) -> None:
                             pills=[
                                 ("Trend Scout", CYAN),
                                 ("Influencer Intel · 80% CI", EMERALD),
-                                ("Campaign Auditor · 6.35/10", CYAN),
+                                ("Campaign Auditor · 6.85/10", CYAN),
                             ],
                         )
 
@@ -511,9 +511,9 @@ def render_video(config_path: Path) -> None:
                         bar_frac = ease_out_cubic(min(1.0, bt / 2.2)) * 0.92
                         frame = draw_text_layer(
                             frame, sc["kicker"], sc["headline"],
-                            "17 creators  ·  488,643 expected views  ·  Low–Med–High ranges  ·  $0.0000 cost",
+                            "Live budget/limit edits  ·  80% CQR range bars  ·  Disagreement cards  ·  $0.0000 fallback",
                             opacity=op_b,
-                            progress_bar=("Live Re-plan: \"Cut budget to 600000\" → ₹5,44,000 across 20 creators", bar_frac),
+                            progress_bar=("Live Re-plan: \"Cut budget to ₹6,00,000, max 1 mega\" → ₹5,96,000 / 9 creators", bar_frac),
                         )
 
                 # Scene 4 (60–84s): Proof, Baselines & Budget Allocation
@@ -530,13 +530,13 @@ def render_video(config_path: Path) -> None:
                         blend_rgba(frame, panel, mask, (W - 1728) // 2, 226, op_scene * fade_swap)
                         frame = draw_text_layer(
                             frame, sc["kicker"], sc["headline"],
-                            "12,922,893 views over 5 weekly dates  ·  +13.3% vs. planner-only baseline",
+                            "15,798,459 views over 5 weekly dates  ·  +53.3% vs. most-followed · +0.8% vs. planner-only",
                             opacity=op_scene,
                             pills=[
-                                ("Seen MAE: 0.8570 (vs 0.8820)", EMERALD),
-                                ("Unseen Full: 0.7420", CYAN),
-                                ("80% CI: 82.01%", EMERALD),
-                                ("Auditor: 6.35 / 10", CYAN),
+                                ("Seen MAE: 0.8438 (vs 0.8820)", EMERALD),
+                                ("Unseen Full: 0.7262", CYAN),
+                                ("80% CQR: 79.32%", EMERALD),
+                                ("Auditor: 6.85 / 10", CYAN),
                             ],
                         )
                     else:
@@ -567,8 +567,8 @@ def render_video(config_path: Path) -> None:
                         y_shift=y_shift,
                         center_mode=True,
                         pills=[
-                            ("Trend Scout: 1.00/10 (sparse tags)", MUTED),
-                            ("3-Post Cold Start: 0.7850", MUTED),
+                            ("Trend Scout: 3.60/10 (vs 0.60/10)", EMERALD),
+                            ("3-Post Cold Start: 0.7750", MUTED),
                             ("Offline Cost: $0.00 / plan", EMERALD),
                         ],
                         footer_note="UDGAM '27 · EnCode × Live2.ai  ·  Data: YouNiverse (CC-BY-4.0)  ·  Reproduce: python reproduce.py",

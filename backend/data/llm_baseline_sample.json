@@ -22,7 +22,8 @@
       ],
       "usual_result": 78372.0,
       "actual_result": 83816,
-      "actual_log_ratio": 0.06715637058956155
+      "actual_log_ratio": 0.06715637058956155,
+      "model_predicted_log_ratio": 0.1549281155711158
     },
     {
       "split": "test_seen",
@@ -42,7 +43,8 @@
       ],
       "usual_result": 10565.5,
       "actual_result": 3958,
-      "actual_log_ratio": -0.9816971510960761
+      "actual_log_ratio": -0.9816971510960761,
+      "model_predicted_log_ratio": -0.6330978851752156
     },
     {
       "split": "test_seen",
@@ -62,7 +64,8 @@
       ],
       "usual_result": 1157.5,
       "actual_result": 706,
-      "actual_log_ratio": -0.4938506779758581
+      "actual_log_ratio": -0.4938506779758581,
+      "model_predicted_log_ratio": -0.1758486207600144
     },
     {
       "split": "test_seen",
@@ -82,7 +85,8 @@
       ],
       "usual_result": 960.5,
       "actual_result": 1224,
-      "actual_log_ratio": 0.24220155794999287
+      "actual_log_ratio": 0.24220155794999287,
+      "model_predicted_log_ratio": -0.35759339115903416
     },
     {
       "split": "test_seen",
@@ -102,7 +106,8 @@
       ],
       "usual_result": 374230.5,
       "actual_result": 303755,
-      "actual_log_ratio": -0.20864984233410927
+      "actual_log_ratio": -0.20864984233410927,
+      "model_predicted_log_ratio": 0.0039076134568099274
     },
     {
       "split": "test_seen",
@@ -122,7 +127,8 @@
       ],
       "usual_result": 3101.0,
       "actual_result": 686,
-      "actual_log_ratio": -1.5074680515141348
+      "actual_log_ratio": -1.5074680515141348,
+      "model_predicted_log_ratio": -0.08582387252085474
     },
     {
       "split": "test_seen",
@@ -142,7 +148,8 @@
       ],
       "usual_result": 6648.5,
       "actual_result": 1717,
-      "actual_log_ratio": -1.3533808403090173
+      "actual_log_ratio": -1.3533808403090173,
+      "model_predicted_log_ratio": 0.08632233913457843
     },
     {
       "split": "test_seen",
@@ -162,7 +169,8 @@
       ],
       "usual_result": 16528.0,
       "actual_result": 1209,
-      "actual_log_ratio": -2.6144960543265667
+      "actual_log_ratio": -2.6144960543265667,
+      "model_predicted_log_ratio": -0.7645841290899568
     },
     {
       "split": "test_seen",
@@ -182,7 +190,8 @@
       ],
       "usual_result": 7657.5,
       "actual_result": 7943,
-      "actual_log_ratio": 0.03660078462039989
+      "actual_log_ratio": 0.03660078462039989,
+      "model_predicted_log_ratio": -0.07138432128420623
     },
     {
       "split": "test_seen",
@@ -202,7 +211,8 @@
       ],
       "usual_result": 505.5,
       "actual_result": 2284,
-      "actual_log_ratio": 1.506596979639567
+      "actual_log_ratio": 1.506596979639567,
+      "model_predicted_log_ratio": -0.1128726657080672
     },
     {
       "split": "test_seen",
@@ -222,7 +232,8 @@
       ],
       "usual_result": 107195.0,
       "actual_result": 83131,
-      "actual_log_ratio": -0.2542292285508757
+      "actual_log_ratio": -0.2542292285508757,
+      "model_predicted_log_ratio": -0.007884561243290383
     },
     {
       "split": "test_seen",
@@ -242,7 +253,8 @@
       ],
       "usual_result": 595.0,
       "actual_result": 2424,
-      "actual_log_ratio": 1.4033461363062338
+      "actual_log_ratio": 1.4033461363062338,
+      "model_predicted_log_ratio": 0.24300140343030321
     },
     {
       "split": "test_seen",
@@ -262,7 +274,8 @@
       ],
       "usual_result": 1232.0,
       "actual_result": 1284,
-      "actual_log_ratio": 0.041308494164975965
+      "actual_log_ratio": 0.041308494164975965,
+      "model_predicted_log_ratio": 0.030269711663870012
     },
     {
       "split": "test_seen",
@@ -282,7 +295,8 @@
       ],
       "usual_result": 31721.0,
       "actual_result": 3139,
-      "actual_log_ratio": -2.312787646561206
+      "actual_log_ratio": -2.312787646561206,
+      "model_predicted_log_ratio": -0.9599628661092211
     },
     {
       "split": "test_seen",
@@ -302,7 +316,8 @@
       ],
       "usual_result": 39828.5,
       "actual_result": 49070,
-      "actual_log_ratio": 0.20866038518148436
+      "actual_log_ratio": 0.20866038518148436,
+      "model_predicted_log_ratio": 0.18711091023085683
     },
     {
       "split": "test_seen",
@@ -322,7 +337,8 @@
       ],
       "usual_result": 1940.0,
       "actual_result": 4059,
-      "actual_log_ratio": 0.7379796694267681
+      "actual_log_ratio": 0.7379796694267681,
+      "model_predicted_log_ratio": 0.18041943067151636
     },
     {
       "split": "test_seen",
@@ -342,7 +358,8 @@
       ],
       "usual_result": 566.0,
       "actual_result": 4743,
-      "actual_log_ratio": 2.1242766369498094
+      "actual_log_ratio": 2.1242766369498094,
+      "model_predicted_log_ratio": -0.10322372290298477
     },
     {
       "split": "test_seen",
@@ -362,7 +379,8 @@
       ],
       "usual_result": 162.5,
       "actual_result": 142,
-      "actual_log_ratio": -0.1339683600774008
+      "actual_log_ratio": -0.1339683600774008,
+      "model_predicted_log_ratio": 0.006979568781313721
     },
     {
       "split": "test_seen",
@@ -382,7 +400,8 @@
       ],
       "usual_result": 2355.0,
       "actual_result": 484,
-      "actual_log_ratio": -1.5805716538339942
+      "actual_log_ratio": -1.5805716538339942,
+      "model_predicted_log_ratio": 1.3150233691333422
     },
     {
       "split": "test_seen",
@@ -402,7 +421,8 @@
       ],
       "usual_result": 0.0,
       "actual_result": 307,
-      "actual_log_ratio": 5.730099782973574
+      "actual_log_ratio": 5.730099782973574,
+      "model_predicted_log_ratio": 0.06910657816376602
     },
     {
       "split": "test_seen",
@@ -422,7 +442,8 @@
       ],
       "usual_result": 206430.5,
       "actual_result": 184924,
-      "actual_log_ratio": -0.1100183007678665
+      "actual_log_ratio": -0.1100183007678665,
+      "model_predicted_log_ratio": -0.017537438819820814
     },
     {
       "split": "test_seen",
@@ -442,7 +463,8 @@
       ],
       "usual_result": 1137.0,
       "actual_result": 712,
-      "actual_log_ratio": -0.46754619427198035
+      "actual_log_ratio": -0.46754619427198035,
+      "model_predicted_log_ratio": -0.5633632764776861
     },
     {
       "split": "test_seen",
@@ -462,7 +484,8 @@
       ],
       "usual_result": 1287.5,
       "actual_result": 158,
-      "actual_log_ratio": -2.0923298278721885
+      "actual_log_ratio": -2.0923298278721885,
+      "model_predicted_log_ratio": 0.025066010537024272
     },
     {
       "split": "test_seen",
@@ -482,7 +505,8 @@
       ],
       "usual_result": 1036.5,
       "actual_result": 1791,
-      "actual_log_ratio": 0.5465183414300224
+      "actual_log_ratio": 0.5465183414300224,
+      "model_predicted_log_ratio": 0.11278810520428303
     },
     {
       "split": "test_seen",
@@ -502,7 +526,8 @@
       ],
       "usual_result": 241.0,
       "actual_result": 179,
-      "actual_log_ratio": -0.2959808752664761
+      "actual_log_ratio": -0.2959808752664761,
+      "model_predicted_log_ratio": 0.18968373536498342
     },
     {
       "split": "test_seen",
@@ -522,7 +547,8 @@
       ],
       "usual_result": 170.5,
       "actual_result": 200,
-      "actual_log_ratio": 0.15872164145308118
+      "actual_log_ratio": 0.15872164145308118,
+      "model_predicted_log_ratio": -0.45832438752740007
     },
     {
       "split": "test_seen",
@@ -542,7 +568,8 @@
       ],
       "usual_result": 5582.0,
       "actual_result": 3250,
-      "actual_log_ratio": -0.540763625006455
+      "actual_log_ratio": -0.540763625006455,
+      "model_predicted_log_ratio": -0.08115762795545504
     },
     {
       "split": "test_seen",
@@ -562,7 +589,8 @@
       ],
       "usual_result": 165.5,
       "actual_result": 177,
-      "actual_log_ratio": 0.06678824087158673
+      "actual_log_ratio": 0.06678824087158673,
+      "model_predicted_log_ratio": 0.4990505542786544
     },
     {
       "split": "test_seen",
@@ -582,7 +610,8 @@
       ],
       "usual_result": 1440.5,
       "actual_result": 10775,
-      "actual_log_ratio": 2.011637201011743
+      "actual_log_ratio": 2.011637201011743,
+      "model_predicted_log_ratio": -0.36012679602348924
     },
     {
       "split": "test_seen",
@@ -602,7 +631,8 @@
       ],
       "usual_result": 554.0,
       "actual_result": 41899,
-      "actual_log_ratio": 4.324072992163795
+      "actual_log_ratio": 4.324072992163795,
+      "model_predicted_log_ratio": 0.6113242188454787
     },
     {
       "split": "test_seen",
@@ -622,7 +652,8 @@
       ],
       "usual_result": 1979.5,
       "actual_result": 1213645,
-      "actual_log_ratio": 6.418034992993575
+      "actual_log_ratio": 6.418034992993575,
+      "model_predicted_log_ratio": 0.29358493720591705
     },
     {
       "split": "test_seen",
@@ -642,7 +673,8 @@
       ],
       "usual_result": 9455.0,
       "actual_result": 201426,
-      "actual_log_ratio": 3.058777572204287
+      "actual_log_ratio": 3.058777572204287,
+      "model_predicted_log_ratio": 0.13363509327346768
     },
     {
       "split": "test_seen",
@@ -662,7 +694,8 @@
       ],
       "usual_result": 1265.5,
       "actual_result": 1308,
-      "actual_log_ratio": 0.03300629646817008
+      "actual_log_ratio": 0.03300629646817008,
+      "model_predicted_log_ratio": 0.0788660142693604
     },
     {
       "split": "test_seen",
@@ -682,7 +715,8 @@
       ],
       "usual_result": 4411.0,
       "actual_result": 4810,
-      "actual_log_ratio": 0.08657686132606056
+      "actual_log_ratio": 0.08657686132606056,
+      "model_predicted_log_ratio": -0.3969683589824894
     },
     {
       "split": "test_seen",
@@ -702,7 +736,8 @@
       ],
       "usual_result": 2368.5,
       "actual_result": 4572,
-      "actual_log_ratio": 0.6574904822504122
+      "actual_log_ratio": 0.6574904822504122,
+      "model_predicted_log_ratio": -0.29313956903440835
     },
     {
       "split": "test_seen",
@@ -722,7 +757,8 @@
       ],
       "usual_result": 2074.0,
       "actual_result": 3818,
-      "actual_log_ratio": 0.6100274545607175
+      "actual_log_ratio": 0.6100274545607175,
+      "model_predicted_log_ratio": 0.012376122666013255
     },
     {
       "split": "test_seen",
@@ -742,7 +778,8 @@
       ],
       "usual_result": 1862.5,
       "actual_result": 686,
-      "actual_log_ratio": -0.9978774266969638
+      "actual_log_ratio": -0.9978774266969638,
+      "model_predicted_log_ratio": -0.06375189597798604
     },
     {
       "split": "test_seen",
@@ -762,7 +799,8 @@
       ],
       "usual_result": 22825.5,
       "actual_result": 8769,
-      "actual_log_ratio": -0.9565853353527607
+      "actual_log_ratio": -0.9565853353527607,
+      "model_predicted_log_ratio": -0.34543845129649875
     },
     {
       "split": "test_seen",
@@ -782,7 +820,8 @@
       ],
       "usual_result": 239.5,
       "actual_result": 79,
-      "actual_log_ratio": -1.1006934548719343
+      "actual_log_ratio": -1.1006934548719343,
+      "model_predicted_log_ratio": -0.1093727566673543
     },
     {
       "split": "test_seen",
@@ -802,7 +841,8 @@
       ],
       "usual_result": 2411.0,
       "actual_result": 3964,
-      "actual_log_ratio": 0.49704957622187235
+      "actual_log_ratio": 0.49704957622187235,
+      "model_predicted_log_ratio": -0.10614891398665613
     },
     {
       "split": "test_seen",
@@ -822,7 +862,8 @@
       ],
       "usual_result": 4364.0,
       "actual_result": 2589,
-      "actual_log_ratio": -0.5219603135801192
+      "actual_log_ratio": -0.5219603135801192,
+      "model_predicted_log_ratio": 0.8424051459660646
     },
     {
       "split": "test_seen",
@@ -842,7 +883,8 @@
       ],
       "usual_result": 90.5,
       "actual_result": 111,
-      "actual_log_ratio": 0.20215989901361894
+      "actual_log_ratio": 0.20215989901361894,
+      "model_predicted_log_ratio": 0.0739653572744135
     },
     {
       "split": "test_seen",
@@ -862,7 +904,8 @@
       ],
       "usual_result": 5699.5,
       "actual_result": 584,
-      "actual_log_ratio": -2.276697322041918
+      "actual_log_ratio": -2.276697322041918,
+      "model_predicted_log_ratio": -0.5462423327084549
     },
     {
       "split": "test_seen",
@@ -882,7 +925,8 @@
       ],
       "usual_result": 1006.0,
       "actual_result": 839,
-      "actual_log_ratio": -0.18132900088120302
+      "actual_log_ratio": -0.18132900088120302,
+      "model_predicted_log_ratio": -0.08785513399824872
     },
     {
       "split": "test_seen",
@@ -902,7 +946,8 @@
       ],
       "usual_result": 708.0,
       "actual_result": 988,
-      "actual_log_ratio": 0.33283880509058467
+      "actual_log_ratio": 0.33283880509058467,
+      "model_predicted_log_ratio": -0.0802233372447351
     },
     {
       "split": "test_seen",
@@ -922,7 +967,8 @@
       ],
       "usual_result": 2499.0,
       "actual_result": 2905,
-      "actual_log_ratio": 0.1504868332739362
+      "actual_log_ratio": 0.1504868332739362,
+      "model_predicted_log_ratio": 0.0854373809480303
     },
     {
       "split": "test_seen",
@@ -942,7 +988,8 @@
       ],
       "usual_result": 53061.0,
       "actual_result": 464188,
-      "actual_log_ratio": 2.168830755700343
+      "actual_log_ratio": 2.168830755700343,
+      "model_predicted_log_ratio": -0.06203107900314024
     },
     {
       "split": "test_seen",
@@ -962,7 +1009,8 @@
       ],
       "usual_result": 2848.0,
       "actual_result": 1702,
-      "actual_log_ratio": -0.5145766538352201
+      "actual_log_ratio": -0.5145766538352201,
+      "model_predicted_log_ratio": -0.27190456337998886
     },
     {
       "split": "test_seen",
@@ -982,7 +1030,8 @@
       ],
       "usual_result": 2443.5,
       "actual_result": 558,
-      "actual_log_ratio": -1.4754464088636012
+      "actual_log_ratio": -1.4754464088636012,
+      "model_predicted_log_ratio": -0.5493769135149599
     },
     {
       "split": "test_seen",
@@ -1002,7 +1051,8 @@
       ],
       "usual_result": 302.5,
       "actual_result": 300,
-      "actual_log_ratio": -0.008271345750677193
+      "actual_log_ratio": -0.008271345750677193,
+      "model_predicted_log_ratio": -0.09804257540070463
     },
     {
       "split": "test_seen",
@@ -1022,7 +1072,8 @@
       ],
       "usual_result": 269.0,
       "actual_result": 549,
-      "actual_log_ratio": 0.7114963192281419
+      "actual_log_ratio": 0.7114963192281419,
+      "model_predicted_log_ratio": 0.03372736292144939
     },
     {
       "split": "test_seen",
@@ -1042,7 +1093,8 @@
       ],
       "usual_result": 241.5,
       "actual_result": 254,
-      "actual_log_ratio": 0.0502618347808883
+      "actual_log_ratio": 0.0502618347808883,
+      "model_predicted_log_ratio": 0.9772565789666375
     },
     {
       "split": "test_seen",
@@ -1062,7 +1114,8 @@
       ],
       "usual_result": 119139.0,
       "actual_result": 131542,
-      "actual_log_ratio": 0.0990345221633919
+      "actual_log_ratio": 0.0990345221633919,
+      "model_predicted_log_ratio": -0.2291710124468617
     },
     {
       "split": "test_seen",
@@ -1082,7 +1135,8 @@
       ],
       "usual_result": 166791.5,
       "actual_result": 155592,
-      "actual_log_ratio": -0.06950690129914747
+      "actual_log_ratio": -0.06950690129914747,
+      "model_predicted_log_ratio": 0.35289439793764826
     },
     {
       "split": "test_seen",
@@ -1102,7 +1156,8 @@
       ],
       "usual_result": 484282.5,
       "actual_result": 502113,
-      "actual_log_ratio": 0.03615670650645007
+      "actual_log_ratio": 0.03615670650645007,
+      "model_predicted_log_ratio": -0.16138582295811077
     },
     {
       "split": "test_seen",
@@ -1122,7 +1177,8 @@
       ],
       "usual_result": 96007.5,
       "actual_result": 82122,
-      "actual_log_ratio": -0.1562186058269319
+      "actual_log_ratio": -0.1562186058269319,
+      "model_predicted_log_ratio": 0.027560953886501448
     },
     {
       "split": "test_seen",
@@ -1142,7 +1198,8 @@
       ],
       "usual_result": 886.0,
       "actual_result": 820,
-      "actual_log_ratio": -0.07732187285715122
+      "actual_log_ratio": -0.07732187285715122,
+      "model_predicted_log_ratio": -0.24558459762416213
     },
     {
       "split": "test_seen",
@@ -1162,7 +1219,8 @@
       ],
       "usual_result": 200.0,
       "actual_result": 158,
-      "actual_log_ratio": -0.2344007058388443
+      "actual_log_ratio": -0.2344007058388443,
+      "model_predicted_log_ratio": 0.005394263788349882
     },
     {
       "split": "test_seen",
@@ -1182,7 +1240,8 @@
       ],
       "usual_result": 6400.5,
       "actual_result": 5348,
-      "actual_log_ratio": -0.17962271035498356
+      "actual_log_ratio": -0.17962271035498356,
+      "model_predicted_log_ratio": -0.1527139753021277
     },
     {
       "split": "test_seen",
@@ -1202,7 +1261,8 @@
       ],
       "usual_result": 5792.5,
       "actual_result": 44155,
-      "actual_log_ratio": 2.030992218701125
+      "actual_log_ratio": 2.030992218701125,
+      "model_predicted_log_ratio": 0.29123969635959546
     },
     {
       "split": "test_seen",
@@ -1222,7 +1282,8 @@
       ],
       "usual_result": 866.5,
       "actual_result": 4533,
-      "actual_log_ratio": 1.65374431924646
+      "actual_log_ratio": 1.65374431924646,
+      "model_predicted_log_ratio": 0.16582150788219677
     },
     {
       "split": "test_seen",
@@ -1242,7 +1303,8 @@
       ],
       "usual_result": 102721.5,
       "actual_result": 42226,
-      "actual_log_ratio": -0.8889713507746398
+      "actual_log_ratio": -0.8889713507746398,
+      "model_predicted_log_ratio": -0.3807597670341086
     },
     {
       "split": "test_seen",
@@ -1262,7 +1324,8 @@
       ],
       "usual_result": 2973.5,
       "actual_result": 2461,
-      "actual_log_ratio": -0.18910192988356161
+      "actual_log_ratio": -0.18910192988356161,
+      "model_predicted_log_ratio": 0.09540377245183168
     },
     {
       "split": "test_seen",
@@ -1282,7 +1345,8 @@
       ],
       "usual_result": 312.0,
       "actual_result": 42,
-      "actual_log_ratio": -1.9850030748465908
+      "actual_log_ratio": -1.9850030748465908,
+      "model_predicted_log_ratio": 0.315627312097574
     },
     {
       "split": "test_seen",
@@ -1302,7 +1366,8 @@
       ],
       "usual_result": 216.0,
       "actual_result": 322,
-      "actual_log_ratio": 0.39775496968219703
+      "actual_log_ratio": 0.39775496968219703,
+      "model_predicted_log_ratio": -0.2025499497247402
     },
     {
       "split": "test_seen",
@@ -1322,7 +1387,8 @@
       ],
       "usual_result": 93931.5,
       "actual_result": 65514,
-      "actual_log_ratio": -0.36029731516046987
+      "actual_log_ratio": -0.36029731516046987,
+      "model_predicted_log_ratio": -0.009203437701958984
     },
     {
       "split": "test_seen",
@@ -1342,7 +1408,8 @@
       ],
       "usual_result": 122.5,
       "actual_result": 111,
-      "actual_log_ratio": -0.09774228477293734
+      "actual_log_ratio": -0.09774228477293734,
+      "model_predicted_log_ratio": -1.9273982252333162
     },
     {
       "split": "test_seen",
@@ -1362,7 +1429,8 @@
       ],
       "usual_result": 6007.5,
       "actual_result": 6073,
-      "actual_log_ratio": 0.01084223325433973
+      "actual_log_ratio": 0.01084223325433973,
+      "model_predicted_log_ratio": 0.02865317897471181
     },
     {
       "split": "test_seen",
@@ -1382,7 +1450,8 @@
       ],
       "usual_result": 17209.5,
       "actual_result": 6241,
-      "actual_log_ratio": -1.0142190188290685
+      "actual_log_ratio": -1.0142190188290685,
+      "model_predicted_log_ratio": 0.2724392262357632
     },
     {
       "split": "test_seen",
@@ -1402,7 +1471,8 @@
       ],
       "usual_result": 80225.0,
       "actual_result": 83012,
-      "actual_log_ratio": 0.03414957017738789
+      "actual_log_ratio": 0.03414957017738789,
+      "model_predicted_log_ratio": 0.09339600829641678
     },
     {
       "split": "test_seen",
@@ -1422,7 +1492,8 @@
       ],
       "usual_result": 0.0,
       "actual_result": 0,
-      "actual_log_ratio": 0.0
+      "actual_log_ratio": 0.0,
+      "model_predicted_log_ratio": -0.05119797539102794
     },
     {
       "split": "test_seen",
@@ -1442,7 +1513,8 @@
       ],
       "usual_result": 3006.0,
       "actual_result": 1280,
-      "actual_log_ratio": -0.8533018810917948
+      "actual_log_ratio": -0.8533018810917948,
+      "model_predicted_log_ratio": -0.4096473228692917
     },
     {
       "split": "test_seen",
@@ -1462,7 +1534,8 @@
       ],
       "usual_result": 4257.0,
       "actual_result": 5725,
-      "actual_log_ratio": 0.2962176402046356
+      "actual_log_ratio": 0.2962176402046356,
+      "model_predicted_log_ratio": -0.06069138164573326
     },
     {
       "split": "test_seen",
@@ -1482,7 +1555,8 @@
       ],
       "usual_result": 38.5,
       "actual_result": 39,
-      "actual_log_ratio": 0.012578782206860185
+      "actual_log_ratio": 0.012578782206860185,
+      "model_predicted_log_ratio": 0.5238827465912281
     },
     {
       "split": "test_seen",
@@ -1502,7 +1576,8 @@
       ],
       "usual_result": 4437.0,
       "actual_result": 9601,
-      "actual_log_ratio": 0.7717675855983465
+      "actual_log_ratio": 0.7717675855983465,
+      "model_predicted_log_ratio": -0.22455675639067285
     },
     {
       "split": "test_seen",
@@ -1522,7 +1597,8 @@
       ],
       "usual_result": 5242.0,
       "actual_result": 4673,
-      "actual_log_ratio": -0.11487861747372949
+      "actual_log_ratio": -0.11487861747372949,
+      "model_predicted_log_ratio": 0.2103224429919888
     },
     {
       "split": "test_seen",
@@ -1542,7 +1618,8 @@
       ],
       "usual_result": 82.5,
       "actual_result": 38,
-      "actual_log_ratio": -0.7612849857271633
+      "actual_log_ratio": -0.7612849857271633,
+      "model_predicted_log_ratio": -0.10988870590055122
     },
     {
       "split": "test_seen",
@@ -1562,7 +1639,8 @@
       ],
       "usual_result": 85513.0,
       "actual_result": 106664,
-      "actual_log_ratio": 0.221012976775189
+      "actual_log_ratio": 0.221012976775189,
+      "model_predicted_log_ratio": -0.24402939112524336
     },
     {
       "split": "test_seen",
@@ -1582,7 +1660,8 @@
       ],
       "usual_result": 1035.0,
       "actual_result": 2535,
-      "actual_log_ratio": 0.8952208927376881
+      "actual_log_ratio": 0.8952208927376881,
+      "model_predicted_log_ratio": 0.09260238304223978
     },
     {
       "split": "test_seen",
@@ -1602,7 +1681,8 @@
       ],
       "usual_result": 570.5,
       "actual_result": 427,
-      "actual_log_ratio": -0.2891412876530685
+      "actual_log_ratio": -0.2891412876530685,
+      "model_predicted_log_ratio": -0.03694230875091961
     },
     {
       "split": "test_seen",
@@ -1622,7 +1702,8 @@
       ],
       "usual_result": 22709.5,
       "actual_result": 12437,
-      "actual_log_ratio": -0.6020710699261218
+      "actual_log_ratio": -0.6020710699261218,
+      "model_predicted_log_ratio": -0.004416722802443542
     },
     {
       "split": "test_seen",
@@ -1642,7 +1723,8 @@
       ],
       "usual_result": 723.5,
       "actual_result": 6888,
-      "actual_log_ratio": 2.252199453832459
+      "actual_log_ratio": 2.252199453832459,
+      "model_predicted_log_ratio": 0.5544630700920392
     },
     {
       "split": "test_seen",
@@ -1662,7 +1744,8 @@
       ],
       "usual_result": 0.0,
       "actual_result": 0,
-      "actual_log_ratio": 0.0
+      "actual_log_ratio": 0.0,
+      "model_predicted_log_ratio": 0.6850186843265482
     },
     {
       "split": "test_seen",
@@ -1682,7 +1765,8 @@
       ],
       "usual_result": 5242.0,
       "actual_result": 3954,
-      "actual_log_ratio": -0.28191325237077847
+      "actual_log_ratio": -0.28191325237077847,
+      "model_predicted_log_ratio": 0.06656485009202262
     },
     {
       "split": "test_seen",
@@ -1702,7 +1786,8 @@
       ],
       "usual_result": 14678.5,
       "actual_result": 38379,
-      "actual_log_ratio": 0.9610845279187415
+      "actual_log_ratio": 0.9610845279187415,
+      "model_predicted_log_ratio": -0.22295787422401206
     },
     {
       "split": "test_seen",
@@ -1722,7 +1807,8 @@
       ],
       "usual_result": 10053.0,
       "actual_result": 262,
-      "actual_log_ratio": -3.643571812074756
+      "actual_log_ratio": -3.643571812074756,
+      "model_predicted_log_ratio": -0.679590458915126
     },
     {
       "split": "test_seen",
@@ -1742,7 +1828,8 @@
       ],
       "usual_result": 48244.0,
       "actual_result": 28439,
-      "actual_log_ratio": -0.528495590537307
+      "actual_log_ratio": -0.528495590537307,
+      "model_predicted_log_ratio": -0.1262845842644466
     },
     {
       "split": "test_seen",
@@ -1762,7 +1849,8 @@
       ],
       "usual_result": 95256.0,
       "actual_result": 96101,
-      "actual_log_ratio": 0.008831625294072875
+      "actual_log_ratio": 0.008831625294072875,
+      "model_predicted_log_ratio": 0.050872409357360496
     },
     {
       "split": "test_seen",
@@ -1782,7 +1870,8 @@
       ],
       "usual_result": 99.0,
       "actual_result": 28,
-      "actual_log_ratio": -1.2378743560016174
+      "actual_log_ratio": -1.2378743560016174,
+      "model_predicted_log_ratio": -0.07329878798361825
     },
     {
       "split": "test_seen",
@@ -1802,7 +1891,8 @@
       ],
       "usual_result": 19674.5,
       "actual_result": 2973,
-      "actual_log_ratio": -1.8894663589032097
+      "actual_log_ratio": -1.8894663589032097,
+      "model_predicted_log_ratio": -0.5431382291654234
     },
     {
       "split": "test_seen",
@@ -1822,7 +1912,8 @@
       ],
       "usual_result": 19520.0,
       "actual_result": 7325,
-      "actual_log_ratio": -0.980061144824334
+      "actual_log_ratio": -0.980061144824334,
+      "model_predicted_log_ratio": -0.1475070614765648
     },
     {
       "split": "test_seen",
@@ -1842,7 +1933,8 @@
       ],
       "usual_result": 158359.5,
       "actual_result": 148060,
-      "actual_log_ratio": -0.0672497285851308
+      "actual_log_ratio": -0.0672497285851308,
+      "model_predicted_log_ratio": 0.15090707565361774
     },
     {
       "split": "test_seen",
@@ -1862,7 +1954,8 @@
       ],
       "usual_result": 8028.5,
       "actual_result": 8076,
-      "actual_log_ratio": 0.005898256940750634
+      "actual_log_ratio": 0.005898256940750634,
+      "model_predicted_log_ratio": -0.31444448700815203
     },
     {
       "split": "test_seen",
@@ -1882,7 +1975,8 @@
       ],
       "usual_result": 6039.0,
       "actual_result": 5761,
-      "actual_log_ratio": -0.04711937528438684
+      "actual_log_ratio": -0.04711937528438684,
+      "model_predicted_log_ratio": 0.1984137397539052
     },
     {
       "split": "test_seen",
@@ -1902,7 +1996,8 @@
       ],
       "usual_result": 5100.0,
       "actual_result": 90988,
-      "actual_log_ratio": 2.881302021148712
+      "actual_log_ratio": 2.881302021148712,
+      "model_predicted_log_ratio": -0.18396527399485202
     },
     {
       "split": "test_seen",
@@ -1922,7 +2017,8 @@
       ],
       "usual_result": 37293.5,
       "actual_result": 18599,
-      "actual_log_ratio": -0.6956842819752297
+      "actual_log_ratio": -0.6956842819752297,
+      "model_predicted_log_ratio": 0.03137526598595451
     },
     {
       "split": "test_seen",
@@ -1942,7 +2038,8 @@
       ],
       "usual_result": 13167.0,
       "actual_result": 15735,
-      "actual_log_ratio": 0.17816143715204405
+      "actual_log_ratio": 0.17816143715204405,
+      "model_predicted_log_ratio": 0.013399794623287883
     },
     {
       "split": "test_seen",
@@ -1962,7 +2059,8 @@
       ],
       "usual_result": 17719.5,
       "actual_result": 14572,
-      "actual_log_ratio": -0.19555165993158052
+      "actual_log_ratio": -0.19555165993158052,
+      "model_predicted_log_ratio": -0.16932456521375205
     },
     {
       "split": "test_seen",
@@ -1982,7 +2080,8 @@
       ],
       "usual_result": 808025.5,
       "actual_result": 637049,
-      "actual_log_ratio": -0.2377467095855977
+      "actual_log_ratio": -0.2377467095855977,
+      "model_predicted_log_ratio": -0.18436517820285866
     },
     {
       "split": "test_seen",
@@ -2002,7 +2101,8 @@
       ],
       "usual_result": 9.0,
       "actual_result": 53,
-      "actual_log_ratio": 1.6863989535702288
+      "actual_log_ratio": 1.6863989535702288,
+      "model_predicted_log_ratio": 0.41458790069996226
     },
     {
       "split": "test_unseen",
@@ -2022,7 +2122,8 @@
       ],
       "usual_result": 2637.5,
       "actual_result": 2701,
-      "actual_log_ratio": 0.02378166567442169
+      "actual_log_ratio": 0.02378166567442169,
+      "model_predicted_log_ratio": 0.1984563411161727
     },
     {
       "split": "test_unseen",
@@ -2042,7 +2143,8 @@
       ],
       "usual_result": 7929.5,
       "actual_result": 2969,
-      "actual_log_ratio": -0.9821541325468693
+      "actual_log_ratio": -0.9821541325468693,
+      "model_predicted_log_ratio": -0.125904309338658
     },
     {
       "split": "test_unseen",
@@ -2062,7 +2164,8 @@
       ],
       "usual_result": 51937.0,
       "actual_result": 160624,
-      "actual_log_ratio": 1.129021756124681
+      "actual_log_ratio": 1.129021756124681,
+      "model_predicted_log_ratio": 0.06765496928587389
     },
     {
       "split": "test_unseen",
@@ -2082,7 +2185,8 @@
       ],
       "usual_result": 1006.5,
       "actual_result": 1922,
-      "actual_log_ratio": 0.6464144517679417
+      "actual_log_ratio": 0.6464144517679417,
+      "model_predicted_log_ratio": -0.20770333633840707
     },
     {
       "split": "test_unseen",
@@ -2102,7 +2206,8 @@
       ],
       "usual_result": 4431.5,
       "actual_result": 3562,
-      "actual_log_ratio": -0.21836087234252693
+      "actual_log_ratio": -0.21836087234252693,
+      "model_predicted_log_ratio": -0.1808019147458349
     },
     {
       "split": "test_unseen",
@@ -2122,7 +2227,8 @@
       ],
       "usual_result": 519.5,
       "actual_result": 462,
-      "actual_log_ratio": -0.11706283396878947
+      "actual_log_ratio": -0.11706283396878947,
+      "model_predicted_log_ratio": -0.13761977449930518
     },
     {
       "split": "test_unseen",
@@ -2142,7 +2248,8 @@
       ],
       "usual_result": 3354.0,
       "actual_result": 56634,
-      "actual_log_ratio": 2.8261753982290316
+      "actual_log_ratio": 2.8261753982290316,
+      "model_predicted_log_ratio": -0.3504004223574778
     },
     {
       "split": "test_unseen",
@@ -2162,7 +2269,8 @@
       ],
       "usual_result": 7929.5,
       "actual_result": 5104,
-      "actual_log_ratio": -0.4404956337448486
+      "actual_log_ratio": -0.4404956337448486,
+      "model_predicted_log_ratio": -0.1170282147548436
     },
     {
       "split": "test_unseen",
@@ -2182,7 +2290,8 @@
       ],
       "usual_result": 5433.5,
       "actual_result": 3414,
-      "actual_log_ratio": -0.4645900269983511
+      "actual_log_ratio": -0.4645900269983511,
+      "model_predicted_log_ratio": -0.05359857440340175
     },
     {
       "split": "test_unseen",
@@ -2202,7 +2311,8 @@
       ],
       "usual_result": 50487.5,
       "actual_result": 54902,
-      "actual_log_ratio": 0.08382240425498552
+      "actual_log_ratio": 0.08382240425498552,
+      "model_predicted_log_ratio": 0.06227903942696934
     },
     {
       "split": "test_unseen",
@@ -2222,7 +2332,8 @@
       ],
       "usual_result": 3335.5,
       "actual_result": 1223,
-      "actual_log_ratio": -1.0027981692713899
+      "actual_log_ratio": -1.0027981692713899,
+      "model_predicted_log_ratio": -0.3394042399300346
     },
     {
       "split": "test_unseen",
@@ -2242,7 +2353,8 @@
       ],
       "usual_result": 6943.0,
       "actual_result": 14170,
-      "actual_log_ratio": 0.7133196454846844
+      "actual_log_ratio": 0.7133196454846844,
+      "model_predicted_log_ratio": 0.04095292334950749
     },
     {
       "split": "test_unseen",
@@ -2262,7 +2374,8 @@
       ],
       "usual_result": 95.0,
       "actual_result": 129,
-      "actual_log_ratio": 0.30318625898774626
+      "actual_log_ratio": 0.30318625898774626,
+      "model_predicted_log_ratio": 1.1524856463717745
     },
     {
       "split": "test_unseen",
@@ -2282,7 +2395,8 @@
       ],
       "usual_result": 45509.5,
       "actual_result": 38021,
-      "actual_log_ratio": -0.17977812899511592
+      "actual_log_ratio": -0.17977812899511592,
+      "model_predicted_log_ratio": -0.013081875687709306
     },
     {
       "split": "test_unseen",
@@ -2302,7 +2416,8 @@
       ],
       "usual_result": 728.5,
       "actual_result": 473,
-      "actual_log_ratio": -0.4311520462677638
+      "actual_log_ratio": -0.4311520462677638,
+      "model_predicted_log_ratio": -0.32986132049201394
     },
     {
       "split": "test_unseen",
@@ -2322,7 +2437,8 @@
       ],
       "usual_result": 2637.5,
       "actual_result": 3512,
-      "actual_log_ratio": 0.28625979942010454
+      "actual_log_ratio": 0.28625979942010454,
+      "model_predicted_log_ratio": 0.12340438105800017
     },
     {
       "split": "test_unseen",
@@ -2342,7 +2458,8 @@
       ],
       "usual_result": 595.0,
       "actual_result": 349,
-      "actual_log_ratio": -0.5323075125818905
+      "actual_log_ratio": -0.5323075125818905,
+      "model_predicted_log_ratio": -0.4997965701933151
     },
     {
       "split": "test_unseen",
@@ -2362,7 +2479,8 @@
       ],
       "usual_result": 1130.0,
       "actual_result": 930,
-      "actual_log_ratio": -0.19459819883905335
+      "actual_log_ratio": -0.19459819883905335,
+      "model_predicted_log_ratio": 0.08141375353559074
     },
     {
       "split": "test_unseen",
@@ -2382,7 +2500,8 @@
       ],
       "usual_result": 22335.5,
       "actual_result": 60486,
-      "actual_log_ratio": 0.9962063541983431
+      "actual_log_ratio": 0.9962063541983431,
+      "model_predicted_log_ratio": 0.5793901390564876
     },
     {
       "split": "test_unseen",
@@ -2402,7 +2521,8 @@
       ],
       "usual_result": 1874.0,
       "actual_result": 407,
-      "actual_log_ratio": -1.5250967640003494
+      "actual_log_ratio": -1.5250967640003494,
+      "model_predicted_log_ratio": -0.20513270444269524
     },
     {
       "split": "test_unseen",
@@ -2422,7 +2542,8 @@
       ],
       "usual_result": 33634.5,
       "actual_result": 110143,
-      "actual_log_ratio": 1.1862065437544762
+      "actual_log_ratio": 1.1862065437544762,
+      "model_predicted_log_ratio": -0.39813863598380494
     },
     {
       "split": "test_unseen",
@@ -2442,7 +2563,8 @@
       ],
       "usual_result": 20.0,
       "actual_result": 2017,
-      "actual_log_ratio": 4.565339763190131
+      "actual_log_ratio": 4.565339763190131,
+      "model_predicted_log_ratio": 0.25655156665336093
     },
     {
       "split": "test_unseen",
@@ -2462,7 +2584,8 @@
       ],
       "usual_result": 19110.0,
       "actual_result": 12721,
-      "actual_log_ratio": -0.4069313072502317
+      "actual_log_ratio": -0.4069313072502317,
+      "model_predicted_log_ratio": 0.14103194644120612
     },
     {
       "split": "test_unseen",
@@ -2482,7 +2605,8 @@
       ],
       "usual_result": 904.5,
       "actual_result": 1197,
-      "actual_log_ratio": 0.27992150135192667
+      "actual_log_ratio": 0.27992150135192667,
+      "model_predicted_log_ratio": -0.10914436997012526
     },
     {
       "split": "test_unseen",
@@ -2502,7 +2626,8 @@
       ],
       "usual_result": 1552.0,
       "actual_result": 1605,
-      "actual_log_ratio": 0.03355807135801984
+      "actual_log_ratio": 0.03355807135801984,
+      "model_predicted_log_ratio": -0.36390427016587185
     },
     {
       "split": "test_unseen",
@@ -2522,7 +2647,8 @@
       ],
       "usual_result": 11568.5,
       "actual_result": 7466,
-      "actual_log_ratio": -0.43787901300646176
+      "actual_log_ratio": -0.43787901300646176,
+      "model_predicted_log_ratio": 0.11718584177491122
     },
     {
       "split": "test_unseen",
@@ -2542,7 +2668,8 @@
       ],
       "usual_result": 2917.0,
       "actual_result": 4316,
-      "actual_log_ratio": 0.3916622664727466
+      "actual_log_ratio": 0.3916622664727466,
+      "model_predicted_log_ratio": 0.31314529531357826
     },
     {
       "split": "test_unseen",
@@ -2562,7 +2689,8 @@
       ],
       "usual_result": 2926.0,
       "actual_result": 2252,
-      "actual_log_ratio": -0.2617153462596414
+      "actual_log_ratio": -0.2617153462596414,
+      "model_predicted_log_ratio": -0.4052964892156812
     },
     {
       "split": "test_unseen",
@@ -2582,7 +2710,8 @@
       ],
       "usual_result": 750.5,
       "actual_result": 834,
-      "actual_log_ratio": 0.10536051565782635
+      "actual_log_ratio": 0.10536051565782635,
+      "model_predicted_log_ratio": 0.06160079656735397
     },
     {
       "split": "test_unseen",
@@ -2602,7 +2731,8 @@
       ],
       "usual_result": 11568.5,
       "actual_result": 39917,
-      "actual_log_ratio": 1.238455024927779
+      "actual_log_ratio": 1.238455024927779,
+      "model_predicted_log_ratio": -0.08054006083456094
     },
     {
       "split": "test_unseen",
@@ -2622,7 +2752,8 @@
       ],
       "usual_result": 3723.5,
       "actual_result": 4582,
-      "actual_log_ratio": 0.2074211908927931
+      "actual_log_ratio": 0.2074211908927931,
+      "model_predicted_log_ratio": -0.08062324378827858
     },
     {
       "split": "test_unseen",
@@ -2642,7 +2773,8 @@
       ],
       "usual_result": 3137.0,
       "actual_result": 2434,
-      "actual_log_ratio": -0.25363889777628773
+      "actual_log_ratio": -0.25363889777628773,
+      "model_predicted_log_ratio": 0.030693807866877004
     },
     {
       "split": "test_unseen",
@@ -2662,7 +2794,8 @@
       ],
       "usual_result": 9637.5,
       "actual_result": 7295,
-      "actual_log_ratio": -0.2784392420834787
+      "actual_log_ratio": -0.2784392420834787,
+      "model_predicted_log_ratio": 0.009245721682127013
     },
     {
       "split": "test_unseen",
@@ -2682,7 +2815,8 @@
       ],
       "usual_result": 38357.5,
       "actual_result": 93016,
-      "actual_log_ratio": 0.8858061261289304
+      "actual_log_ratio": 0.8858061261289304,
+      "model_predicted_log_ratio": 0.12903179136838566
     },
     {
       "split": "test_unseen",
@@ -2702,7 +2836,8 @@
       ],
       "usual_result": 30637.5,
       "actual_result": 39082,
-      "actual_log_ratio": 0.2434302017768122
+      "actual_log_ratio": 0.2434302017768122,
+      "model_predicted_log_ratio": -0.14352614274663292
     },
     {
       "split": "test_unseen",
@@ -2722,7 +2857,8 @@
       ],
       "usual_result": 1418.0,
       "actual_result": 4017,
-      "actual_log_ratio": 1.040831868214837
+      "actual_log_ratio": 1.040831868214837,
+      "model_predicted_log_ratio": -0.0676424658680262
     },
     {
       "split": "test_unseen",
@@ -2742,7 +2878,8 @@
       ],
       "usual_result": 139.0,
       "actual_result": 15,
-      "actual_log_ratio": -2.169053700369523
+      "actual_log_ratio": -2.169053700369523,
+      "model_predicted_log_ratio": -0.07419525233322743
     },
     {
       "split": "test_unseen",
@@ -2762,7 +2899,8 @@
       ],
       "usual_result": 36248.5,
       "actual_result": 91464,
-      "actual_log_ratio": 0.9255307973411518
+      "actual_log_ratio": 0.9255307973411518,
+      "model_predicted_log_ratio": -0.007049423610124049
     },
     {
       "split": "test_unseen",
@@ -2782,7 +2920,8 @@
       ],
       "usual_result": 1126.5,
       "actual_result": 289,
-      "actual_log_ratio": -1.3578771483963137
+      "actual_log_ratio": -1.3578771483963137,
+      "model_predicted_log_ratio": -0.43166851536424977
     },
     {
       "split": "test_unseen",
@@ -2802,7 +2941,8 @@
       ],
       "usual_result": 137.5,
       "actual_result": 141,
-      "actual_log_ratio": 0.024956731973867458
+      "actual_log_ratio": 0.024956731973867458,
+      "model_predicted_log_ratio": 0.0712031633592087
     },
     {
       "split": "test_unseen",
@@ -2822,7 +2962,8 @@
       ],
       "usual_result": 16665.5,
       "actual_result": 33470,
-      "actual_log_ratio": 0.6972786755691164
+      "actual_log_ratio": 0.6972786755691164,
+      "model_predicted_log_ratio": -0.31804111819909275
     },
     {
       "split": "test_unseen",
@@ -2842,7 +2983,8 @@
       ],
       "usual_result": 2441.0,
       "actual_result": 1119,
-      "actual_log_ratio": -0.7794886903815097
+      "actual_log_ratio": -0.7794886903815097,
+      "model_predicted_log_ratio": -0.0665755341624887
     },
     {
       "split": "test_unseen",
@@ -2862,7 +3004,8 @@
       ],
       "usual_result": 2674.5,
       "actual_result": 3045,
-      "actual_log_ratio": 0.12969297570374774
+      "actual_log_ratio": 0.12969297570374774,
+      "model_predicted_log_ratio": 0.05971728462125084
     },
     {
       "split": "test_unseen",
@@ -2882,7 +3025,8 @@
       ],
       "usual_result": 3736.5,
       "actual_result": 1044,
-      "actual_log_ratio": -1.2744000533000306
+      "actual_log_ratio": -1.2744000533000306,
+      "model_predicted_log_ratio": -0.1501403466824865
     },
     {
       "split": "test_unseen",
@@ -2902,7 +3046,8 @@
       ],
       "usual_result": 139.0,
       "actual_result": 927,
-      "actual_log_ratio": 1.8913893101768964
+      "actual_log_ratio": 1.8913893101768964,
+      "model_predicted_log_ratio": -0.08120791738481842
     },
     {
       "split": "test_unseen",
@@ -2922,7 +3067,8 @@
       ],
       "usual_result": 4277.0,
       "actual_result": 3000,
-      "actual_log_ratio": -0.3545400442019838
+      "actual_log_ratio": -0.3545400442019838,
+      "model_predicted_log_ratio": 0.029430234916755713
     },
     {
       "split": "test_unseen",
@@ -2942,7 +3088,8 @@
       ],
       "usual_result": 1260.5,
       "actual_result": 723,
-      "actual_log_ratio": -0.555265375695396
+      "actual_log_ratio": -0.555265375695396,
+      "model_predicted_log_ratio": -0.07912029260316095
     },
     {
       "split": "test_unseen",
@@ -2962,7 +3109,8 @@
       ],
       "usual_result": 3053.0,
       "actual_result": 2954,
-      "actual_log_ratio": -0.032953555938379224
+      "actual_log_ratio": -0.032953555938379224,
+      "model_predicted_log_ratio": -0.2907203081114466
     },
     {
       "split": "test_unseen",
@@ -2982,7 +3130,8 @@
       ],
       "usual_result": 3053.0,
       "actual_result": 879,
-      "actual_log_ratio": -1.2442855783063256
+      "actual_log_ratio": -1.2442855783063256,
+      "model_predicted_log_ratio": -0.24761621018471602
     },
     {
       "split": "test_unseen",
@@ -3002,7 +3151,8 @@
       ],
       "usual_result": 16580.0,
       "actual_result": 29805,
-      "actual_log_ratio": 0.5864522540073654
+      "actual_log_ratio": 0.5864522540073654,
+      "model_predicted_log_ratio": -0.3126504742566502
     },
     {
       "split": "test_unseen",
@@ -3022,7 +3172,8 @@
       ],
       "usual_result": 4119.0,
       "actual_result": 3963,
-      "actual_log_ratio": -0.038599546893693513
+      "actual_log_ratio": -0.038599546893693513,
+      "model_predicted_log_ratio": 0.08557975775567485
     },
     {
       "split": "test_unseen",
@@ -3042,7 +3193,8 @@
       ],
       "usual_result": 2127.0,
       "actual_result": 1956,
-      "actual_log_ratio": -0.08376988306545882
+      "actual_log_ratio": -0.08376988306545882,
+      "model_predicted_log_ratio": 0.04193754747234281
     },
     {
       "split": "test_unseen",
@@ -3062,7 +3214,8 @@
       ],
       "usual_result": 8423.5,
       "actual_result": 4671,
-      "actual_log_ratio": -0.5895568817703769
+      "actual_log_ratio": -0.5895568817703769,
+      "model_predicted_log_ratio": -0.04624324191435629
     },
     {
       "split": "test_unseen",
@@ -3082,7 +3235,8 @@
       ],
       "usual_result": 139.0,
       "actual_result": 998,
-      "actual_log_ratio": 1.9651123560392494
+      "actual_log_ratio": 1.9651123560392494,
+      "model_predicted_log_ratio": -0.022597552840136925
     },
     {
       "split": "test_unseen",
@@ -3102,7 +3256,8 @@
       ],
       "usual_result": 677.0,
       "actual_result": 5559,
-      "actual_log_ratio": 2.1042060993042324
+      "actual_log_ratio": 2.1042060993042324,
+      "model_predicted_log_ratio": -0.16521194630562105
     },
     {
       "split": "test_unseen",
@@ -3122,7 +3277,8 @@
       ],
       "usual_result": 11599.5,
       "actual_result": 9190,
-      "actual_log_ratio": -0.23282345625569545
+      "actual_log_ratio": -0.23282345625569545,
+      "model_predicted_log_ratio": -0.3274930763378878
     },
     {
       "split": "test_unseen",
@@ -3142,7 +3298,8 @@
       ],
       "usual_result": 10576.0,
       "actual_result": 11708,
-      "actual_log_ratio": 0.10167594452067169
+      "actual_log_ratio": 0.10167594452067169,
+      "model_predicted_log_ratio": -0.3124600865978035
     },
     {
       "split": "test_unseen",
@@ -3162,7 +3319,8 @@
       ],
       "usual_result": 33670.5,
       "actual_result": 8124,
-      "actual_log_ratio": -1.4217060540094082
+      "actual_log_ratio": -1.4217060540094082,
+      "model_predicted_log_ratio": -0.5664140723324624
     },
     {
       "split": "test_unseen",
@@ -3182,7 +3340,8 @@
       ],
       "usual_result": 34505.5,
       "actual_result": 53465,
-      "actual_log_ratio": 0.4378982257703656
+      "actual_log_ratio": 0.4378982257703656,
+      "model_predicted_log_ratio": -0.007780946743015335
     },
     {
       "split": "test_unseen",
@@ -3202,7 +3361,8 @@
       ],
       "usual_result": 35050.0,
       "actual_result": 11331,
-      "actual_log_ratio": -1.1291735617758079
+      "actual_log_ratio": -1.1291735617758079,
+      "model_predicted_log_ratio": -0.31386394520941285
     },
     {
       "split": "test_unseen",
@@ -3222,7 +3382,8 @@
       ],
       "usual_result": 15596.5,
       "actual_result": 7307,
-      "actual_log_ratio": -0.7581410064870441
+      "actual_log_ratio": -0.7581410064870441,
+      "model_predicted_log_ratio": -0.5146382219516744
     },
     {
       "split": "test_unseen",
@@ -3242,7 +3403,8 @@
       ],
       "usual_result": 1260.5,
       "actual_result": 1451,
-      "actual_log_ratio": 0.14064042730362902
+      "actual_log_ratio": 0.14064042730362902,
+      "model_predicted_log_ratio": -0.0759587323468477
     },
     {
       "split": "test_unseen",
@@ -3262,7 +3424,8 @@
       ],
       "usual_result": 9109.5,
       "actual_result": 4428,
-      "actual_log_ratio": -0.7212537695667351
+      "actual_log_ratio": -0.7212537695667351,
+      "model_predicted_log_ratio": -0.17549511283895008
     },
     {
       "split": "test_unseen",
@@ -3282,7 +3445,8 @@
       ],
       "usual_result": 27664.0,
       "actual_result": 45715,
-      "actual_log_ratio": 0.5022802696852784
+      "actual_log_ratio": 0.5022802696852784,
+      "model_predicted_log_ratio": 0.0688719863007129
     },
     {
       "split": "test_unseen",
@@ -3302,7 +3466,8 @@
       ],
       "usual_result": 3723.5,
       "actual_result": 3434,
-      "actual_log_ratio": -0.08091568895988133
+      "actual_log_ratio": -0.08091568895988133,
+      "model_predicted_log_ratio": -0.14513218641763276
     },
     {
       "split": "test_unseen",
@@ -3322,7 +3487,8 @@
       ],
       "usual_result": 1481.0,
       "actual_result": 1474,
-      "actual_log_ratio": -0.004734537082111986
+      "actual_log_ratio": -0.004734537082111986,
+      "model_predicted_log_ratio": 0.03346975114218978
     },
     {
       "split": "test_unseen",
@@ -3342,7 +3508,8 @@
       ],
       "usual_result": 11055.0,
       "actual_result": 10075,
-      "actual_log_ratio": -0.09281690853495038
+      "actual_log_ratio": -0.09281690853495038,
+      "model_predicted_log_ratio": -0.2641923791130636
     },
     {
       "split": "test_unseen",
@@ -3362,7 +3529,8 @@
       ],
       "usual_result": 436.0,
       "actual_result": 980,
-      "actual_log_ratio": 0.808639264469773
+      "actual_log_ratio": 0.808639264469773,
+      "model_predicted_log_ratio": 0.43840553338493016
     },
     {
       "split": "test_unseen",
@@ -3382,7 +3550,8 @@
       ],
       "usual_result": 1868.0,
       "actual_result": 1919,
-      "actual_log_ratio": 0.026921657566264308
+      "actual_log_ratio": 0.026921657566264308,
+      "model_predicted_log_ratio": 0.11784844310130534
     },
     {
       "split": "test_unseen",
@@ -3402,7 +3571,8 @@
       ],
       "usual_result": 1246.0,
       "actual_result": 851,
-      "actual_log_ratio": -0.38090941885072066
+      "actual_log_ratio": -0.38090941885072066,
+      "model_predicted_log_ratio": 0.24679449340279808
     },
     {
       "split": "test_unseen",
@@ -3422,7 +3592,8 @@
       ],
       "usual_result": 5221.0,
       "actual_result": 8010,
-      "actual_log_ratio": 0.42793512695604263
+      "actual_log_ratio": 0.42793512695604263,
+      "model_predicted_log_ratio": -0.2183755828643813
     },
     {
       "split": "test_unseen",
@@ -3442,7 +3613,8 @@
       ],
       "usual_result": 549.5,
       "actual_result": 443,
-      "actual_log_ratio": -0.21500239373050986
+      "actual_log_ratio": -0.21500239373050986,
+      "model_predicted_log_ratio": 0.2490827151523347
     },
     {
       "split": "test_unseen",
@@ -3462,7 +3634,8 @@
       ],
       "usual_result": 121.5,
       "actual_result": 59,
-      "actual_log_ratio": -0.713766467762681
+      "actual_log_ratio": -0.713766467762681,
+      "model_predicted_log_ratio": -0.30919853466821323
     },
     {
       "split": "test_unseen",
@@ -3482,7 +3655,8 @@
       ],
       "usual_result": 62982.5,
       "actual_result": 38102,
-      "actual_log_ratio": -0.5025797681362941
+      "actual_log_ratio": -0.5025797681362941,
+      "model_predicted_log_ratio": -0.37868146212853193
     },
     {
       "split": "test_unseen",
@@ -3502,7 +3676,8 @@
       ],
       "usual_result": 26600.5,
       "actual_result": 45261,
-      "actual_log_ratio": 0.531500223183369
+      "actual_log_ratio": 0.531500223183369,
+      "model_predicted_log_ratio": 0.6127670598146855
     },
     {
       "split": "test_unseen",
@@ -3522,7 +3697,8 @@
       ],
       "usual_result": 2853.5,
       "actual_result": 7598,
-      "actual_log_ratio": 0.979119963265471
+      "actual_log_ratio": 0.979119963265471,
+      "model_predicted_log_ratio": -0.12982812036415897
     },
     {
       "split": "test_unseen",
@@ -3542,7 +3718,8 @@
       ],
       "usual_result": 1175.0,
       "actual_result": 1468,
-      "actual_log_ratio": 0.22246304771530506
+      "actual_log_ratio": 0.22246304771530506,
+      "model_predicted_log_ratio": -0.005426549190953318
     },
     {
       "split": "test_unseen",
@@ -3562,7 +3739,8 @@
       ],
       "usual_result": 137.5,
       "actual_result": 10,
-      "actual_log_ratio": -2.5329750528290225
+      "actual_log_ratio": -2.5329750528290225,
+      "model_predicted_log_ratio": -0.11637511288654975
     },
     {
       "split": "test_unseen",
@@ -3582,7 +3760,8 @@
       ],
       "usual_result": 8729.0,
       "actual_result": 10104,
-      "actual_log_ratio": 0.1462649810040736
+      "actual_log_ratio": 0.1462649810040736,
+      "model_predicted_log_ratio": 0.4401398006029665
     },
     {
       "split": "test_unseen",
@@ -3602,7 +3781,8 @@
       ],
       "usual_result": 436.0,
       "actual_result": 411,
-      "actual_log_ratio": -0.0589098457460638
+      "actual_log_ratio": -0.0589098457460638,
+      "model_predicted_log_ratio": 0.38839258056272874
     },
     {
       "split": "test_unseen",
@@ -3622,7 +3802,8 @@
       ],
       "usual_result": 7160.5,
       "actual_result": 5910,
-      "actual_log_ratio": -0.19190443439555036
+      "actual_log_ratio": -0.19190443439555036,
+      "model_predicted_log_ratio": -0.017860685781072295
     },
     {
       "split": "test_unseen",
@@ -3642,7 +3823,8 @@
       ],
       "usual_result": 103162.5,
       "actual_result": 89721,
-      "actual_log_ratio": -0.1395991073392902
+      "actual_log_ratio": -0.1395991073392902,
+      "model_predicted_log_ratio": -0.5354267460005852
     },
     {
       "split": "test_unseen",
@@ -3662,7 +3844,8 @@
       ],
       "usual_result": 4403.0,
       "actual_result": 2861,
-      "actual_log_ratio": -0.43099253772617435
+      "actual_log_ratio": -0.43099253772617435,
+      "model_predicted_log_ratio": -0.058207748178070194
     },
     {
       "split": "test_unseen",
@@ -3682,7 +3865,8 @@
       ],
       "usual_result": 2024.0,
       "actual_result": 2916,
-      "actual_log_ratio": 0.36498599032708195
+      "actual_log_ratio": 0.36498599032708195,
+      "model_predicted_log_ratio": 0.12456150503598129
     },
     {
       "split": "test_unseen",
@@ -3702,7 +3886,8 @@
       ],
       "usual_result": 882.5,
       "actual_result": 473,
-      "actual_log_ratio": -0.6226839700646747
+      "actual_log_ratio": -0.6226839700646747,
+      "model_predicted_log_ratio": -0.020753857835363494
     },
     {
       "split": "test_unseen",
@@ -3722,7 +3907,8 @@
       ],
       "usual_result": 7417.0,
       "actual_result": 10964,
-      "actual_log_ratio": 0.3907989028024524
+      "actual_log_ratio": 0.3907989028024524,
+      "model_predicted_log_ratio": -0.04522328944891939
     },
     {
       "split": "test_unseen",
@@ -3742,7 +3928,8 @@
       ],
       "usual_result": 1175.0,
       "actual_result": 261,
-      "actual_log_ratio": -1.5015296246974754
+      "actual_log_ratio": -1.5015296246974754,
+      "model_predicted_log_ratio": -0.014240481696247614
     },
     {
       "split": "test_unseen",
@@ -3762,7 +3949,8 @@
       ],
       "usual_result": 4277.0,
       "actual_result": 3014,
-      "actual_log_ratio": -0.34988578048106506
+      "actual_log_ratio": -0.34988578048106506,
+      "model_predicted_log_ratio": 0.01644466152856757
     },
     {
       "split": "test_unseen",
@@ -3782,7 +3970,8 @@
       ],
       "usual_result": 32665.5,
       "actual_result": 23132,
-      "actual_log_ratio": -0.34508991842969716
+      "actual_log_ratio": -0.34508991842969716,
+      "model_predicted_log_ratio": 0.34738196756216777
     },
     {
       "split": "test_unseen",
@@ -3802,7 +3991,8 @@
       ],
       "usual_result": 2463.0,
       "actual_result": 2159,
-      "actual_log_ratio": -0.1316778239751997
+      "actual_log_ratio": -0.1316778239751997,
+      "model_predicted_log_ratio": 0.20145014213028548
     },
     {
       "split": "test_unseen",
@@ -3822,7 +4012,8 @@
       ],
       "usual_result": 22365.5,
       "actual_result": 41485,
-      "actual_log_ratio": 0.6177917172070189
+      "actual_log_ratio": 0.6177917172070189,
+      "model_predicted_log_ratio": 0.1087940554079195
     },
     {
       "split": "test_unseen",
@@ -3842,7 +4033,8 @@
       ],
       "usual_result": 20438.0,
       "actual_result": 57678,
-      "actual_log_ratio": 1.0374483153348646
+      "actual_log_ratio": 1.0374483153348646,
+      "model_predicted_log_ratio": -0.05608220035914704
     },
     {
       "split": "test_unseen",
@@ -3862,7 +4054,8 @@
       ],
       "usual_result": 3827.5,
       "actual_result": 1731,
-      "actual_log_ratio": -0.7931962714307976
+      "actual_log_ratio": -0.7931962714307976,
+      "model_predicted_log_ratio": -0.030744732043798587
     },
     {
       "split": "test_unseen",
@@ -3882,7 +4075,8 @@
       ],
       "usual_result": 520.5,
       "actual_result": 423,
-      "actual_log_ratio": -0.20697581920886943
+      "actual_log_ratio": -0.20697581920886943,
+      "model_predicted_log_ratio": 0.47900877884117926
     },
     {
       "split": "test_unseen",
@@ -3902,7 +4096,8 @@
       ],
       "usual_result": 26644.0,
       "actual_result": 22607,
-      "actual_log_ratio": -0.1642976898065739
+      "actual_log_ratio": -0.1642976898065739,
+      "model_predicted_log_ratio": 0.26824813224761634
     },
     {
       "split": "test_unseen",
@@ -3922,7 +4117,8 @@
       ],
       "usual_result": 66.0,
       "actual_result": 47,
-      "actual_log_ratio": -0.3334916084830752
+      "actual_log_ratio": -0.3334916084830752,
+      "model_predicted_log_ratio": 0.27071976026053024
     },
     {
       "split": "test_unseen",
@@ -3942,7 +4138,8 @@
       ],
       "usual_result": 137.5,
       "actual_result": 82,
-      "actual_log_ratio": -0.5120297178307953
+      "actual_log_ratio": -0.5120297178307953,
+      "model_predicted_log_ratio": 0.02612696672022896
     },
     {
       "split": "test_unseen",
@@ -3962,7 +4159,8 @@
       ],
       "usual_result": 20.0,
       "actual_result": 56,
-      "actual_log_ratio": 0.9985288301111273
+      "actual_log_ratio": 0.9985288301111273,
+      "model_predicted_log_ratio": 0.14866660833881135
     },
     {
       "split": "test_unseen",
@@ -3982,7 +4180,8 @@
       ],
       "usual_result": 18920.0,
       "actual_result": 10625,
-      "actual_log_ratio": -0.5769685883208723
+      "actual_log_ratio": -0.5769685883208723,
+      "model_predicted_log_ratio": -0.41811906868753257
     },
     {
       "split": "test_unseen",
@@ -4002,7 +4201,8 @@
       ],
       "usual_result": 904.5,
       "actual_result": 950,
-      "actual_log_ratio": 0.04902678522192222
+      "actual_log_ratio": 0.04902678522192222,
+      "model_predicted_log_ratio": -0.09135345131746345
     }
   ]
 }

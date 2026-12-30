@@ -1,36 +1,39 @@
 """Planner Agent: Combines three agents' outputs, allocates budget, settles disagreements.
 
-Uses LLM for reasoning, explanation, and handling follow-up questions.
-Every number must come from trained models/data, not LLM hallucination.
+Uses a risk-adjusted constrained portfolio solver honoring all Problem Statement p. 7 rules:
+- Back at least 4 creators
+- At most 2 creators with 1,000,000+ followers (configurable via live edits)
+- At most 3 posts per creator (configurable via live edits)
+- Spend at most 35% of the budget on any creator (configurable via live edits)
+
+Every number comes from trained models, the rate card, or historical data.
+The LLM layer only reads briefs, summarizes settled disagreements, and handles follow-ups.
 """
-import logging
 import json
+import logging
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta
-from typing import List, Dict, Any, Optional, Tuple
-from dataclasses import dataclass, asdict
 from enum import Enum
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
-from sqlalchemy import func, and_
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from src.data.schema import (
-    Creator, Post, CampaignBrief, SpendingPlan, PlanAllocation, ModelMetrics
-)
-from src.agents.trend_scout import TrendScout, TopicForecast
-from src.agents.influencer_intel import InfluencerIntel, PredictionResult
-from src.agents.campaign_auditor import CampaignAuditor, AnomalyFlag
+from src.agents.campaign_auditor import CampaignAuditor
+from src.agents.influencer_intel import InfluencerIntel
+from src.agents.trend_scout import TopicForecast, TrendScout
+from src.data.schema import CampaignBrief, Creator, Post
 
 logger = logging.getLogger(__name__)
 
-
-# Rate card from problem statement
+# Official rate card from Problem Statement p. 7
 RATE_CARD = [
     (0, 9999, 5000),
     (10000, 49999, 12000),
     (50000, 249999, 40000),
     (250000, 999999, 120000),
-    (1000000, float('inf'), 300000),
+    (1000000, float("inf"), 300000),
 ]
 
 
@@ -42,7 +45,6 @@ def get_price_per_post(followers: int) -> int:
 
 
 class AgentSignal(Enum):
-    """Signal from each agent about a creator."""
     STRONG_BUY = "strong_buy"
     BUY = "buy"
     NEUTRAL = "neutral"
@@ -60,32 +62,31 @@ class CreatorAssessment:
     price_per_post: int
     category: str
 
-    # Trend Scout signal
-    trend_score: float  # 0-1, topic growth alignment
+    # Trend Scout
+    trend_score: float
     trend_topics: List[str]
 
-    # Influencer Intel prediction
+    # Influencer Intel
     predicted_views: float
     predicted_low: float
     predicted_high: float
     usual_views: float
     intel_confidence: float
 
-    # Campaign Auditor signal
+    # Campaign Auditor
     anomaly_score: float
     anomaly_type: Optional[str]
     auditor_flagged: bool
 
-    # Combined
+    # Combined risk-adjusted utility
+    risk_adjusted_views: float
+    roi_per_rupee: float
     composite_score: float
     signal: AgentSignal
-    max_posts_allowed: int = 3
-    max_budget_share: float = 0.35
 
 
 @dataclass
 class AllocationDecision:
-    """Final allocation for a creator."""
     creator_id: int
     num_posts: int
     amount: int
@@ -98,7 +99,6 @@ class AllocationDecision:
 
 @dataclass
 class PlanOutput:
-    """Complete spending plan output."""
     allocations: List[AllocationDecision]
     total_allocated: int
     budget: int
@@ -106,12 +106,23 @@ class PlanOutput:
     reasoning: str
     agent_contributions: Dict[str, Any]
     what_would_change: List[str]
+    disagreements: List[Dict[str, Any]] = field(default_factory=list)
+    constraints: Dict[str, Any] = field(default_factory=dict)
     llm_cost_usd: float = 0.0
     llm_model: str = "template-fallback"
 
 
+DEFAULT_CONSTRAINTS = {
+    "min_creators": 4,
+    "max_mega": 2,
+    "max_posts_per_creator": 3,
+    "max_budget_share": 0.35,
+    "exclude_usernames": [],
+}
+
+
 class Planner:
-    """Planner Agent: Orchestrates three agents and produces spending plan."""
+    """Planner Agent: Orchestrates Trend Scout, Influencer Intel, and Campaign Auditor."""
 
     def __init__(
         self,
@@ -119,7 +130,7 @@ class Planner:
         trend_scout: TrendScout,
         influencer_intel: InfluencerIntel,
         campaign_auditor: CampaignAuditor,
-        llm_client=None,  # Will be injected for LLM reasoning
+        llm_client=None,
     ):
         self.session = session
         self.trend_scout = trend_scout
@@ -127,33 +138,42 @@ class Planner:
         self.campaign_auditor = campaign_auditor
         self.llm_client = llm_client
 
+    def _merge_constraints(self, custom: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+        c = dict(DEFAULT_CONSTRAINTS)
+        c["exclude_usernames"] = list(DEFAULT_CONSTRAINTS["exclude_usernames"])
+        if custom:
+            for k in ("min_creators", "max_mega", "max_posts_per_creator", "max_budget_share"):
+                if k in custom and custom[k] is not None:
+                    c[k] = custom[k]
+            if "exclude_usernames" in custom and custom["exclude_usernames"]:
+                c["exclude_usernames"] = [str(u).lower().lstrip("@") for u in custom["exclude_usernames"]]
+        return c
+
     def get_eligible_creators(self, brief: CampaignBrief, as_of_date: datetime) -> List[Creator]:
         """Get creators matching brief with 3+ posts in previous 28 days."""
         brief_topics = json.loads(brief.topics) if brief.topics else []
         avoid_topics = json.loads(brief.avoid_topics) if brief.avoid_topics else []
-
         cutoff = as_of_date - timedelta(days=28)
 
-        # Base query: creators with 3+ recent posts
-        creators = self.session.query(Creator).join(Post).filter(
-            Post.posted_at >= cutoff,
-            Post.posted_at < as_of_date,
-        ).group_by(Creator.id).having(
-            func.count(Post.id) >= 3
-        ).all()
+        creators = (
+            self.session.query(Creator)
+            .join(Post)
+            .filter(Post.posted_at >= cutoff, Post.posted_at < as_of_date)
+            .group_by(Creator.id)
+            .having(func.count(Post.id) >= 3)
+            .all()
+        )
 
         brief_set = {t.lower() for t in brief_topics}
         avoid_set = {a.lower() for a in avoid_topics}
 
-        # Match brief by category OR recent post hashtags, and exclude avoid topics
         filtered = []
         for c in creators:
-            recent_posts = self.session.query(Post).filter(
-                Post.creator_id == c.id,
-                Post.posted_at >= cutoff,
-                Post.posted_at < as_of_date
-            ).all()
-
+            recent_posts = (
+                self.session.query(Post)
+                .filter(Post.creator_id == c.id, Post.posted_at >= cutoff, Post.posted_at < as_of_date)
+                .all()
+            )
             has_avoid = False
             matches_brief = (not brief_set) or ((c.category or "").lower() in brief_set)
             for p in recent_posts:
@@ -166,10 +186,8 @@ class Planner:
                     break
                 if not matches_brief and any(t in brief_set for t in tags):
                     matches_brief = True
-
             if not has_avoid and matches_brief:
                 filtered.append(c)
-
         return filtered
 
     def assess_creators(
@@ -177,300 +195,377 @@ class Planner:
         creators: List[Creator],
         brief: CampaignBrief,
         as_of_date: datetime,
-        trend_forecasts: List[TopicForecast]
+        trend_forecasts: List[TopicForecast],
     ) -> List[CreatorAssessment]:
-        """Run all three agents on eligible creators."""
         brief_topics = json.loads(brief.topics) if brief.topics else []
-        trend_topics_set = set(f.topic for f in trend_forecasts[:20])  # Top 20 trending
-
+        trend_topics_set = {f.topic for f in trend_forecasts[:20]}
         creator_ids = [c.id for c in creators]
 
-        # Run Influencer Intel predictions
         intel_preds = self.influencer_intel.predict_batch(creator_ids, as_of_date, brief_topics)
         intel_map = {p.creator_id: p for p in intel_preds}
 
-        # Run Campaign Auditor
         auditor_results = self.campaign_auditor.run(creator_ids, as_of_date, top_k=len(creator_ids))
         auditor_map = {r.creator_id: r for r in auditor_results}
 
-        assessments = []
+        assessments: List[CreatorAssessment] = []
         for creator in creators:
             intel = intel_map.get(creator.id)
             audit = auditor_map.get(creator.id)
+            price = get_price_per_post(creator.follower_count)
 
-            # Trend score: how many of creator's recent topics are trending
-            recent_posts = self.session.query(Post).filter(
-                Post.creator_id == creator.id,
-                Post.posted_at >= as_of_date - timedelta(days=28),
-                Post.posted_at < as_of_date
-            ).all()
-
+            recent_posts = (
+                self.session.query(Post)
+                .filter(
+                    Post.creator_id == creator.id,
+                    Post.posted_at >= as_of_date - timedelta(days=28),
+                    Post.posted_at < as_of_date,
+                )
+                .all()
+            )
             creator_topics = set()
             for p in recent_posts:
                 try:
-                    tags = json.loads(p.hashtags) if p.hashtags else []
-                    creator_topics.update(t.lower() for t in tags)
-                except:
+                    creator_topics.update(str(t).lower() for t in (json.loads(p.hashtags) if p.hashtags else []))
+                except Exception:
                     pass
 
-            trend_overlap = len(creator_topics & trend_topics_set)
-            trend_score = min(1.0, trend_overlap / max(1, len(trend_topics_set)) * 3)  # Boost
+            overlap = sorted(creator_topics & trend_topics_set)
+            trend_score = min(1.0, len(overlap) / max(1, len(trend_topics_set)) * 4.0)
+            trend_mult = 1.0 + 0.12 * min(3, len(overlap))
 
-            # Influencer Intel data
-            pred_views = intel.predicted_views if intel else creator.follower_count * 0.1
-            pred_low = intel.lower_80 if intel else pred_views * 0.5
-            pred_high = intel.upper_80 if intel else pred_views * 1.5
-            usual = intel.usual_views if intel else creator.follower_count * 0.1
-            intel_conf = intel.coverage_estimate if intel else 0.5
+            if intel:
+                pred_views = intel.predicted_views
+                pred_low = intel.lower_80
+                pred_high = intel.upper_80
+                usual = intel.usual_views
+                intel_conf = intel.coverage_estimate
+            else:
+                prior_posts = (
+                    self.session.query(Post.result_metric)
+                    .filter(Post.creator_id == creator.id, Post.posted_at <= as_of_date - timedelta(days=7))
+                    .order_by(Post.posted_at.desc())
+                    .limit(10)
+                    .all()
+                )
+                usual = float(np.median([r[0] for r in prior_posts])) if prior_posts else 1000.0
+                pred_views = usual
+                pred_low = usual * 0.5
+                pred_high = usual * 1.5
+                intel_conf = 0.0
 
-            # Campaign Auditor data
             anomaly_score = audit.anomaly_score if audit else 0.0
             anomaly_type = audit.anomaly_type if audit else None
             flagged = audit.flagged if audit else False
 
-            # Campaign Auditor penalty: only penalize high-confidence anomalies (> 0.75)
-            # so organic YouTube hiatuses are not falsely pruned
-            effective_anomaly = anomaly_score if anomaly_score > 0.75 else 0.0
-            performance_score = min(1.0, pred_views / max(1, usual) / 3) if usual > 0 else 0
-            composite = (
-                0.4 * performance_score +
-                0.3 * trend_score +
-                0.3 * (1 - effective_anomaly)
-            )
+            # Uncertainty-aware expected value: blends median prediction with conformal 10th-percentile floor
+            risk_adj_views = 0.65 * pred_views + 0.35 * pred_low
+            # Trust multiplier: soft discount for moderate risk, strong penalty for high-confidence anomaly
+            if anomaly_score > 0.80:
+                trust_mult = 0.05
+            elif anomaly_score > 0.65:
+                trust_mult = 0.45
+            else:
+                trust_mult = 1.0
 
-            # Determine signal
-            if anomaly_score > 0.85:
+            roi_per_rupee = (risk_adj_views * trend_mult * trust_mult) / max(1, price)
+            perf_ratio = min(1.0, (pred_views / max(1.0, usual)) / 2.0) if usual > 0 else 0.5
+            composite = 0.45 * perf_ratio + 0.25 * trend_score + 0.30 * (1.0 - min(1.0, anomaly_score))
+
+            if anomaly_score > 0.80:
                 signal = AgentSignal.STRONG_AVOID
-            elif anomaly_score > 0.75:
+            elif anomaly_score > 0.65:
                 signal = AgentSignal.AVOID
-            elif composite > 0.7:
+            elif trend_score >= 0.4 and pred_views >= usual:
                 signal = AgentSignal.STRONG_BUY
-            elif composite > 0.5:
+            elif pred_views >= usual * 0.90:
                 signal = AgentSignal.BUY
-            elif composite > 0.3:
+            elif composite >= 0.35:
                 signal = AgentSignal.NEUTRAL
             else:
                 signal = AgentSignal.AVOID
 
-            assessment = CreatorAssessment(
+            assessments.append(CreatorAssessment(
                 creator_id=creator.id,
                 username=creator.username,
                 follower_count=creator.follower_count,
-                price_band=creator.price_band,
-                price_per_post=get_price_per_post(creator.follower_count),
-                category=creator.category,
-                trend_score=trend_score,
-                trend_topics=list(creator_topics & trend_topics_set),
-                predicted_views=pred_views,
-                predicted_low=pred_low,
-                predicted_high=pred_high,
-                usual_views=usual,
-                intel_confidence=intel_conf,
-                anomaly_score=anomaly_score,
+                price_band=creator.price_band or 0,
+                price_per_post=price,
+                category=creator.category or "unknown",
+                trend_score=float(trend_score),
+                trend_topics=overlap,
+                predicted_views=float(pred_views),
+                predicted_low=float(pred_low),
+                predicted_high=float(pred_high),
+                usual_views=float(usual),
+                intel_confidence=float(intel_conf),
+                anomaly_score=float(anomaly_score),
                 anomaly_type=anomaly_type,
-                auditor_flagged=flagged,
-                composite_score=composite,
+                auditor_flagged=bool(flagged),
+                risk_adjusted_views=float(risk_adj_views),
+                roi_per_rupee=float(roi_per_rupee),
+                composite_score=float(composite),
                 signal=signal,
-            )
-            assessments.append(assessment)
+            ))
 
-        # Sort by composite score descending
-        assessments.sort(key=lambda x: x.composite_score, reverse=True)
+        # Rank by risk-adjusted expected views per rupee (handles uncertainty & rate card together!)
+        assessments.sort(key=lambda x: x.roi_per_rupee, reverse=True)
         return assessments
 
     def allocate_budget(
         self,
         assessments: List[CreatorAssessment],
         budget: int,
-        brief: CampaignBrief
+        brief: CampaignBrief,
+        constraints: Optional[Dict[str, Any]] = None,
     ) -> Tuple[List[AllocationDecision], List[Dict[str, Any]]]:
-        """Allocate budget across creators following all constraints.
+        """Multi-pass risk-adjusted constrained allocator honoring all hard limits."""
+        c = self._merge_constraints(constraints)
+        min_creators = int(c["min_creators"])
+        max_mega = int(c["max_mega"])
+        max_posts = int(c["max_posts_per_creator"])
+        max_creator_budget = int(budget * float(c["max_budget_share"]))
+        excluded = set(c["exclude_usernames"])
 
-        Constraints:
-        - Back at least 4 creators
-        - Max 2 creators with 1M+ followers
-        - Max 3 posts per creator
-        - Max 35% of budget on any creator
-        """
-        allocations = []
-        rejected = []
-        remaining_budget = budget
-        mega_count = 0  # Creators with 1M+ followers
-        used_creators = 0
+        picks: Dict[int, int] = {}
+        assess_map = {a.creator_id: a for a in assessments}
+        rejected: List[Dict[str, Any]] = []
+        remaining = budget
+        mega_count = 0
 
-        for i, assess in enumerate(assessments):
-            # Check constraints
-            is_mega = assess.follower_count >= 1_000_000
-            if is_mega and mega_count >= 2:
+        # Pass 1: 1 post from top eligible creators by risk-adjusted views/rupee
+        for a in assessments:
+            if a.username.lower() in excluded:
                 rejected.append({
-                    "creator_id": assess.creator_id,
-                    "username": assess.username,
-                    "reason": "Max 2 mega-influencers (1M+ followers) allowed"
+                    "creator_id": a.creator_id,
+                    "username": a.username,
+                    "follower_count": a.follower_count,
+                    "predicted_views": int(a.predicted_views),
+                    "price_per_post": a.price_per_post,
+                    "anomaly_score": round(a.anomaly_score, 3),
+                    "reason": "Excluded by brand manager constraint",
+                })
+                continue
+            if a.signal == AgentSignal.STRONG_AVOID:
+                rejected.append({
+                    "creator_id": a.creator_id,
+                    "username": a.username,
+                    "follower_count": a.follower_count,
+                    "predicted_views": int(a.predicted_views),
+                    "price_per_post": a.price_per_post,
+                    "anomaly_score": round(a.anomaly_score, 3),
+                    "reason": f"Campaign Auditor strong flag ({a.anomaly_type}, score {a.anomaly_score:.2f})",
+                })
+                continue
+            is_mega = a.follower_count >= 1_000_000
+            if is_mega and mega_count >= max_mega:
+                rejected.append({
+                    "creator_id": a.creator_id,
+                    "username": a.username,
+                    "follower_count": a.follower_count,
+                    "predicted_views": int(a.predicted_views),
+                    "price_per_post": a.price_per_post,
+                    "anomaly_score": round(a.anomaly_score, 3),
+                    "reason": f"Limit reached: max {max_mega} mega-creator(s) (≥1M followers)",
+                })
+                continue
+            if a.price_per_post > min(remaining, max_creator_budget):
+                rejected.append({
+                    "creator_id": a.creator_id,
+                    "username": a.username,
+                    "follower_count": a.follower_count,
+                    "predicted_views": int(a.predicted_views),
+                    "price_per_post": a.price_per_post,
+                    "anomaly_score": round(a.anomaly_score, 3),
+                    "reason": f"Exceeds remaining/cap budget (₹{a.price_per_post:,}/post)",
                 })
                 continue
 
-            if assess.signal in (AgentSignal.AVOID, AgentSignal.STRONG_AVOID):
-                rejected.append({
-                    "creator_id": assess.creator_id,
-                    "username": assess.username,
-                    "reason": f"Agent signal: {assess.signal.value} (anomaly: {assess.anomaly_type})"
-                })
-                continue
-
-            # Max posts we can buy
-            max_posts = min(3, assess.max_posts_allowed)
-            price_per_post = assess.price_per_post
-
-            # Max budget for this creator (35% of total budget)
-            max_creator_budget = int(budget * 0.35)
-
-            # Determine optimal posts: start with 1, add more if budget allows and score high
-            posts_to_buy = 1
-            if assess.composite_score > 0.7 and remaining_budget >= price_per_post * 2:
-                posts_to_buy = 2
-            if assess.composite_score > 0.8 and remaining_budget >= price_per_post * 3:
-                posts_to_buy = 3
-
-            # Cap by budget
-            while posts_to_buy > 0 and price_per_post * posts_to_buy > min(remaining_budget, max_creator_budget):
-                posts_to_buy -= 1
-
-            if posts_to_buy == 0:
-                rejected.append({
-                    "creator_id": assess.creator_id,
-                    "username": assess.username,
-                    "reason": "Insufficient budget for even 1 post"
-                })
-                continue
-
-            amount = price_per_post * posts_to_buy
-            expected_median = int(assess.predicted_views * posts_to_buy)
-            expected_low = int(assess.predicted_low * posts_to_buy)
-            expected_high = int(assess.predicted_high * posts_to_buy)
-
-            allocation = AllocationDecision(
-                creator_id=assess.creator_id,
-                num_posts=posts_to_buy,
-                amount=amount,
-                expected_low=expected_low,
-                expected_high=expected_high,
-                expected_median=expected_median,
-                rank=used_creators + 1,
-                reasoning=self._generate_allocation_reasoning(assess, posts_to_buy)
-            )
-
-            allocations.append(allocation)
-            remaining_budget -= amount
-            used_creators += 1
+            picks[a.creator_id] = 1
+            remaining -= a.price_per_post
             if is_mega:
                 mega_count += 1
 
-            # Stop if we have enough creators and budget is tight
-            if used_creators >= 10 and remaining_budget < budget * 0.1:
+        # Pass 2 & 3: Add up to max_posts per creator for highest risk-adjusted ROI/rupee
+        for _ in range(max_posts - 1):
+            added = False
+            for a in assessments:
+                if a.creator_id not in picks or picks[a.creator_id] >= max_posts:
+                    continue
+                if a.price_per_post > remaining:
+                    continue
+                if (picks[a.creator_id] + 1) * a.price_per_post > max_creator_budget:
+                    continue
+                picks[a.creator_id] += 1
+                remaining -= a.price_per_post
+                added = True
+            if not added:
                 break
 
-        # Ensure minimum 4 creators
-        if used_creators < 4:
-            # Relax constraints and add more
-            for assess in assessments:
-                if used_creators >= 4:
+        # Safety check: guarantee >= min_creators if budget allows
+        if len(picks) < min_creators:
+            for a in sorted(assessments, key=lambda x: x.price_per_post):
+                if len(picks) >= min_creators:
                     break
-                if any(a.creator_id == assess.creator_id for a in allocations):
+                if a.creator_id in picks or a.username.lower() in excluded:
                     continue
-                # Force add with 1 post
-                price = assess.price_per_post
-                if remaining_budget >= price:
-                    allocation = AllocationDecision(
-                        creator_id=assess.creator_id,
-                        num_posts=1,
-                        amount=price,
-                        expected_low=int(assess.predicted_low),
-                        expected_high=int(assess.predicted_high),
-                        expected_median=int(assess.predicted_views),
-                        rank=used_creators + 1,
-                        reasoning=f"Added to meet minimum 4 creators requirement"
-                    )
-                    allocations.append(allocation)
-                    remaining_budget -= price
-                    used_creators += 1
+                is_mega = a.follower_count >= 1_000_000
+                if is_mega and mega_count >= max_mega:
+                    continue
+                if a.price_per_post <= remaining and a.price_per_post <= max_creator_budget:
+                    picks[a.creator_id] = 1
+                    remaining -= a.price_per_post
+                    if is_mega:
+                        mega_count += 1
 
-        # Re-sort by expected median descending for final ranking
+        allocations: List[AllocationDecision] = []
+        for cid, n_posts in picks.items():
+            a = assess_map[cid]
+            allocations.append(AllocationDecision(
+                creator_id=cid,
+                num_posts=n_posts,
+                amount=a.price_per_post * n_posts,
+                expected_low=int(round(a.predicted_low * n_posts)),
+                expected_high=int(round(a.predicted_high * n_posts)),
+                expected_median=int(round(a.predicted_views * n_posts)),
+                rank=0,
+                reasoning=self._generate_allocation_reasoning(a, n_posts),
+            ))
+
         allocations.sort(key=lambda x: x.expected_median, reverse=True)
-        for i, a in enumerate(allocations):
-            a.rank = i + 1
+        for i, al in enumerate(allocations):
+            al.rank = i + 1
 
+        # Rank rejected candidates by predicted views so brand manager sees the *strongest* rejected
+        rejected.sort(key=lambda r: r.get("predicted_views", 0), reverse=True)
         return allocations, rejected
 
+    def _collect_disagreements(
+        self,
+        assessments: List[CreatorAssessment],
+        allocated_ids: set,
+    ) -> List[Dict[str, Any]]:
+        """Identify real, concrete disagreements between the 3 agents and record how Planner settled them."""
+        items: List[Dict[str, Any]] = []
+        for a in assessments:
+            trend_pos = a.trend_score >= 0.25 or len(a.trend_topics) > 0
+            intel_pos = a.predicted_views >= a.usual_views * 1.05
+            auditor_bad = a.anomaly_score > 0.65
+            in_plan = a.creator_id in allocated_ids
+
+            if auditor_bad and (intel_pos or trend_pos):
+                items.append({
+                    "creator": a.username,
+                    "type": "auditor_vs_growth",
+                    "trend_signal": f"FAVORS ({', '.join(a.trend_topics[:2])})" if trend_pos else "NEUTRAL",
+                    "intel_signal": f"FAVORS ({a.predicted_views:,.0f} vs {a.usual_views:,.0f} usual)" if intel_pos else f"CAUTIOUS ({a.predicted_views:,.0f})",
+                    "auditor_signal": f"FLAGS {a.anomaly_type} (score {a.anomaly_score:.2f})",
+                    "resolution": "Down-weighted/rejected by Planner" if not in_plan else "Retained at capped risk budget",
+                    "winner": "Campaign Auditor",
+                    "reason": (
+                        f"Anomaly score {a.anomaly_score:.2f} ({a.anomaly_type}) triggers capital protection; "
+                        f"risk-adjusted ROI discounted rather than trusting raw upside."
+                    ),
+                })
+            elif trend_pos and not intel_pos:
+                items.append({
+                    "creator": a.username,
+                    "type": "trend_vs_intel",
+                    "trend_signal": f"FAVORS ({', '.join(a.trend_topics[:2])})",
+                    "intel_signal": f"BELOW USUAL ({a.predicted_views:,.0f} vs {a.usual_views:,.0f} usual)",
+                    "auditor_signal": f"CLEAN ({a.anomaly_score:.2f})",
+                    "resolution": "Backed at lower rank" if in_plan else "Skipped for higher ROI/rupee",
+                    "winner": "Influencer Intel",
+                    "reason": (
+                        f"Despite matching trending tag(s) {', '.join(a.trend_topics[:2])}, "
+                        f"creator-level model projects {a.predicted_views:,.0f} vs usual {a.usual_views:,.0f} views."
+                    ),
+                })
+            elif not trend_pos and intel_pos and (a.predicted_high - a.predicted_low) > a.usual_views * 1.8:
+                items.append({
+                    "creator": a.username,
+                    "type": "high_upside_high_risk",
+                    "trend_signal": "NO TREND OVERLAP",
+                    "intel_signal": f"UPSIDE ({a.predicted_views:,.0f}, 80% CI {a.predicted_low:,.0f}–{a.predicted_high:,.0f})",
+                    "auditor_signal": f"CLEAN ({a.anomaly_score:.2f})",
+                    "resolution": "Risk-adjusted via 35% floor weight" if in_plan else "Filtered on risk-adjusted ROI/₹",
+                    "winner": "Uncertainty-aware Planner",
+                    "reason": (
+                        f"Wide conformal 80% interval ({a.predicted_low:,.0f}–{a.predicted_high:,.0f} views); "
+                        f"Planner scored on 65% median + 35% lower bound (₹{a.price_per_post:,}/post)."
+                    ),
+                })
+            if len(items) >= 8:
+                break
+        return items
+
     def _generate_allocation_reasoning(self, assess: CreatorAssessment, posts: int) -> str:
-        """Generate human-readable reasoning for allocation."""
         reasons = []
-        if assess.trend_score > 0.5:
-            reasons.append(f"Strong trend alignment ({assess.trend_score:.0%}) on topics: {', '.join(assess.trend_topics[:3])}")
-        if assess.predicted_views > assess.usual_views * 1.5:
-            reasons.append(f"Influencer Intel predicts {assess.predicted_views:,.0f} views ({assess.predicted_views/assess.usual_views:.1f}x usual)")
-        elif assess.predicted_views > assess.usual_views:
-            reasons.append(f"Influencer Intel predicts above-average performance")
-        if assess.anomaly_score < 0.2:
-            reasons.append("Campaign Auditor: clean history")
-        elif assess.anomaly_score < 0.5:
-            reasons.append(f"Campaign Auditor: minor concerns ({assess.anomaly_type})")
-        return "; ".join(reasons) if reasons else "Meets basic criteria"
+        ratio = assess.predicted_views / max(1.0, assess.usual_views)
+        reasons.append(
+            f"Risk-adj. {assess.risk_adjusted_views:,.0f} views/post ({ratio:.2f}× usual, ₹{assess.price_per_post:,}/post)"
+        )
+        if assess.trend_topics:
+            reasons.append(f"Trends: {', '.join(assess.trend_topics[:2])}")
+        if assess.anomaly_score < 0.25:
+            reasons.append("Auditor: clean history")
+        elif assess.anomaly_score <= 0.65:
+            reasons.append(f"Auditor: mild watch ({assess.anomaly_type}, {assess.anomaly_score:.2f})")
+        else:
+            reasons.append(f"Auditor: discounted ({assess.anomaly_type}, {assess.anomaly_score:.2f})")
+        return "; ".join(reasons)
 
     def generate_plan(
         self,
         brief: CampaignBrief,
         as_of_date: datetime,
-        budget: Optional[int] = None
+        budget: Optional[int] = None,
+        constraints: Optional[Dict[str, Any]] = None,
     ) -> PlanOutput:
-        """Main entry point: generate complete spending plan."""
-        budget = budget or brief.budget
-        logger.info(f"Generating plan for brief '{brief.name}' at {as_of_date.date()}, budget={budget}")
+        budget = int(budget or brief.budget)
+        merged_c = self._merge_constraints(constraints)
+        logger.info(f"Generating plan for '{brief.name}' at {as_of_date.date()}, budget=₹{budget:,}, constraints={merged_c}")
 
-        # Step 1: Run Trend Scout
         trend_forecasts = self.trend_scout.run(as_of_date, top_k=50)
-
-        # Step 2: Get eligible creators
         eligible = self.get_eligible_creators(brief, as_of_date)
-        logger.info(f"Found {len(eligible)} eligible creators")
-
-        # Step 3: Assess all creators with three agents
         assessments = self.assess_creators(eligible, brief, as_of_date, trend_forecasts)
+        allocations, rejected = self.allocate_budget(assessments, budget, brief, constraints=merged_c)
 
-        # Step 4: Allocate budget
-        allocations, rejected = self.allocate_budget(assessments, budget, brief)
-
-        # Step 5: Generate LLM reasoning (with cost/latency tracking & deterministic fallback)
+        alloc_ids = {a.creator_id for a in allocations}
+        disagreements = self._collect_disagreements(assessments, alloc_ids)
+        what_would_change = self._generate_sensitivity_analysis(assessments, allocations, budget, merged_c)
         reasoning, llm_cost_usd, llm_model = self._generate_llm_reasoning(
-            brief, as_of_date, allocations, rejected, assessments, trend_forecasts
+            brief, as_of_date, budget, allocations, rejected, assessments, trend_forecasts, disagreements
         )
 
-        # Step 6: What would change the plan
-        what_would_change = self._generate_sensitivity_analysis(assessments, allocations, budget)
-
         total_allocated = sum(a.amount for a in allocations)
-
         return PlanOutput(
             allocations=allocations,
             total_allocated=total_allocated,
             budget=budget,
-            rejected_creators=rejected[:10],  # Top 10 rejected
+            rejected_creators=rejected[:12],
             reasoning=reasoning,
             agent_contributions={
                 "trend_scout": {
-                    "top_topics": [{"topic": f.topic, "growth": f.growth_rate} for f in trend_forecasts[:10]],
-                    "method": "Momentum + EWMA + damped trend time-series forecasting"
+                    "top_topics": [{"topic": f.topic, "growth": round(f.growth_rate, 3)} for f in trend_forecasts[:10]],
+                    "method": "Supervised HGBR + Ridge forecaster (frozen pre-test pool)",
                 },
                 "influencer_intel": {
-                    "model": "HistGradientBoosting/LightGBM quantile regression + CQR",
+                    "model": "HGBR + Huber ensemble (42 leak-free + 24 TF-IDF/SVD) + Split-CQR",
                     "predictions_count": len([a for a in assessments if a.intel_confidence > 0]),
-                    "avg_interval_width": float(np.mean([a.predicted_high - a.predicted_low for a in assessments if a.intel_confidence > 0])) if any(a.intel_confidence > 0 for a in assessments) else 0.0
+                    "avg_interval_width": float(
+                        np.mean([a.predicted_high - a.predicted_low for a in assessments if a.intel_confidence > 0])
+                    ) if any(a.intel_confidence > 0 for a in assessments) else 0.0,
                 },
                 "campaign_auditor": {
                     "flagged_count": len([a for a in assessments if a.auditor_flagged]),
-                    "anomaly_types": list(set(a.anomaly_type for a in assessments if a.anomaly_type))
-                }
+                    "anomaly_types": sorted({a.anomaly_type for a in assessments if a.anomaly_type}),
+                    "method": "Boxcar LLR spike + p90/p95 gap + TF-IDF topic-swap detector",
+                },
+                "constraints": merged_c,
             },
             what_would_change=what_would_change,
+            disagreements=disagreements,
+            constraints=merged_c,
             llm_cost_usd=llm_cost_usd,
             llm_model=llm_model,
         )
@@ -479,57 +574,47 @@ class Planner:
         self,
         brief: CampaignBrief,
         as_of_date: datetime,
+        budget: int,
         allocations: List[AllocationDecision],
         rejected: List[Dict],
         assessments: List[CreatorAssessment],
-        trend_forecasts: List[TopicForecast]
+        trend_forecasts: List[TopicForecast],
+        disagreements: List[Dict[str, Any]],
     ) -> Tuple[str, float, str]:
-        """Generate grounded reasoning using LLMClient (never invents numbers) or deterministic template."""
         from src.llm import LLMClient
         client = self.llm_client if isinstance(self.llm_client, LLMClient) else LLMClient()
 
+        total_alloc = sum(a.amount for a in allocations)
         lines = [
-            f"Spending Plan for '{brief.name}' (Budget: {brief.budget:,})",
-            f"Generated on {as_of_date.strftime('%Y-%m-%d')}",
+            f"Spending Plan for '{brief.name}' (Budget: ₹{budget:,} | Allocated: ₹{total_alloc:,})",
+            f"Plan date: {as_of_date.strftime('%Y-%m-%d')} | Eligible creators: {len(assessments)} | Selected: {len(allocations)}",
             "",
-            f"ALLOCATIONS ({len(allocations)} creators, {sum(a.amount for a in allocations):,} allocated):",
+            "TOP ALLOCATIONS:",
         ]
-        for a in allocations:
+        for a in allocations[:10]:
             creator = self.session.query(Creator).filter(Creator.id == a.creator_id).first()
             uname = creator.username if creator else f"creator_{a.creator_id}"
-            cat = creator.category if creator else "unknown"
             lines.append(
-                f"  {a.rank}. @{uname} ({cat}) - "
-                f"{a.num_posts} post(s), ₹{a.amount:,} - "
-                f"Expected: {a.expected_low:,}–{a.expected_high:,} views (median {a.expected_median:,})"
+                f"  #{a.rank} @{uname} — {a.num_posts} post(s), ₹{a.amount:,} | "
+                f"Expected: {a.expected_low:,}–{a.expected_high:,} views (med {a.expected_median:,})"
             )
 
-        lines.extend(["", f"REJECTED (top {min(5, len(rejected))}):"])
-        for r in rejected[:5]:
-            lines.append(f"  - @{r['username']}: {r['reason']}")
+        if rejected:
+            lines.extend(["", "STRONGEST REJECTED CANDIDATES:"])
+            for r in rejected[:5]:
+                lines.append(f"  - @{r['username']} (pred {r.get('predicted_views', 0):,} views): {r['reason']}")
 
         lines.extend([
             "",
-            "AGENT AGREEMENT ANALYSIS:",
-            f"  Trend Scout identified {len(trend_forecasts)} growing topics; "
-            f"top: {', '.join([f.topic for f in trend_forecasts[:3]])}",
-            f"  Influencer Intel provided predictions for {len([a for a in assessments if a.intel_confidence > 0])} creators "
-            f"with conformal 80% intervals",
-            f"  Campaign Auditor flagged {len([a for a in assessments if a.auditor_flagged])} creators "
-            f"for anomalies: {', '.join(sorted(set(a.anomaly_type for a in assessments if a.anomaly_type))) or 'none'}",
+            "AGENT SUMMARY:",
+            f"  Trend Scout: top rising topics — {', '.join(f.topic for f in trend_forecasts[:4]) or 'none'}",
+            f"  Influencer Intel: HGBR + Huber + Split-CQR predictions for {len([a for a in assessments if a.intel_confidence > 0])} creators",
+            f"  Campaign Auditor: flagged {len([a for a in assessments if a.auditor_flagged])} creator(s) across eligible pool",
             "",
-            "KEY DISAGREEMENTS SETTLED:",
+            f"DISAGREEMENTS SETTLED ({len(disagreements)}):",
         ])
-        for a in assessments[:10]:
-            trend_positive = a.trend_score > 0.5
-            intel_positive = a.predicted_views > a.usual_views
-            auditor_clean = not a.auditor_flagged
-            if trend_positive and not intel_positive:
-                lines.append(f"  - @{a.username}: Trend Scout favors (trending topic) but Influencer Intel predicts below-usual performance. Sided with Influencer Intel (trained model > topic trend).")
-            elif not trend_positive and intel_positive:
-                lines.append(f"  - @{a.username}: Influencer Intel predicts strong performance outside top trends. Sided with Influencer Intel (creator-specific model > general trend).")
-            elif not auditor_clean and intel_positive:
-                lines.append(f"  - @{a.username}: Campaign Auditor flagged ({a.anomaly_type}) while Influencer Intel predicts strong views. Down-weighted/avoided as risk precaution.")
+        for d in disagreements[:5]:
+            lines.append(f"  - @{d['creator']} [{d['winner']}]: {d['reason']}")
 
         base_summary = "\n".join(lines)
         llm_res = client.complete(
@@ -538,11 +623,10 @@ class Planner:
                 "STRICT RULE: Only cite numbers present verbatim in the supplied plan summary. Never invent numbers."
             ),
             user_prompt=(
-                "Write a crisp 2-paragraph executive rationale explaining (1) why the top creators were backed "
-                "and how uncertainty/risk shaped choices, and (2) how agent disagreements were settled.\n\n"
-                + base_summary
+                "Write 2 crisp paragraphs: (1) why top creators were backed and how uncertainty shaped risk-adjusted sizing, "
+                "and (2) how agent disagreements were settled.\n\n" + base_summary
             ),
-            max_tokens=350,
+            max_tokens=320,
         )
         if not llm_res["used_fallback"] and llm_res["text"]:
             return llm_res["text"] + "\n\n---\n" + base_summary, llm_res["cost_usd"], llm_res["model"]
@@ -552,64 +636,82 @@ class Planner:
         self,
         assessments: List[CreatorAssessment],
         allocations: List[AllocationDecision],
-        budget: int
+        budget: int,
+        constraints: Dict[str, Any],
     ) -> List[str]:
-        """Identify what new information would change the plan."""
         changes = []
-
-        # Budget sensitivity
         allocated = sum(a.amount for a in allocations)
-        if allocated < budget * 0.9:
-            changes.append(f"Budget increase: {budget - allocated:,} unallocated; could add more creators or posts")
+        alloc_ids = {a.creator_id for a in allocations}
 
-        # Near-miss creators
-        allocated_ids = {a.creator_id for a in allocations}
+        if allocated < budget * 0.95:
+            changes.append(f"Unspent buffer of ₹{budget - allocated:,} could fund an additional creator or post if rate tiers fit.")
+
         for a in assessments:
-            if a.creator_id in allocated_ids:
-                continue
-            if a.signal == AgentSignal.BUY:
-                changes.append(f"Adding @{a.username} (score {a.composite_score:.2f}) would improve plan if budget increased by {a.price_per_post:,}")
+            if a.creator_id not in alloc_ids and a.signal in (AgentSignal.BUY, AgentSignal.STRONG_BUY):
+                changes.append(
+                    f"Raising budget by ₹{a.price_per_post:,} or loosening the {constraints['max_mega']}-mega cap could unlock @{a.username} (pred {a.predicted_views:,.0f} views)."
+                )
                 break
 
-        # Risk sensitivity
-        risky = [a for a in assessments if a.creator_id in allocated_ids and a.anomaly_score > 0.3]
+        wide_ci = [a for a in assessments if a.creator_id in alloc_ids and (a.predicted_high - a.predicted_low) > a.usual_views * 2.0]
+        if wide_ci:
+            changes.append(
+                f"{len(wide_ci)} selected creator(s) have wide 80% intervals (>2× usual views); 1–2 fresh uploads would materially narrow their confidence range."
+            )
+
+        risky = [a for a in assessments if a.creator_id in alloc_ids and a.anomaly_score > 0.35]
         if risky:
-            changes.append(f"{len(risky)} allocated creators have anomaly scores > 0.3; new audit data could change their allocation")
+            changes.append(f"{len(risky)} allocated creator(s) have mild audit watch scores (>0.35); verified engagement logs could shift their spend.")
 
-        # Trend sensitivity
-        if len([a for a in assessments if a.trend_score > 0.5]) < 3:
-            changes.append("Few creators align with trending topics; new trend data could shift allocations significantly")
+        mega_used = [a for a in assessments if a.creator_id in alloc_ids and a.follower_count >= 1_000_000]
+        if mega_used:
+            changes.append(f"Capping mega-creators below {len(mega_used)} redistributes ₹{sum(a.price_per_post for a in mega_used):,}+ into mid-tier creators.")
 
-        return changes[:5]  # Top 5
+        return changes[:5]
 
     def answer_followup(
         self,
         brief: CampaignBrief,
-        plan: PlanOutput,
+        plan: Any,
         question: str,
-        as_of_date: datetime
-    ) -> str:
-        """Answer follow-up questions from brand manager (with grounded LLM or deterministic fallback)."""
-        import re
+        as_of_date: datetime,
+    ) -> Tuple[str, Optional[PlanOutput]]:
+        """Answer a follow-up OR execute a live budget/limit/exclusion edit returning a new PlanOutput."""
         from src.llm import LLMClient
-
-        q = question.lower()
-        if "budget" in q and ("cut" in q or "reduce" in q or "lower" in q or "change" in q or "set" in q):
-            nums = re.findall(r'[\d,]+', q)
-            for n in nums:
-                new_budget = int(n.replace(',', ''))
-                if new_budget >= 50_000:
-                    new_plan = self.generate_plan(brief, as_of_date, new_budget)
-                    top_name = "N/A"
-                    if new_plan.allocations:
-                        tc = self.session.query(Creator).filter(Creator.id == new_plan.allocations[0].creator_id).first()
-                        top_name = f"@{tc.username}" if tc else str(new_plan.allocations[0].creator_id)
-                    return (
-                        f"Updated plan for budget ₹{new_budget:,}: allocates ₹{new_plan.total_allocated:,} "
-                        f"across {len(new_plan.allocations)} creators. Top pick: {top_name}."
-                    )
-
         client = self.llm_client if isinstance(self.llm_client, LLMClient) else LLMClient()
+
+        edits = client.parse_constraint_edit(question)
+        if edits:
+            existing_c = {}
+            if hasattr(plan, "agent_contributions") and isinstance(plan.agent_contributions, dict):
+                existing_c = dict(plan.agent_contributions.get("constraints") or {})
+            merged_c = self._merge_constraints(existing_c)
+            new_budget = int(edits.get("budget", plan.budget))
+            for k in ("max_mega", "max_posts_per_creator", "max_budget_share"):
+                if k in edits:
+                    merged_c[k] = edits[k]
+            if edits.get("exclude_usernames"):
+                ex = set(merged_c.get("exclude_usernames", []))
+                ex.update(edits["exclude_usernames"])
+                merged_c["exclude_usernames"] = sorted(ex)
+
+            updated_plan = self.generate_plan(brief, as_of_date, budget=new_budget, constraints=merged_c)
+            exp_total = sum(a.expected_median for a in updated_plan.allocations)
+            changes_txt = ", ".join(f"{k}={v}" for k, v in edits.items())
+            top_name = "N/A"
+            if updated_plan.allocations:
+                tc = self.session.query(Creator).filter(Creator.id == updated_plan.allocations[0].creator_id).first()
+                top_name = f"@{tc.username}" if tc else str(updated_plan.allocations[0].creator_id)
+            answer = (
+                f"Updated plan generated ({changes_txt}): allocates ₹{updated_plan.total_allocated:,} / "
+                f"₹{updated_plan.budget:,} across {len(updated_plan.allocations)} creators "
+                f"(expected median: {exp_total:,} views). Top pick: {top_name}. "
+                f"The plan table above has been updated."
+            )
+            return answer, updated_plan
+
+        # Non-edit follow-up Q&A
+        q = question.lower()
         ctx = (
             f"Brief: {brief.name} | Budget: ₹{plan.budget:,} | Allocated: ₹{plan.total_allocated:,}\n"
             f"Reasoning:\n{plan.reasoning}\n"
@@ -622,32 +724,54 @@ class Planner:
                 "Never invent metrics."
             ),
             user_prompt=f"Context:\n{ctx}\n\nQuestion: {question}",
-            max_tokens=250,
+            max_tokens=260,
         )
         if not llm_res["used_fallback"] and llm_res["text"]:
-            return llm_res["text"]
+            return llm_res["text"], None
 
-        if "why not" in q or "why rejected" in q:
-            # Find mentioned creator
-            for r in plan.rejected_creators:
+        if "why not" in q or "why rejected" in q or "reject" in q:
+            for r in (plan.rejected_creators or []):
                 uname = r.get("username", "") if isinstance(r, dict) else ""
                 if uname and uname.lower() in q:
-                    return f"@{uname} was rejected because: {r.get('reason', 'Did not meet ranking criteria')}"
+                    return (
+                        f"@{uname} was rejected: {r.get('reason', 'Lower risk-adjusted ROI/₹')} "
+                        f"(predicted ~{r.get('predicted_views', 0):,} views at ₹{r.get('price_per_post', 0):,}/post, "
+                        f"anomaly score {r.get('anomaly_score', 0):.2f})."
+                    ), None
+            if plan.rejected_creators:
+                top_r = plan.rejected_creators[:3]
+                return "Top rejected candidates:\n" + "\n".join(
+                    f"- @{r.get('username')}: {r.get('reason')}" for r in top_r
+                ), None
+
+        if "disagree" in q or "conflict" in q or "settle" in q:
+            dis = getattr(plan, "disagreements", []) or []
+            if dis:
+                return "Key agent disagreements settled:\n" + "\n".join(
+                    f"- @{d['creator']} ({d['winner']} won): {d['reason']}" for d in dis[:4]
+                ), None
 
         if "change" in q:
             items = getattr(plan, "what_would_change", []) or []
             if items:
-                return "What would change this plan:\n- " + "\n- ".join(items)
+                return "What would change this plan:\n- " + "\n- ".join(items), None
 
-        if "why" in q and ("choose" in q or "select" in q or "pick" in q):
+        if "why" in q and any(w in q for w in ("choose", "select", "pick", "top", "back")):
             if plan.allocations:
                 top = plan.allocations[0]
                 cid = top["creator_id"] if isinstance(top, dict) else top.creator_id
-                reasoning = top["reasoning"] if isinstance(top, dict) else top.reasoning
+                rsn = top["reasoning"] if isinstance(top, dict) else top.reasoning
                 creator = self.session.query(Creator).filter(Creator.id == cid).first()
-                return f"Top pick @{creator.username if creator else cid}: {reasoning}"
+                return f"Top pick @{creator.username if creator else cid}: {rsn}", None
 
-        return "I can answer questions about budget changes, creator selections, rejections, and risk factors. Try asking: 'Why not @username?', 'Cut budget to 600000', or 'What would change the plan?'"
+        return (
+            "Try asking a question or changing a live limit:\n"
+            "- \"Cut budget to ₹6,00,000\"\n"
+            "- \"Max 1 mega creator\"\n"
+            "- \"Max 2 posts per creator\"\n"
+            "- \"Exclude @username\"\n"
+            "- \"Why not @username?\" or \"What would change the plan?\""
+        ), None
 
 
 def create_planner_agent(
@@ -655,7 +779,6 @@ def create_planner_agent(
     trend_scout: TrendScout,
     influencer_intel: InfluencerIntel,
     campaign_auditor: CampaignAuditor,
-    llm_client=None
+    llm_client=None,
 ) -> Planner:
-    """Factory function for LangGraph integration."""
     return Planner(session, trend_scout, influencer_intel, campaign_auditor, llm_client)

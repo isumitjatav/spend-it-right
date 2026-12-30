@@ -1,6 +1,6 @@
 # Day 3 Data Note — Spend It Right (EnCode · Live2.ai 2027)
 
-> **Status:** Draft — lock before Day 3 submission. Do **not** alter split dates, random seed, or unseen creator list after locking without mentor approval.
+> **Status:** Locked (`seed 42`, split dates, and 50 unseen creators frozen; post-freeze integrity fix disclosed in `EVALUATION_REPORT.md`). Do **not** alter split dates, random seed, or unseen creator list without mentor approval.
 
 ## 1. Source & Licence
 - **Dataset:** YouNiverse — Large-Scale Channel and Video Metadata from English-Speaking YouTube (Ribeiro & West, ICWSM 2021)
@@ -57,7 +57,7 @@
 | **Total** | `2017-01-01` → `2019-10-17` | **120,502** |
 
 ## 4. Known Gaps & Limitations
-1. **Historical snapshot (2017–2019):** YouNiverse ends in October 2019; trends reflect that period rather than 2026 platform dynamics.
+1. **Historical snapshot (2017–2019) & `2019-10-03` data cliff:** YouNiverse ends densely on `2019-10-03` (only 1 post exists between `2019-10-04` and `2019-10-17`). Locked split dates (`2019-08-29` → `2019-10-24`) remain unchanged per challenge rules; future 4-week horizons on late September plan dates are truncated accordingly. Trends reflect 2017–2019 rather than 2026 platform dynamics.
 2. **Single-crawl metrics:** `view_count`, `like_count`, and `subscribers_cc` were crawled once (~`2019-11-23`), not tracked at exact post+7d age. This introduces cumulative-age bias for older posts vs. newer posts.
 3. **Missing Band 0 (Under 10k):** YouNiverse filtered channels to >10,000 subscribers, so Band 0 is absent (Bands 1–4 are well represented).
 4. **No comments/shares counts in `yt_metadata_en`:** Comment counts live in a separate 1 GB+ table; shares and saves are not published by YouTube. Engagement rate is approximated as `likes / views`.

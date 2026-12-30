@@ -36,9 +36,9 @@
       "id": "proof_allocation",
       "start": 60.0,
       "end": 84.0,
-      "kicker": "APPENDIX BENCHMARKS · DAY12-FREEZE",
-      "headline": "+25.5% views vs. most-followed.",
-      "subline": "12,922,893 realized views over 5 plan dates · Seen MAE 0.8570 · 82.01% conformal CI."
+      "kicker": "APPENDIX BENCHMARKS · V2 VERIFIED",
+      "headline": "+53.3% views vs. most-followed.",
+      "subline": "15,798,459 realized views over 5 plan dates · Seen MAE 0.8438 · Unseen MAE 0.7262 · 79.32% Split-CQR."
     },
     {
       "id": "closing_lockup",
@@ -46,7 +46,7 @@
       "end": 105.0,
       "kicker": "HONEST LIMITS · OPEN REPRODUCIBILITY",
       "headline": "Spend It Right",
-      "subline": "spend-it-right-nf00.onrender.com  ·  github.com/isumitjatav/spend-it-right (day12-freeze)"
+      "subline": "spend-it-right-nf00.onrender.com  ·  github.com/isumitjatav/spend-it-right"
     }
   ]
 }
