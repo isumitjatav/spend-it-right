@@ -352,7 +352,7 @@ def build_html(ev: dict, llm: dict | None = None) -> str:
   </div>
 
   <h2>13. Brand-Manager Experience &amp; Live Constraint Editing</h2>
-  <p>The prototype runs a React 18 / Vite / Tailwind dark glassmorphic UI served from FastAPI + SQLite inside one Docker container. Designed for non-technical judges and brand managers in the live finale:</p>
+  <p>The prototype runs a React 18 / Vite / Tailwind crisp light fintech UI served from FastAPI + SQLite inside one Docker container. Designed for non-technical judges and brand managers in the live finale:</p>
   <ul>
     <li><strong>Plain-Language Brief Reader</strong> (<code>POST /briefs/parse</code>): Paste English text (including INR shorthand like <em>"₹8 lakh"</em>) to auto-populate campaign name, goal, topics, avoid list, and budget.</li>
     <li><strong>Live Persisted Re-Planner</strong> (<code>POST /plans/{{id}}/followup</code>): Type <em>"Cut budget to ₹6,00,000"</em>, <em>"Max 1 mega creator"</em>, <em>"Max 2 posts per creator"</em>, or <em>"Exclude @JeromeASF"</em> — saves a new SQLite plan and immediately refreshes the UI table and KPI cards.</li>

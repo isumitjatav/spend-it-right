@@ -77,7 +77,7 @@ Brand managers commit creator budgets before knowing whether posts will perform.
 
 ## Page 5 — Live Prototype, Disagreements & Interactive Re-Planning
 
-The web app pairs a React/Vite/Tailwind dark glassmorphic UI with FastAPI + SQLite in a single multi-stage Docker container:
+The web app pairs a React/Vite/Tailwind crisp light fintech UI with FastAPI + SQLite in a single multi-stage Docker container:
 - **Plain-Language Brief Composer** (`POST /briefs/parse`): converts raw campaign text (including INR shorthand like `"₹8 lakh"`) into structured topics, avoid rules, goal, and budget.
 - **Live Persisted Re-Planning** (`POST /plans/{id}/followup`): handles both Q&A (`"Why not @username?"`) and live constraint edits (`"Cut budget to ₹6,00,000"`, `"Max 1 mega creator"`, `"Max 2 posts per creator"`, `"Exclude @JeromeASF"`), saving and loading the updated plan directly into the UI.
 - **Visual 80% Conformal Range Bars** & **Agent Disagreements Settled Cards**: show every conflict, each agent's signal, who won, and the exact evidence behind the choice.
