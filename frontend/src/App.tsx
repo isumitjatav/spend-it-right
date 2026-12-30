@@ -10,33 +10,51 @@ function Navbar() {
   const isBrief = pathname.startsWith('/brief')
 
   return (
-    <nav className="sticky top-0 z-40 bg-[#0a0a0c]/75 backdrop-blur-xl border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#00d9ff] shadow-[0_0_12px_rgba(0,217,255,0.9)] group-hover:bg-emerald-400 transition-colors" />
-          <span className="text-xl font-bold tracking-tight text-zinc-100">
-            Spend It Right
-          </span>
-        </Link>
-        <div className="flex items-center gap-2">
-          <Link
-            to="/"
-            className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 border ${
-              isHome
-                ? 'bg-[#00d9ff]/10 text-[#00d9ff] border-[#00d9ff]/30 shadow-[0_0_16px_-6px_rgba(0,217,255,0.5)]'
-                : 'text-zinc-400 border-transparent hover:text-zinc-100 hover:bg-white/[0.05]'
-            }`}
-          >
-            Dashboard
+    <nav className="sticky top-0 z-40 h-14 bg-white/95 backdrop-blur-sm border-b border-[#E2E8F0]">
+      <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-6">
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <span className="h-7 w-7 rounded-lg bg-[#4F46E5] flex items-center justify-center shadow-card">
+              <svg viewBox="0 0 16 16" className="w-4 h-4 text-white" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 11l3-3 2.5 2.5L13 5" />
+                <path d="M10 5h3v3" />
+              </svg>
+            </span>
+            <span className="font-display text-[17px] font-bold tracking-tight text-[#0F172A]">
+              Spend It Right
+            </span>
           </Link>
-          <Link
-            to="/brief"
-            className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 border ${
-              isBrief
-                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35 shadow-[0_0_16px_-6px_rgba(16,185,129,0.5)]'
-                : 'text-zinc-400 border-transparent hover:text-zinc-100 hover:bg-white/[0.05]'
-            }`}
-          >
+
+          <div className="hidden sm:flex items-center gap-1">
+            <Link
+              to="/"
+              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+                isHome
+                  ? 'bg-[#EEF2FF] text-[#3730A3]'
+                  : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]'
+              }`}
+            >
+              Dashboard
+            </Link>
+            <Link
+              to="/brief"
+              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+                isBrief
+                  ? 'bg-[#EEF2FF] text-[#3730A3]'
+                  : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]'
+              }`}
+            >
+              Campaign Brief
+            </Link>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F1F5F9] border border-[#E2E8F0] text-xs font-medium text-[#475569] tabular-nums">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+            Budget cap ₹10,00,000
+          </span>
+          <Link to="/brief" className="btn-primary text-xs sm:text-sm py-1.5 px-3">
             New Plan
           </Link>
         </div>
@@ -48,7 +66,7 @@ function Navbar() {
 function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-[#050505] text-zinc-100">
+      <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
         <Navbar />
         <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
           <Routes>
@@ -57,6 +75,10 @@ function App() {
             <Route path="/plan/:planId" element={<PlanView />} />
           </Routes>
         </main>
+        <footer className="max-w-7xl mx-auto px-4 sm:px-6 py-6 border-t border-[#E2E8F0] text-xs text-[#64748B] flex flex-wrap items-center justify-between gap-2">
+          <span>Spend It Right · UDGAM &apos;27 EnCode × Live2.ai</span>
+          <span>Data: YouNiverse (CC-BY-4.0) · Deterministic ML + Grounded LLM</span>
+        </footer>
       </div>
     </BrowserRouter>
   )
