@@ -33,5 +33,11 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt pytest httpx
-      - name: Run invariant and evaluation consistency tests
-        run: pytest -k "not test_api_plan_generate_and_followup_invariants and not test_health_and_stats and not test_greedy_plan_hard_constraints_all_5_dates"
+      - name: Download release DB and trained models
+        run: |
+          mkdir -p data models
+          curl -fsSL -o data/spend_it_right_youniverse.db "https://github.com/isumitjatav/spend-it-right/releases/download/data-v1/spend_it_right_youniverse.db"
+          curl -fsSL -o models/influencer_intel.pkl "https://github.com/isumitjatav/spend-it-right/releases/download/data-v2/influencer_intel.pkl"
+          curl -fsSL -o models/trend_scout.pkl "https://github.com/isumitjatav/spend-it-right/releases/download/data-v2/trend_scout.pkl"
+      - name: Run full pytest suite (all 6 tests)
+        run: pytest -v

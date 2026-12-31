@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T14:01:00.125508",
-  "elapsed_seconds": 152.5,
+  "generated_at": "2026-12-31T16:57:49.166404",
+  "elapsed_seconds": 162.1,
   "db_path": "data/spend_it_right_youniverse.db",
   "integrity_note": "Zero simulated auditor flags; pre-plan-date posts altered in memory & audited with real CampaignAuditor.",
   "data_cliff_note": "YouNiverse subset ends densely on 2019-10-03 (only 1 video exists in 2019-10-04..2019-10-17).",
@@ -146,20 +146,25 @@
       "mean_interval_width": 2.617641619730252,
       "narrower_than_baseline": true
     },
+    "unseen_3post_cold_start_shrinkage": {
+      "method": "Shrink 3-post unseen prediction (0.1*model + 0.9*train_cat_median_lr; zero price_band/unseen leakage)",
+      "train_global_median_lr": -0.03164840108251941,
+      "usual_10post_mae": 0.7508233627426245,
+      "raw_3post_model_mae": 0.7750202532533084,
+      "train_cat_median_prior_mae": 0.749179170535872,
+      "shrink_w010_model_mae": 0.7491965595575605,
+      "bootstrap_vs_usual": {
+        "mean_improvement": 0.0016268031850638894,
+        "ci_95_low": -0.001402087059514266,
+        "ci_95_high": 0.004535249533985008,
+        "clear_win": false
+      },
+      "note": "Reported as parity analysis unless 95% bootstrap CI lower bound > 0."
+    },
     "combined_test_coverage_80": 0.7931735985533453,
     "combined_test_width": 2.5953900023875507,
     "coverage_in_target_75_85": true,
-    "narrower_than_baseline": true,
-    "unseen_3post_cold_start_shrinkage": {
-      "method": "Shrink 3-post unseen prediction toward training-split category median log-ratio (zero price_band / zero unseen leakage)",
-      "train_global_median_lr": -0.0316,
-      "usual_10post_mae": 0.7508,
-      "raw_3post_model_mae": 0.775,
-      "naive_3post_median_mae": 0.8242,
-      "train_cat_median_prior_mae": 0.7492,
-      "shrink_w010_model_mae": 0.7492,
-      "beats_usual_baseline": true
-    }
+    "narrower_than_baseline": true
   },
   "trend_scout": {
     "method": "Supervised HGBR (0.90) + Ridge (0.10)",
@@ -434,8 +439,6 @@
       "ablation_no_influencer_intel": 16137757,
       "ablation_no_campaign_auditor": 15437627
     },
-    "beats_most_followed": true,
-    "beats_planner_baseline": true,
     "risk_metrics": {
       "full_agents": {
         "alt_budget_pct": 3.45,
@@ -468,28 +471,8 @@
         "worst_date_views": 1750711
       }
     },
-    "trend_scout_zero_delta_note": "On the frozen YouNiverse pool across the 5 weekly test dates, Trend Scout's top-20 predicted topics did not change the greedy top-ranked creator ordering under the rate-card caps in any of the 3 seeded briefs. Reported honestly rather than artificially inflating the trend multiplier.",
-    "multi_brief_risk": [
-      {
-        "brief": "Daily Tech & Productivity App",
-        "full_agents_views": 13024900,
-        "full_agents_alt_pct": 6.01,
-        "full_agents_worst_date": 1348666,
-        "no_auditor_views": 12057656,
-        "no_auditor_alt_pct": 16.8,
-        "no_auditor_worst_date": 659848,
-        "most_followed_alt_pct": 14.4
-      },
-      {
-        "brief": "Lifestyle & Everyday Creator Push",
-        "full_agents_views": 20857670,
-        "full_agents_alt_pct": 2.41,
-        "full_agents_worst_date": 2368550,
-        "no_auditor_views": 20142824,
-        "no_auditor_alt_pct": 7.46,
-        "no_auditor_worst_date": 2368550,
-        "most_followed_alt_pct": 30.0
-      }
-    ]
+    "trend_scout_zero_delta_note": "On the frozen YouNiverse pool across the 5 weekly test dates, Trend Scout's top-20 predicted topics did not change the greedy top-ranked creator ordering under the rate-card caps. Reported honestly rather than artificially inflating the trend multiplier.",
+    "beats_most_followed": true,
+    "beats_planner_baseline": true
   }
 }
