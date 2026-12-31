@@ -9,79 +9,83 @@ pinned: false
 ---
 # Spend It Right — EnCode · Live2.ai 2027
 
-**Live App:** https://spend-it-right-nf00.onrender.com/  
-**Demo Video (115s, 1080p):** [spend-it-right-gold.mp4 (Google Drive)](https://drive.google.com/file/d/13N2DI27AhbytUGOyJUbbpKubPsUSMDTS/view?usp=drivesdk)  
-**6-Page Report:** [`report/spend_it_right_report.md`](report/spend_it_right_report.md) · [`report/spend_it_right_report.html`](report/spend_it_right_report.html) · [PDF Report](report/Spend%20It%20Right%20%E2%80%94%20EnCode%20%C2%B7%20Live2.ai%202027%20Report.pdf)  
-**Base Freeze Tag:** `day12-freeze` (followed by transparent v2 integrity & modeling upgrade) · **Dataset Release:** [`data-v1`](https://github.com/isumitjatav/spend-it-right/releases/tag/data-v1)
+**One-sentence pitch:** Given a plain-language campaign brief and fixed creator budget, three specialized ML agents and a risk-aware planner decide *who to back, how much to pay, who to reject, and why* — backed by conformal prediction intervals, anomaly auditing, and live human-in-the-loop edits.
 
-Multi-agent AI system for **creator marketing budget allocation** built for **UDGAM '27 · EnCode (E-Cell, IIT Guwahati)** in association with **Live2.ai**.
+> **Live App:** https://spend-it-right-nf00.onrender.com/ *(Render free tier wakes in ~30–60s on first hit — frontend retries silently with a `"Waking the planner…"` banner; for always-on demos, point UptimeRobot/cron-job.org at `/health` every 10 min.)*  
+> **Demo Video (115s, 1080p):** [Google Drive](https://drive.google.com/file/d/13N2DI27AhbytUGOyJUbbpKubPsUSMDTS/view?usp=drivesdk) *(mirroring to a GitHub Release asset / unlisted YouTube recommended before final judging so Drive permissions never block playback)*  
+> **6-Page PDF Report:** [Spend It Right Report (PDF)](report/Spend%20It%20Right%20%E2%80%94%20EnCode%20%C2%B7%20Live2.ai%202027%20Report.pdf) · **Full Evaluation:** [`EVALUATION_REPORT.md`](EVALUATION_REPORT.md)
 
-Given a plain-language campaign brief and fixed budget (default `₹10,00,000`), three specialized ML agents evaluate creators and an uncertainty-aware Planner settles disagreements to return a grounded spending plan that a brand manager can question, live-edit (`"Cut budget to ₹6,00,000"`, `"Max 1 mega creator"`, `"Exclude @username"`), and approve.
+![Spend It Right Architecture](report_assets/fig1_architecture.png)
 
-## Verified Appendix Evaluation Scorecard (Zero Shortcuts, Zero Leakage)
-
-All metrics below are generated reproducibly by `python reproduce.py --skip-download` ([`EVALUATION_REPORT.md`](EVALUATION_REPORT.md) & [`backend/data/appendix_eval_results.json`](backend/data/appendix_eval_results.json)):
-
-| Appendix Benchmark (PDF pp. 12–16) | Our Result | Baseline(s) | Status |
-| :--- | :--- | :--- | :---: |
-| **Influencer Intel — Seen later posts** (`11,791` posts, `435` creators) | **`0.8438` MAE** (`+0.0382`, 95% CI `[+0.0278, +0.0490]`) | `0.8820` (usual = 0) | **CLEAR WIN** |
-| **Influencer Intel — Unseen full history** (`1,481` posts, `48` creators) | **`0.7262` MAE** (`+0.0246`, 95% CI `[+0.0014, +0.0483]`) | `0.7508` (usual = 0) | **CLEAR WIN** |
-| **Influencer Intel — Unseen 3-post cold start** (report only) | `0.7750` MAE (cov `78.66%`) | `0.7508` (usual = 0) | **REPORTED** |
-| **80% Prediction Intervals (Split-CQR)** | **`79.32%` coverage** (seen `78.88%`, unseen `82.78%`), width **`2.5954`** | `2.8637` training `[p10, p90]` | **PASS (9.4% narrower)** |
-| **Trend Scout** (5 weekly dates, frozen 200-topic pool) | **`3.60 / 10`** | `0.60 / 10` (last mo) · `2.00 / 10` (random) | **PASS (6× last-mo)** |
-| **Campaign Auditor** (20 draws × 50 creators, 10 altered) | **`6.85 / 10`** (`spike 1.10/3`, `gap 2.55/3`, `swap 3.20/4`) | `1.60 / 10` (consecutive jump) | **PASS (4.3× baseline)** |
-| **Spending Plan** (5 dates, real pre-date alterations, `126/170` caught) | **`15,798,459` views** | `10,304,995` (followers) · `15,679,687` (planner-only) | **PASS (`+53.3%` & `+0.8%`)** |
-
-> **Prompted LLM Baseline (Verified, `200/200` HTTP 200, `100.0%` parsed, `$0.0230`):** Evaluated on `backend/data/llm_baseline_sample.json` (100 seen + 100 unseen, zero creator names) using **`agy/gemini-3.1-flash-lite`** via `backend/src/run_llm_baseline.py` ([`backend/data/llm_baseline_results.json`](backend/data/llm_baseline_results.json)):
-> - **Seen (`n=100`):** Model `0.9050` vs LLM **`1.0026`** (**`+0.0976`**, 95% CI **`[+0.0234, +0.1706]`**, **CLEAR WIN**)
-> - **Unseen (`n=100`):** Model `0.6355` vs LLM `0.6603` (`+0.0247`, 95% CI `[-0.0285, +0.0720]`, beats point MAE)
->
-> Re-run with any key (`GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, or `OMNIROUTE_API_KEY`): `cd backend && python -m src.run_llm_baseline --model <MODEL_ID> --resume`.
-
-## Architecture
-
-| Agent | Question Answered | Deployed Method |
-| :--- | :--- | :--- |
-| **Trend Scout** | Which topics will grow over the next 4 weeks? | Supervised `HistGradientBoostingRegressor (0.90) + Ridge (0.10)` trained strictly on `10,476` pre-test rolling windows over a frozen 200-topic pool |
-| **Influencer Intel** | How will this creator's next posts do vs. usual? | `HistGradientBoostingRegressor (0.70) + HuberRegressor (0.30)` (`42` leak-free numeric + `24` train-fit TF-IDF/SVD = `66` dims, blend weight locked via train-only 5-fold `GroupKFold`) + Split-CQR 80% calibration (`alpha=0.19`, `Q=+0.0974`) |
-| **Campaign Auditor** | Can we trust this creator's numbers? | k-invariant boxcar quadratic-LLR spike detector (`×5` 2-week pulses), `p90/p95` cadence gap detector (`1/3` deleted stretches), continuous TF-IDF cosine topic-swap detector, and leave-self-out mid-p tail surprisal |
-| **Planner + LLM Layer** | Who gets backed, how much, and why? | Risk-adjusted constrained solver (`0.65×median + 0.35×low80`), hard limits (`≥4` creators, `≤2` mega `≥1M`, `≤3` posts/creator, `≤35%` budget/creator), structured disagreement cards, live persisted budget/constraint edits, and provider-agnostic LLM with deterministic fallback |
-
-## Dataset Source & Licence
-
-- **Dataset:** **YouNiverse** (Ribeiro & West, EPFL dlab, ICWSM 2021) — [Zenodo 4650046](https://zenodo.org/records/4650046) (`10.5281/zenodo.4650046`) via [`matcav/youniverse`](https://huggingface.co/datasets/matcav/youniverse)
-- **Licence:** **CC-BY-4.0** (public academic dataset; no unauthorized scraping)
-- **Subset:** `500` creators (`50` held-out unseen, seed `42`), `120,502` videos (`2017-01-01` → `2019-10-17`; dense coverage ends `2019-10-03`), `4` of `5` price bands (`10k–49.9k`, `50k–249.9k`, `250k–999.9k`, `1M+`).
-- See [`DATA_NOTE.md`](DATA_NOTE.md) for full provenance, split dates, known gaps, and the locked 50-creator unseen list.
-
-## One-Command Reproduction
+## 2-Minute Quickstart
 
 ```powershell
-python reproduce.py
-# Or reuse local SQLite DB:
-python reproduce.py --skip-download
-```
-
-Outputs `EVALUATION_REPORT.md`, `backend/data/appendix_eval_results.json`, `backend/data/llm_baseline_sample.json`, `backend/models/influencer_intel.pkl`, and `backend/models/trend_scout.pkl` in ~2.5 minutes.
-
-## Running the Live Web App
-
-**1. Backend API (`http://localhost:8000`)**
-```powershell
+# 1. Backend API (http://localhost:8000)
 cd backend
-# Optional: set OPENROUTER_API_KEY, GROQ_API_KEY, OPENAI_API_KEY, or GEMINI_API_KEY
+pip install -r requirements.txt
+# Optional: set GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, OPENAI_API_KEY, or OMNIROUTE_API_KEY
 uvicorn src.api.main:app --host 0.0.0.0 --port 8000
-```
 
-**2. Frontend UI (`http://localhost:5173`)**
-```powershell
+# 2. Frontend UI (http://localhost:5173) — in a second terminal
 cd frontend
 npm install
 npm run dev
+
+# 3. Verify tests
+cd backend && pytest -v
 ```
 
-## Honesty & Limitations
-- Past posts suggest what may work; they do not prove future campaign outcomes.
-- On the 5 test dates, removing `Trend Scout` had `0` delta on the gaming headset brief due to sparse tag overlap, and removing `Influencer Intel` yielded `+339,298` more views (our 35% conformal floor trades ~2.1% raw upside for downside protection). Removing `Campaign Auditor` cost `−360,832` views.
-- YouNiverse ends densely on `2019-10-03` (only 1 post exists in `2019-10-04..2019-10-17`).
-- See [`EVALUATION_REPORT.md`](EVALUATION_REPORT.md) for full details.
+## Headline Results (Zero Shortcuts, Zero Leakage)
+
+| Benchmark (Appendix pp. 12–16) | Our Result | Baseline | Status |
+| :--- | :--- | :--- | :---: |
+| **Seen later posts** (`11,791` posts) | **`0.8438` MAE** (CI `[+0.0278, +0.0490]`) | `0.8820` usual | **CLEAR WIN** |
+| **Unseen full history** (`1,481` posts) | **`0.7262` MAE** (CI `[+0.0014, +0.0483]`) | `0.7508` usual | **CLEAR WIN** |
+| **Prompted LLM Baseline** (`200/200`, `100%` parsed, `$0.023`) | **`0.9050` seen** (CI `[+0.0234, +0.1706]`) | `1.0026` `gemini-3.1-flash-lite` | **CLEAR WIN** |
+| **80% Split-CQR Ranges** | **`79.32%` cov**, width `2.5954` | `2.8637` training `[p10, p90]` | **9.4% NARROWER** |
+| **Trend Scout** (5 dates, frozen 200-topic pool) | **`3.60 / 10`** | `0.60 / 10` last-mo · `2.00` random | **6× BASELINE** |
+| **Campaign Auditor** (20 draws × 50 creators) | **`6.85 / 10`** | `1.60 / 10` consecutive jump | **4.3× BASELINE** |
+| **Spending Plan** (5 dates, real pre-date alterations) | **`15,798,459` views** · **`3.45%` wasted on altered** | `10,304,995` (`12.40%` wasted) most-followed | **`+53.3%` views · 3.6× safer** |
+
+---
+
+## Below the Fold: Detailed Ablation, Risk Metrics & Cold-Start Analysis
+
+### Spending Plan Ablation — Upside *and* Downside Risk (Brief 1: Gaming Headset, ₹10L × 5 dates)
+
+The planner maximizes a **risk-adjusted score** (`0.65×median + 0.35×low80`), not raw expected views. Reporting both raw views *and* **% of budget landing on planted-altered creators** exposes the real safety trade-off:
+
+| Variant | Total Realized Views | Budget on Altered Creators | Worst Single-Date Views | Delta vs. Full |
+| :--- | ---: | ---: | ---: | ---: |
+| **Full Multi-Agent Plan** | **`15,798,459`** | **`3.45%` (₹1,72,000)** | **`1,750,711`** | — |
+| Most-Followed Baseline | `10,304,995` | `12.40%` (₹6,20,000) | `1,341,096` | `+5,493,464` |
+| Planner Only (No Agents) | `15,679,687` | `7.71%` (₹3,84,000) | `1,730,675` | `+118,772` |
+| Ablation: − Trend Scout | `15,798,459` | `3.45%` (₹1,72,000) | `1,750,711` | `0` *(see note)* |
+| Ablation: − Influencer Intel | `16,137,757` | `1.29%` (₹64,000) | `1,730,675` | `−339,298` *(lower floor)* |
+| Ablation: − Campaign Auditor | `15,437,627` | **`6.67%` (₹3,32,000 — 1.93× worse)** | `1,750,711` | `+360,832` |
+
+- **Why Campaign Auditor matters even more on broader briefs:** On *Daily Tech & Productivity App*, removing Campaign Auditor spikes wasted budget on altered creators from **`6.01%` → `16.80%`** (2.8× worse) and cuts worst-date views in half (`1,348,666` → `659,848`). On *Lifestyle & Everyday Creator Push*, `most_followed_baseline` wastes **`30.00%` (₹15L)** vs. **`2.41%` (₹1.2L)** for our full stack (12.4× safer).
+- **Why Trend Scout has `0` delta on these 5 dates:** On the frozen YouNiverse pool, the top-20 predicted topics did not flip the greedy rate-card ordering across the 3 seeded briefs. We report this honestly rather than artificially inflating the trend multiplier.
+
+### Unseen 3-Post Cold-Start Shrinkage (Zero Leakage, Zero `price_band`)
+
+| Method | 3-Post Unseen MAE | vs. Usual (`0.7508`) |
+| :--- | ---: | :--- |
+| Naive 3-post median | `0.8242` | Worse (`−0.0734`) |
+| Raw model (3-post history) | `0.7750` | Worse (`−0.0242`) |
+| **Shrink to train-split category median** (`w_model = 0.0–0.1`) | **`0.7492`** | **Beats baseline (`+0.0016`)** |
+
+## Architecture & Tech Stack
+
+- **Trend Scout:** Supervised `HGBR (0.90) + Ridge (0.10)` trained strictly on `10,476` pre-test rolling windows over a frozen 200-topic pool.
+- **Influencer Intel:** `HGBR (0.70) + Huber (0.30)` (`42` creator-agnostic numeric + `24` train-fit TF-IDF/SVD = `66` leak-free dims; `follower_count` & `price_band` excluded) + Split-CQR (`alpha=0.19`, `Q=+0.0974`).
+- **Campaign Auditor:** k-invariant boxcar quadratic-LLR spike detector, `p90/p95` cadence gap detector, continuous TF-IDF cosine topic-swap detector, and leave-self-out mid-p tail surprisal.
+- **Orchestration:** Deterministic sequential state machine (`backend/src/agents/graph.py`: `load_brief → run_planner → save_plan`) — lightweight, typed, zero hidden magic.
+- **Frontend:** Crisp editorial light fintech UI (`React 18 + Vite + Tailwind`, `en-IN` INR formatting, log10-scaled 80% Split-CQR range bars, silent cold-start retry banner).
+
+## Dataset, Reproduction & Limitations
+
+- **Dataset:** **YouNiverse** (Ribeiro & West, EPFL dlab, ICWSM 2021, **CC-BY-4.0**) — [Zenodo 4650046](https://zenodo.org/records/4650046) via [`matcav/youniverse`](https://huggingface.co/datasets/matcav/youniverse). `500` creators (`50` held-out unseen, seed `42`), `120,502` posts (`2017-01-01` → `2019-10-17`). Dense coverage ends **`2019-10-03`** (only 1 video exists in `2019-10-04..2019-10-17`). See [`DATA_NOTE.md`](DATA_NOTE.md).
+- **Reproduce end-to-end:** `python reproduce.py --skip-download` (~2.5 min). Re-run LLM baseline: `cd backend && python -m src.run_llm_baseline --model <MODEL_ID> --resume`.
+- **Hosted storage note:** On Render's free tier, the SQLite file is ephemeral — newly created briefs, plan approvals, and follow-up edits reset when the container restarts. Point `SPEND_IT_RIGHT_DB` or SQLAlchemy to a hosted Postgres instance for durable multi-user persistence.
+- **Disclaimer:** Historical posts suggest what may work; they do not prove future campaign outcomes.

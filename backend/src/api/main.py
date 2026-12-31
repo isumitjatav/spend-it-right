@@ -13,7 +13,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -59,9 +59,13 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:5173", "*"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "https://spend-it-right-nf00.onrender.com",
+    ],
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -80,7 +84,7 @@ class BriefCreate(BaseModel):
     audience: str
     topics: List[str]
     avoid_topics: List[str] = []
-    budget: int = 1_000_000
+    budget: int = Field(default=1_000_000, ge=50_000, le=10_000_000)
 
 
 class BriefResponse(BaseModel):
@@ -101,7 +105,7 @@ class BriefResponse(BaseModel):
 class PlanRequest(BaseModel):
     brief_id: int
     plan_date: Optional[datetime] = None
-    budget: Optional[int] = None
+    budget: Optional[int] = Field(default=None, ge=50_000, le=10_000_000)
     constraints: Optional[Dict[str, Any]] = None
 
 

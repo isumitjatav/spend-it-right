@@ -1,7 +1,7 @@
-"""Workflow orchestrating the three agents and planner.
+"""Deterministic sequential state machine orchestrating the three agents and planner.
 
-Uses LangGraph when available, with a deterministic sequential state-machine
-fallback so the backend runs cleanly on lightweight environments.
+Runs explicit typed steps (load_brief -> run_planner -> save_plan) with full
+SQLite persistence and zero hidden orchestration magic.
 """
 import json
 import logging
@@ -9,13 +9,6 @@ import time
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Dict, List, Optional
-
-try:
-    from langgraph.graph import StateGraph, START, END
-    from langgraph.checkpoint.memory import InMemorySaver
-    HAS_LANGGRAPH = True
-except ImportError:
-    HAS_LANGGRAPH = False
 
 from sqlalchemy.orm import Session
 

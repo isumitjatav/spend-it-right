@@ -22,9 +22,17 @@ interface Plan {
   created_at: string
 }
 
-function DashboardSkeleton() {
+function DashboardSkeleton({ waking, attempt }: { waking: boolean; attempt: number }) {
   return (
     <div className="space-y-6" aria-label="Loading dashboard">
+      {waking && (
+        <div className="card border-[#C7D2FE] bg-[#EEF2FF]/70 px-4 py-3 flex items-center gap-3 text-sm text-[#3730A3]">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#4F46E5] animate-pulse shrink-0" />
+          <span>
+            <strong className="font-semibold">Waking the planner…</strong> Free-tier server spins up in ~30–60s on first load (retrying silently, attempt {attempt}).
+          </span>
+        </div>
+      )}
       <div className="space-y-2">
         <div className="skeleton h-8 w-44" />
         <div className="skeleton h-4 w-72" />
@@ -57,35 +65,79 @@ export function Dashboard() {
   const [plans, setPlans] = useState<Plan[]>([])
   const [evalRes, setEvalRes] = useState<any>(null)
   const [loading, setLoading] = useState(true)
+  const [waking, setWaking] = useState(false)
+  const [attempt, setAttempt] = useState(1)
+  const [loadError, setLoadError] = useState<string | null>(null)
 
   useEffect(() => {
-    fetchData()
+    let cancelled = false
+    const wakeTimer = window.setTimeout(() => {
+      if (!cancelled) setWaking(true)
+    }, 1800)
+    fetchData(() => cancelled).finally(() => window.clearTimeout(wakeTimer))
+    return () => {
+      cancelled = true
+      window.clearTimeout(wakeTimer)
+    }
   }, [])
 
-  const fetchData = async () => {
-    try {
-      const [statsRes, briefsRes, plansRes] = await Promise.all([
-        axios.get('/api/stats'),
-        axios.get('/api/briefs'),
-        axios.get('/api/plans'),
-      ])
-      setStats(statsRes.data)
-      setBriefs(briefsRes.data)
-      setPlans(plansRes.data)
+  const fetchData = async (isCancelled: () => boolean = () => false) => {
+    setLoadError(null)
+    const maxAttempts = 8
+    for (let i = 1; i <= maxAttempts; i++) {
+      if (isCancelled()) return
+      setAttempt(i)
       try {
-        const ev = await axios.get('/api/evaluation')
-        setEvalRes(ev.data)
-      } catch {
-        setEvalRes(null)
+        const [statsRes, briefsRes, plansRes] = await Promise.all([
+          axios.get('/api/stats', { timeout: 15000 }),
+          axios.get('/api/briefs', { timeout: 15000 }),
+          axios.get('/api/plans', { timeout: 15000 }),
+        ])
+        if (isCancelled()) return
+        setStats(statsRes.data)
+        setBriefs(briefsRes.data)
+        setPlans(plansRes.data)
+        setWaking(false)
+        try {
+          const ev = await axios.get('/api/evaluation', { timeout: 15000 })
+          if (!isCancelled()) setEvalRes(ev.data)
+        } catch {
+          if (!isCancelled()) setEvalRes(null)
+        }
+        if (!isCancelled()) setLoading(false)
+        return
+      } catch (error) {
+        if (i === maxAttempts) {
+          console.error('Failed to fetch dashboard data:', error)
+          if (!isCancelled()) {
+            setWaking(false)
+            setLoadError('The API did not respond after retrying. Please wait a few seconds and try again.')
+            setLoading(false)
+          }
+          return
+        }
+        if (!isCancelled()) setWaking(true)
+        await new Promise((r) => window.setTimeout(r, Math.min(6000, 1500 * i)))
       }
-    } catch (error) {
-      console.error('Failed to fetch dashboard data:', error)
-    } finally {
-      setLoading(false)
     }
   }
 
-  if (loading) return <DashboardSkeleton />
+  if (loading) return <DashboardSkeleton waking={waking} attempt={attempt} />
+
+  if (loadError) {
+    return (
+      <div className="card max-w-lg mx-auto my-12 p-6 text-center space-y-3">
+        <h2 className="font-display text-lg font-bold text-[#0F172A]">API is still starting up</h2>
+        <p className="text-sm text-[#64748B]">{loadError}</p>
+        <button
+          onClick={() => { setLoading(true); setWaking(true); fetchData() }}
+          className="btn-primary text-sm px-4 py-2"
+        >
+          Retry connection
+        </button>
+      </div>
+    )
+  }
 
   const kpis = [
     {
