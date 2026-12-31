@@ -9,11 +9,11 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, Dict, List, Optional
 
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -78,16 +78,18 @@ async def strip_api_prefix(request: Request, call_next):
 
 
 class BriefCreate(BaseModel):
-    name: str
-    brand: str
-    goal: str
-    audience: str
-    topics: List[str]
-    avoid_topics: List[str] = []
+    name: str = Field(..., min_length=1, max_length=200)
+    brand: str = Field(..., min_length=1, max_length=120)
+    goal: str = Field(..., min_length=1, max_length=120)
+    audience: str = Field(..., min_length=1, max_length=500)
+    topics: List[str] = Field(..., min_length=1, max_length=30)
+    avoid_topics: List[str] = Field(default_factory=list, max_length=30)
     budget: int = Field(default=1_000_000, ge=50_000, le=10_000_000)
 
 
 class BriefResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     name: str
     brand: str
@@ -98,15 +100,20 @@ class BriefResponse(BaseModel):
     budget: int
     created_at: datetime
 
-    class Config:
-        from_attributes = True
+
+class PlanConstraints(BaseModel):
+    min_creators: int = Field(default=4, ge=1, le=20)
+    max_mega: int = Field(default=2, ge=0, le=20)
+    max_posts_per_creator: int = Field(default=3, ge=1, le=10)
+    max_budget_share: float = Field(default=0.35, gt=0.0, le=1.0)
+    exclude_usernames: List[str] = Field(default_factory=list, max_length=50)
 
 
 class PlanRequest(BaseModel):
     brief_id: int
     plan_date: Optional[datetime] = None
     budget: Optional[int] = Field(default=None, ge=50_000, le=10_000_000)
-    constraints: Optional[Dict[str, Any]] = None
+    constraints: Optional[PlanConstraints] = None
 
 
 class PlanResponse(BaseModel):
@@ -116,11 +123,11 @@ class PlanResponse(BaseModel):
 
 
 class FollowupRequest(BaseModel):
-    question: str
+    question: str = Field(..., min_length=1, max_length=1000)
 
 
 class ParseBriefRequest(BaseModel):
-    text: str
+    text: str = Field(..., min_length=1, max_length=4000)
 
 
 @app.get("/health")
@@ -281,12 +288,15 @@ def get_brief(brief_id: int, db: Session = Depends(get_db)):
 
 @app.post("/plans/generate", response_model=PlanResponse)
 def generate_plan(request: PlanRequest, db: Session = Depends(get_db)):
+    brief = db.query(CampaignBrief).filter(CampaignBrief.id == request.brief_id).first()
+    if not brief:
+        raise HTTPException(status_code=404, detail="Brief not found")
     plan_date = request.plan_date or DEFAULT_PLAN_DATE
     result = run_plan_generation(
         brief_id=request.brief_id,
         plan_date=plan_date,
         budget=request.budget,
-        constraints=request.constraints,
+        constraints=request.constraints.model_dump() if request.constraints else None,
         session=db,
     )
     if not result["success"]:
@@ -338,6 +348,8 @@ def ask_followup(plan_id: int, body: FollowupRequest, db: Session = Depends(get_
     if not plan:
         raise HTTPException(status_code=404, detail="Plan not found")
     brief = db.query(CampaignBrief).filter(CampaignBrief.id == plan.brief_id).first()
+    if not brief:
+        raise HTTPException(status_code=404, detail="Associated brief not found")
 
     from src.agents.campaign_auditor import create_campaign_auditor_agent
     from src.agents.influencer_intel import create_influencer_intel_agent
@@ -394,10 +406,10 @@ def ask_followup(plan_id: int, body: FollowupRequest, db: Session = Depends(get_
 @app.get("/creators")
 def list_creators(
     category: Optional[str] = None,
-    min_followers: Optional[int] = None,
-    max_followers: Optional[int] = None,
-    limit: int = 50,
-    offset: int = 0,
+    min_followers: Optional[int] = Query(default=None, ge=0),
+    max_followers: Optional[int] = Query(default=None, ge=0),
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
     db: Session = Depends(get_db),
 ):
     query = db.query(Creator)
@@ -424,7 +436,7 @@ def list_creators(
 
 
 @app.get("/trends")
-def get_trends(topic: Optional[str] = None, weeks: int = 8, db: Session = Depends(get_db)):
+def get_trends(topic: Optional[str] = None, weeks: int = Query(default=8, ge=1, le=52), db: Session = Depends(get_db)):
     cutoff = DEFAULT_PLAN_DATE - timedelta(weeks=weeks)
     query = db.query(TopicTrend).filter(TopicTrend.week_start >= cutoff, TopicTrend.week_start <= DEFAULT_PLAN_DATE)
     if topic:
@@ -453,10 +465,12 @@ if frontend_dist.exists():
 
     @app.get("/{full_path:path}")
     def serve_spa(full_path: str):
-        candidate = frontend_dist / full_path
-        if full_path and candidate.is_file():
-            return FileResponse(str(candidate))
-        return FileResponse(str(frontend_dist / "index.html"))
+        dist_root = frontend_dist.resolve()
+        if full_path:
+            candidate = (dist_root / full_path).resolve()
+            if candidate.is_relative_to(dist_root) and candidate.is_file():
+                return FileResponse(str(candidate))
+        return FileResponse(str(dist_root / "index.html"))
 
 
 if __name__ == "__main__":

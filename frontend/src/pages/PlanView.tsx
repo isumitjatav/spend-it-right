@@ -95,6 +95,16 @@ function PlanSkeleton() {
   )
 }
 
+function formatApiError(err: any, fallback: string): string {
+  const detail = err?.response?.data?.detail
+  if (Array.isArray(detail)) {
+    return detail.map((d: any) => d?.msg || String(d)).join('; ')
+  }
+  if (typeof detail === 'string' && detail.trim()) return detail
+  if (detail && typeof detail === 'object') return JSON.stringify(detail)
+  return fallback
+}
+
 export function PlanView() {
   const { planId } = useParams<{ planId: string }>()
   const navigate = useNavigate()
@@ -102,6 +112,7 @@ export function PlanView() {
   const [plan, setPlan] = useState<Plan | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [actionError, setActionError] = useState<string | null>(null)
   const [updateBanner, setUpdateBanner] = useState<string | null>(null)
   const [expandedReasoning, setExpandedReasoning] = useState(false)
   const [followupQuestion, setFollowupQuestion] = useState('')
@@ -109,11 +120,17 @@ export function PlanView() {
   const [followupHistory, setFollowupHistory] = useState<FollowupResponse[]>([])
 
   useEffect(() => {
-    if (planId && planId !== 'latest') {
-      fetchPlan(parseInt(planId))
-    } else {
+    if (!planId || planId === 'latest') {
       fetchLatestPlan()
+      return
     }
+    const parsedId = Number(planId)
+    if (!Number.isInteger(parsedId) || parsedId <= 0) {
+      setError(`Invalid plan ID "${planId}". Please open a plan from the dashboard.`)
+      setLoading(false)
+      return
+    }
+    fetchPlan(parsedId)
   }, [planId])
 
   const fetchPlan = async (id: number) => {
@@ -123,7 +140,7 @@ export function PlanView() {
       const res = await axios.get(`/api/plans/${id}`)
       setPlan(res.data)
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to load plan')
+      setError(formatApiError(err, 'Failed to load plan'))
     } finally {
       setLoading(false)
     }
@@ -139,7 +156,7 @@ export function PlanView() {
         setError('No plans found. Create a brief and generate a plan first.')
       }
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to load plans')
+      setError(formatApiError(err, 'Failed to load plans'))
     } finally {
       setLoading(false)
     }
@@ -149,6 +166,10 @@ export function PlanView() {
     if (!q.trim() || !plan) return
     setFollowupLoading(true)
     setUpdateBanner(null)
+    setActionError(null)
+    const prevCount = plan.allocations.length
+    const prevSpend = plan.allocated_budget
+    const prevMedian = plan.allocations.reduce((s, a) => s + a.expected_median, 0)
     try {
       const res = await axios.post(`/api/plans/${plan.id}/followup`, { question: q })
       const updated: Plan | null = res.data.updated_plan || null
@@ -158,14 +179,21 @@ export function PlanView() {
       ])
       setFollowupQuestion('')
       if (updated) {
+        const newMedian = updated.allocations.reduce((s, a) => s + a.expected_median, 0)
+        const dCount = updated.allocations.length - prevCount
+        const dSpend = updated.allocated_budget - prevSpend
+        const dMedian = newMedian - prevMedian
+        const sgn = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '±')
         setPlan(updated)
         setUpdateBanner(
-          `Updated plan saved as Plan #${updated.id}: ₹${updated.allocated_budget.toLocaleString('en-IN')} / ₹${updated.total_budget.toLocaleString('en-IN')} across ${updated.allocations.length} creators.`
+          `Updated to Plan #${updated.id}: ${sgn(dCount)}${Math.abs(dCount)} creators · ` +
+          `${sgn(dSpend)}₹${Math.abs(Math.round(dSpend)).toLocaleString('en-IN')} spend · ` +
+          `${sgn(dMedian)}${Math.abs(Math.round(dMedian)).toLocaleString('en-IN')} median views`
         )
         navigate(`/plan/${updated.id}`, { replace: true })
       }
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to process follow-up')
+      setActionError(formatApiError(err, 'Failed to process follow-up'))
     } finally {
       setFollowupLoading(false)
     }
@@ -182,13 +210,14 @@ export function PlanView() {
       const res = await axios.post(`/api/plans/${plan.id}/approve`)
       setPlan({ ...plan, status: res.data.status })
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to approve plan')
+      setActionError(formatApiError(err, 'Failed to approve plan'))
     }
   }
 
   const handleRegenerate = async () => {
     if (!plan) return
     setLoading(true)
+    setActionError(null)
     try {
       const res = await axios.post('/api/plans/generate', {
         brief_id: plan.brief_id,
@@ -201,7 +230,7 @@ export function PlanView() {
         navigate(`/plan/${res.data.plan.id}`, { replace: true })
       }
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to regenerate')
+      setActionError(formatApiError(err, 'Failed to regenerate plan'))
     } finally {
       setLoading(false)
     }
@@ -229,8 +258,12 @@ export function PlanView() {
   const unspentBuffer = Math.max(0, plan.total_budget - plan.allocated_budget)
   const disagreements: Disagreement[] = plan.disagreements || plan.agent_contributions?.disagreements || []
   // Log10 scale keeps both mega and micro creator 80% Split-CQR intervals legible and honest
-  const gMin = Math.max(100, Math.min(...plan.allocations.map(a => Math.max(1, a.expected_low))))
-  const gMax = Math.max(gMin * 10, ...plan.allocations.map(a => Math.max(1, a.expected_high)))
+  const gMin = plan.allocations.length
+    ? Math.max(100, Math.min(...plan.allocations.map(a => Math.max(1, a.expected_low))))
+    : 100
+  const gMax = plan.allocations.length
+    ? Math.max(gMin * 10, ...plan.allocations.map(a => Math.max(1, a.expected_high)))
+    : gMin * 10
   const logPos = (v: number) => {
     const lo = Math.log10(gMin)
     const hi = Math.log10(gMax)
@@ -243,10 +276,16 @@ export function PlanView() {
 
   return (
     <div className="space-y-6">
+      {actionError && (
+        <div role="alert" className="card border-[#FECACA] bg-[#FEF2F2] px-4 py-3 flex items-center justify-between gap-3 text-sm text-[#991B1B]">
+          <span>{actionError}</span>
+          <button onClick={() => setActionError(null)} className="text-xs font-semibold underline shrink-0">Dismiss</button>
+        </div>
+      )}
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 animate-fade-up">
         <div className="flex items-start gap-3">
-          <button onClick={() => navigate('/')} className="no-print mt-1 p-2 rounded-lg bg-white border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] hover:border-[#CBD5E1] transition-colors">
+          <button onClick={() => navigate('/')} aria-label="Back to Dashboard" className="no-print mt-1 p-2 rounded-lg bg-white border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] hover:border-[#CBD5E1] transition-colors">
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div>

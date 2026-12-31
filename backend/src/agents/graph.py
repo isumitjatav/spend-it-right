@@ -149,8 +149,8 @@ def run_planner(state: AgentState, session: Session) -> AgentState:
         state.final_plan = planner.generate_plan(
             state.brief, state.plan_date, budget=state.budget, constraints=state.constraints
         )
-    except Exception as e:
-        state.error = f"Planner failed: {e}"
+    except Exception:
+        state.error = "Plan generation failed; please retry."
         logger.exception("Planner error")
     return state
 
@@ -161,9 +161,9 @@ def save_plan(state: AgentState, session: Session) -> AgentState:
     try:
         db_plan = persist_plan_output(session, state.brief_id, state.plan_date, state.final_plan, state.latency_ms)
         state.plan_id = db_plan.id
-    except Exception as e:
+    except Exception:
         session.rollback()
-        state.error = f"Save failed: {e}"
+        state.error = "Could not persist plan."
         logger.exception("Save error")
     return state
 

@@ -81,6 +81,15 @@ function GeneratingSkeleton() {
   )
 }
 
+function formatApiError(err: any, fallback: string): string {
+  const detail = err?.response?.data?.detail
+  if (Array.isArray(detail)) {
+    return detail.map((d: any) => d?.msg || String(d)).join('; ')
+  }
+  if (typeof detail === 'string' && detail.trim()) return detail
+  return fallback
+}
+
 export function BriefForm() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -146,6 +155,10 @@ export function BriefForm() {
     try {
       const res = await axios.post('/api/briefs/parse', { text: plainText })
       const p = res.data
+      const parsedBudget = Number(p.budget)
+      const clampedBudget = Number.isFinite(parsedBudget)
+        ? Math.min(10000000, Math.max(50000, Math.round(parsedBudget)))
+        : 1000000
       setFormData({
         name: p.name || formData.name,
         brand: p.brand || formData.brand,
@@ -153,14 +166,14 @@ export function BriefForm() {
         audience: p.audience || plainText.slice(0, 180),
         topics: Array.isArray(p.topics) ? p.topics.join(',') : '',
         avoid_topics: Array.isArray(p.avoid_topics) ? p.avoid_topics.join(',') : '',
-        budget: Number(p.budget) || 1000000,
+        budget: clampedBudget,
       })
       const meta = p._llm_meta
       setSuccess(
         `Parsed brief via ${meta?.model || 'parser'} in ${Math.round(Number(meta?.latency_ms || 0))} ms ($${Number(meta?.cost_usd || 0).toFixed(5)}). Review fields below and save.`
       )
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to parse plain-language brief')
+      setError(formatApiError(err, 'Failed to parse plain-language brief'))
     } finally {
       setParsing(false)
     }
@@ -191,7 +204,7 @@ export function BriefForm() {
       navigate(`/brief?brief_id=${res.data.id}`)
       fetchBriefs()
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to create brief')
+      setError(formatApiError(err, 'Failed to create brief'))
     } finally {
       setLoading(false)
     }
@@ -212,7 +225,7 @@ export function BriefForm() {
       })
       navigate(`/plan/${res.data.plan.id || 'latest'}`)
     } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to generate plan')
+      setError(formatApiError(err, 'Failed to generate plan'))
     } finally {
       setGenerating(false)
     }

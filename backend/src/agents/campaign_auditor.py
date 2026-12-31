@@ -76,7 +76,9 @@ class CampaignAuditor:
             return 0.0, {}
 
         dts = [p.posted_at for p in posts]
-        lv = np.log1p(np.maximum(0.0, np.array([p.result_metric for p in posts], dtype=float)))
+        raw_vals = np.array([p.result_metric for p in posts], dtype=float)
+        raw_vals = np.nan_to_num(raw_vals, nan=0.0, posinf=0.0, neginf=0.0)
+        lv = np.log1p(np.maximum(0.0, raw_vals))
         delta = float(np.log(5.0))  # +1.6094 log-shift under 5x multiplication
 
         # Precompute prefix sums & global stats ONCE (O(1) prefilter skips ~95% of non-spike windows!)

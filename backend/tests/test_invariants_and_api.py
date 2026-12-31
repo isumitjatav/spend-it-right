@@ -36,7 +36,7 @@ def test_health_and_stats(client):
 
 
 def test_budget_validation_bounds(client):
-    """Negative or absurd budgets must be rejected by Pydantic validation."""
+    """Negative or absurd budgets and malformed constraints must be rejected cleanly."""
     base_brief = {
         "name": "Invalid Budget Test",
         "brand": "TestBrand",
@@ -47,6 +47,17 @@ def test_budget_validation_bounds(client):
     assert client.post("/api/briefs", json={**base_brief, "budget": -100}).status_code == 422
     assert client.post("/api/briefs", json={**base_brief, "budget": 1000}).status_code == 422
     assert client.post("/api/briefs", json={**base_brief, "budget": 999_999_999}).status_code == 422
+    assert client.post("/api/briefs", json={**base_brief, "topics": []}).status_code == 422
+    assert client.post("/api/briefs/parse", json={"text": ""}).status_code == 422
+    assert client.post("/api/plans/generate", json={"brief_id": 999999, "budget": 1_000_000}).status_code == 404
+    assert client.post(
+        "/api/plans/generate",
+        json={"brief_id": 1, "budget": 1_000_000, "constraints": {"max_budget_share": 5.0}},
+    ).status_code == 422
+    assert client.post(
+        "/api/plans/generate",
+        json={"brief_id": 1, "budget": 1_000_000, "constraints": {"max_posts_per_creator": -1}},
+    ).status_code == 422
 
 
 def test_brief_parse_smoke(client):

@@ -142,9 +142,19 @@ class Planner:
         c = dict(DEFAULT_CONSTRAINTS)
         c["exclude_usernames"] = list(DEFAULT_CONSTRAINTS["exclude_usernames"])
         if custom:
-            for k in ("min_creators", "max_mega", "max_posts_per_creator", "max_budget_share"):
-                if k in custom and custom[k] is not None:
-                    c[k] = custom[k]
+            try:
+                if "min_creators" in custom and custom["min_creators"] is not None:
+                    c["min_creators"] = max(1, min(20, int(custom["min_creators"])))
+                if "max_mega" in custom and custom["max_mega"] is not None:
+                    c["max_mega"] = max(0, min(20, int(custom["max_mega"])))
+                if "max_posts_per_creator" in custom and custom["max_posts_per_creator"] is not None:
+                    c["max_posts_per_creator"] = max(1, min(10, int(custom["max_posts_per_creator"])))
+                if "max_budget_share" in custom and custom["max_budget_share"] is not None:
+                    share = float(custom["max_budget_share"])
+                    if np.isfinite(share):
+                        c["max_budget_share"] = max(0.05, min(1.0, share))
+            except (TypeError, ValueError):
+                pass
             if "exclude_usernames" in custom and custom["exclude_usernames"]:
                 c["exclude_usernames"] = [str(u).lower().lstrip("@") for u in custom["exclude_usernames"]]
         return c
@@ -407,6 +417,8 @@ class Planner:
                 if len(picks) >= min_creators:
                     break
                 if a.creator_id in picks or a.username.lower() in excluded:
+                    continue
+                if a.signal == AgentSignal.STRONG_AVOID:
                     continue
                 is_mega = a.follower_count >= 1_000_000
                 if is_mega and mega_count >= max_mega:
@@ -690,6 +702,8 @@ class Planner:
             for k in ("max_mega", "max_posts_per_creator", "max_budget_share"):
                 if k in edits:
                     merged_c[k] = edits[k]
+            merged_c = self._merge_constraints(merged_c)
+            new_budget = max(50_000, min(10_000_000, int(new_budget)))
             if edits.get("exclude_usernames"):
                 ex = set(merged_c.get("exclude_usernames", []))
                 ex.update(edits["exclude_usernames"])
