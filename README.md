@@ -12,7 +12,7 @@ pinned: false
 **One-sentence pitch:** Given a plain-language campaign brief and fixed creator budget, three specialized ML agents and a risk-aware planner decide *who to back, how much to pay, who to reject, and why* — backed by conformal prediction intervals, anomaly auditing, and live human-in-the-loop edits.
 
 > **Live App:** https://spend-it-right-nf00.onrender.com/ *(Render free tier wakes in ~30–60s on first hit — frontend retries silently with a `"Waking the planner…"` banner; for always-on demos, point UptimeRobot/cron-job.org at `/health` every 10 min.)*  
-> **Demo Video (115s, 1080p):** [Google Drive](https://drive.google.com/file/d/13N2DI27AhbytUGOyJUbbpKubPsUSMDTS/view?usp=drivesdk)  
+> **Demo Video (1080p):** [Google Drive](https://drive.google.com/file/d/1Xg23KKCdseMsnUICqFpjWxqXLtjoDkXs/view?usp=drivesdk)  
 > **6-Page PDF Report:** [Spend It Right Report (PDF)](report/Spend%20It%20Right%20%E2%80%94%20EnCode%20%C2%B7%20Live2.ai%202027%20Report.pdf) · **Full Evaluation:** [`EVALUATION_REPORT.md`](EVALUATION_REPORT.md)
 
 ![Spend It Right Architecture](report_assets/fig1_architecture.png)

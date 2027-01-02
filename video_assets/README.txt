@@ -1,6 +1,5 @@
-Final Demo Video (115s, 1080p) — Google Drive:
-    https://drive.google.com/file/d/13N2DI27AhbytUGOyJUbbpKubPsUSMDTS/view?usp=drivesdk
-    (File: spend-it-right-gold.mp4)
+Final Demo Video (1080p) — Google Drive:
+    https://drive.google.com/file/d/1Xg23KKCdseMsnUICqFpjWxqXLtjoDkXs/view?usp=drivesdk
 
 ---
 
