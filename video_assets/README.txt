@@ -1,5 +1,5 @@
-Final Demo Video (1080p) — Google Drive:
-    https://drive.google.com/file/d/1Xg23KKCdseMsnUICqFpjWxqXLtjoDkXs/view?usp=drivesdk
+Final Demo Video (1080p) — YouTube:
+    https://youtu.be/M2lhJJE4Lbc
 
 ---
 
